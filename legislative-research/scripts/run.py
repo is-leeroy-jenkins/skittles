@@ -1,14 +1,12 @@
-"""Execute the Legislative Research skill through Fonky.
+"""Execute the Legislative Research skill through Skittles.
 
 Purpose:
     Provides the fixed-profile command-line entry point for this skill.
 
 Copyright (c) 2026 Terry Eppler.
-Licensed under the MIT License. See LICENSE.txt in the Fonky repository.
+Licensed under the MIT License. See LICENSE.txt.
 """
-from __future__ import annotations
-
-from fonky.skittles.runner import main
+from skittles.runner import main
 
 
 if __name__ == '__main__':
