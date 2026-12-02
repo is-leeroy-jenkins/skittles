@@ -5,7 +5,7 @@ Purpose:
     its function schema, or executes it with JSON arguments using Registry.
 
 Copyright (c) 2026 Terry Eppler.
-Licensed under the MIT License. See LICENSE.txt in the Fonky repository.
+Licensed under the MIT License. See LICENSE.txt.
 """
 from __future__ import annotations
 
@@ -13,8 +13,8 @@ import argparse
 import json
 import sys
 
-from ..boogr import Error, Logger
-from ..monky import throw_if
+from fonky.boogr import Error, Logger
+from fonky.monky import throw_if
 from . import SKILL_TOOLS, create_registry
 
 
@@ -32,6 +32,9 @@ def main( skill: str ) -> int:
 	Returns:
 	    int: Zero for success, one for a failed tool execution, or two for
 	        invalid input or initialization failure.
+
+	Raises:
+	    SystemExit: When argparse handles a help request or invalid command syntax.
 	"""
 	try:
 		throw_if( 'skill', skill, str )
@@ -51,22 +54,26 @@ def main( skill: str ) -> int:
 
 		# -------- TOOL EXECUTION --------
 
-		registry = create_registry( skill, [ options.tool ] )
 		if options.operation == 'schema':
+			registry = create_registry( skill, [ options.tool ] )
 			print( json.dumps( registry.to_openai_responses( )[ 0 ], allow_nan=False ) )
 			return 0
 
 		arguments = json.loads( options.arguments )
+		throw_if( 'arguments', arguments, dict, allow_empty=True )
+		registry = create_registry( skill, [ options.tool ] )
 		result = registry.execute( name=options.tool, arguments=arguments )
 		print( json.dumps( result, allow_nan=False ) )
 		return 0 if result[ 'ok' ] else 1
 	except Exception as e:
-		exception = e if isinstance( e, Error ) else Error( e )
-		exception.module = 'skittles.runner'
-		exception.cause = 'main'
-		exception.method = 'main( skill: str ) -> int'
-		Logger( ).write( exception )
+		if not isinstance( e, Error ):
+			exception = Error( e )
+			exception.module = 'skittles.runner'
+			exception.cause = 'main'
+			exception.method = 'main( skill: str ) -> int'
+			Logger( ).write( exception )
 		print( json.dumps( { 'ok': False, 'data': None,
-			'error': { 'message': 'Skill command failed. Check arguments and local exception log.' } } ),
+			'error': { 'message': 'Skill command failed. Check arguments and local exception log.' },
+			'metadata': { } } ),
 			file=sys.stderr )
 		return 2
