@@ -40,6 +40,8 @@ class SkittlesTests( unittest.TestCase ):
 			'meteorological-analysis', 'geospatial-research',
 			'scientific-research', 'demographic-analysis' }
 		self.assertEqual( set( SKILL_TOOLS ), expected )
+		self.assertEqual( sum( len( names ) for names in SKILL_TOOLS.values( ) ), 46 )
+		self.assertEqual( len( { name for names in SKILL_TOOLS.values( ) for name in names } ), 43 )
 		for skill, names in SKILL_TOOLS.items( ):
 			with self.subTest( skill=skill ):
 				self.assertTrue( names )

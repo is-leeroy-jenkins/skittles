@@ -2,7 +2,7 @@
 
 Forward geocoding requires `query`; reverse requires `latitude` and `longitude`; place lookup requires `place_id`. The earthquake search requires `start_date` and `end_date`, and supports latitude, longitude and maximum radius filters. NOAA station retrieval requires `station_id`. USGS monitoring-location lookup supports state/county codes and site type. Use decimal-degree coordinates and retain the provider's coordinate conventions.
 
-Official sources: [Google Geocoding API](https://developers.google.com/maps/documentation/geocoding), [USGS earthquake API](https://earthquake.usgs.gov/fdsnws/event/1/), [NOAA CO-OPS API](https://api.tidesandcurrents.noaa.gov/api/prod/).
+Official sources: [Google Geocoding API](https://developers.google.com/maps/documentation/geocoding), [USGS earthquake API](https://earthquake.usgs.gov/fdsnws/event/1/), [NOAA CO-OPS API](https://api.tidesandcurrents.noaa.gov/mdapi/prod/).
 
 ## Execution contract
 

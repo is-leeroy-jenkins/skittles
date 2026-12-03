@@ -24,11 +24,12 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install qualification dependencies and Fonky baseline
         run: |
-          python -m pip install pytest build "pydantic>=2.7,<3" "requests>=2.32,<3"
-          python -m pip install --no-deps "fonky @ git+https://github.com/is-leeroy-jenkins/fonky.git@48396dd5f3d2da0477c5c3d5ca0c6bb56fc8f26b"
+          python -m pip install pytest build twine "pydantic>=2.7,<3" "requests>=2.32,<3"
+          python -m pip install --no-deps "fonky @ git+https://github.com/is-leeroy-jenkins/fonky.git@a596c66107a7c0e7afbdb819f10b6e8d0d6e1aed"
       - name: Build and install Skittles
         run: |
           python -m build
+          python -m twine check dist/*
           python -m pip install --no-deps dist/skittles-*.whl
       - name: Verify registry contracts and installed resources
         run: python -m pytest -q tests/test_skittles.py
