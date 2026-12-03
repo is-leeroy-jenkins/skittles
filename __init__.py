@@ -1,11 +1,24 @@
-"""Reusable Agent Skills profiles for Fonky.
+"""Reusable Agent Skills profiles for Skittles.
 
 Purpose:
     Defines the approved tool collections for the bundled skills and constructs
     independent registries for explicitly selected operations.
 
-Copyright (c) 2026 Terry Eppler.
-Licensed under the MIT License. See LICENSE.txt.
+Functions:
+    create_registry: Construct an independent registry for explicitly selected skill tools.
+
+Copyright:
+    Copyright (c) 2026 Terry Eppler.
+
+License:
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this
+    software and associated documentation files to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the software, subject to inclusion of
+    the copyright notice and permission notice in substantial portions of the software.
+    Licensed under the MIT License. See LICENSE.txt.
+
+Contact:
+    Terry Eppler, terryeppler@gmail.com or eppler.terry@epa.gov.
 """
 from __future__ import annotations
 
@@ -84,24 +97,26 @@ def create_registry( skill: str, names: List[ str ] ) -> Registry:
 	"""Create an independent registry for a skill.
 
 	Purpose:
-	    Restricts the requested operations to the selected skill profile and
-	    enables only the explicitly supplied names. The trusted host remains
-	    responsible for authorizing the selection and network access.
+		Restricts the requested operations to the selected skill profile and
+		enables only the explicitly supplied names. The trusted host remains
+		responsible for authorizing the selection and network access.
 
 	Args:
-	    skill (str): Exact bundled skill directory name.
-	    names (List[str]): Ordered, host-authorized tool names; an empty list
-	        creates a registry with no enabled tools.
+		skill (str): Nonempty, exact bundled skill directory name.
+		names (List[str]): Ordered, unique, nonempty strings naming host-authorized
+			tools within the selected profile. An empty list disables all tools.
 
 	Returns:
-	    Registry: Independent registry containing the requested tools.
+		Registry: Independent registry containing the requested tools.
 
 	Raises:
-	    Error: If the skill identifier, collection type, or individual tool name
-	        is invalid, a tool is unauthorized or duplicated, or registry
-	        initialization fails.
+		Error: If the skill identifier, collection type, or individual tool name
+			is invalid, a tool is unauthorized or duplicated, or registry
+			initialization fails.
 	"""
 	try:
+		# -------- ARGUMENT VALIDATION --------
+
 		throw_if( 'skill', skill, str )
 		throw_if( 'names', names, list, allow_empty=True )
 		if skill not in SKILL_TOOLS:
@@ -110,6 +125,9 @@ def create_registry( skill: str, names: List[ str ] ) -> Registry:
 			throw_if( 'name', name, str )
 			if name not in SKILL_TOOLS[ skill ]:
 				raise PermissionError( 'Tool is outside the skill profile.' )
+
+		# -------- REGISTRY CONSTRUCTION --------
+
 		registry = Registry( )
 		registry.select( names )
 		return registry

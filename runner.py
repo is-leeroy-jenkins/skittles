@@ -1,11 +1,24 @@
-"""Command-line execution for the bundled Fonky Agent Skills.
+"""Command-line execution for the bundled Skittles Agent Skills.
 
 Purpose:
     Resolves an explicitly selected tool through its skill profile, exports
     its function schema, or executes it with JSON arguments using Registry.
 
-Copyright (c) 2026 Terry Eppler.
-Licensed under the MIT License. See LICENSE.txt.
+Functions:
+    main: Parse and execute the selected skill command.
+
+Copyright:
+    Copyright (c) 2026 Terry Eppler.
+
+License:
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this
+    software and associated documentation files to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the software, subject to inclusion of
+    the copyright notice and permission notice in substantial portions of the software.
+    Licensed under the MIT License. See LICENSE.txt.
+
+Contact:
+    Terry Eppler, terryeppler@gmail.com or eppler.terry@epa.gov.
 """
 from __future__ import annotations
 
@@ -22,21 +35,25 @@ def main( skill: str ) -> int:
 	"""Run a skill tool command.
 
 	Purpose:
-	    Parses the command-line operation and tool selection, obtains an
-	    independent registry, and prints a JSON schema or result envelope.
-	    Provider credentials and permissions remain under host control.
+		Parses the command-line operation and tool selection, obtains an
+		independent registry, and prints a JSON schema or result envelope.
+		Provider credentials and permissions remain under host control.
 
 	Args:
-	    skill (str): Fixed skill name supplied by the bundle's entry point.
+		skill (str): Nonempty, exact skill identifier supplied by the bundle's entry point.
 
 	Returns:
-	    int: Zero for success, one for a failed tool execution, or two for
-	        invalid input or initialization failure.
+		int: 0 for successful schema export or execution, 1 for a failed tool
+			execution, or 2 for invalid JSON, invalid argument type, or initialization
+			failure. Schema and execution results are written to stdout; CLI-generated
+			failure messages are written to stderr.
 
 	Raises:
-	    SystemExit: When argparse handles a help request or invalid command syntax.
+		SystemExit: When argparse handles help (exit 0) or invalid command syntax (exit 2).
 	"""
 	try:
+		# -------- ARGUMENT VALIDATION --------
+
 		throw_if( 'skill', skill, str )
 		if skill not in SKILL_TOOLS:
 			raise ValueError( 'Unknown skill.' )
