@@ -4,18 +4,14 @@ Purpose:
     Resolves an explicitly selected tool through its skill profile, exports
     its function schema, or executes it with JSON arguments using Registry.
 
-Functions:
-    main: Parse and execute the selected skill command.
-
 Copyright:
-    Copyright (c) 2026 Terry Eppler.
+    Copyright © 2026 Terry Eppler.
 
 License:
     Permission is hereby granted, free of charge, to any person obtaining a copy of this
     software and associated documentation files to use, copy, modify, merge, publish,
     distribute, sublicense, and/or sell copies of the software, subject to inclusion of
     the copyright notice and permission notice in substantial portions of the software.
-    Licensed under the MIT License. See LICENSE.txt.
 
 Contact:
     Terry Eppler, terryeppler@gmail.com or eppler.terry@epa.gov.
@@ -28,7 +24,7 @@ import sys
 
 from fonky.boogr import Error, Logger
 from fonky.monky import throw_if
-from . import SKILL_TOOLS, create_registry
+from skittles import SKILL_TOOLS, create_registry
 
 
 def main( skill: str ) -> int:

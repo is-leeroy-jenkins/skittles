@@ -4,18 +4,14 @@ Purpose:
     Defines the approved tool collections for the bundled skills and constructs
     independent registries for explicitly selected operations.
 
-Functions:
-    create_registry: Construct an independent registry for explicitly selected skill tools.
-
 Copyright:
-    Copyright (c) 2026 Terry Eppler.
+    Copyright © 2026 Terry Eppler.
 
 License:
     Permission is hereby granted, free of charge, to any person obtaining a copy of this
     software and associated documentation files to use, copy, modify, merge, publish,
     distribute, sublicense, and/or sell copies of the software, subject to inclusion of
     the copyright notice and permission notice in substantial portions of the software.
-    Licensed under the MIT License. See LICENSE.txt.
 
 Contact:
     Terry Eppler, terryeppler@gmail.com or eppler.terry@epa.gov.
