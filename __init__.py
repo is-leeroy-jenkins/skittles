@@ -5,15 +5,15 @@ Purpose:
     independent registries for explicitly selected operations.
 
 Copyright (c) 2026 Terry Eppler.
-Licensed under the MIT License. See LICENSE.txt in the Fonky repository.
+Licensed under the MIT License. See LICENSE.txt.
 """
 from __future__ import annotations
 
 from types import MappingProxyType
 from typing import List, Mapping
 
-from ..boogr import Error, Logger
-from ..monky import Registry, throw_if
+from fonky.boogr import Error, Logger
+from fonky.monky import Registry, throw_if
 
 
 # ---------------- SKILL TOOL PROFILES ----------------
@@ -97,15 +97,19 @@ def create_registry( skill: str, names: List[ str ] ) -> Registry:
 	    Registry: Independent registry containing the requested tools.
 
 	Raises:
-	    Error: If the skill or selection is invalid.
+	    Error: If the skill identifier, collection type, or individual tool name
+	        is invalid, a tool is unauthorized or duplicated, or registry
+	        initialization fails.
 	"""
 	try:
 		throw_if( 'skill', skill, str )
 		throw_if( 'names', names, list, allow_empty=True )
 		if skill not in SKILL_TOOLS:
 			raise ValueError( 'Unknown skill.' )
-		if any( name not in SKILL_TOOLS[ skill ] for name in names ):
-			raise PermissionError( 'Tool is outside the skill profile.' )
+		for name in names:
+			throw_if( 'name', name, str )
+			if name not in SKILL_TOOLS[ skill ]:
+				raise PermissionError( 'Tool is outside the skill profile.' )
 		registry = Registry( )
 		registry.select( names )
 		return registry

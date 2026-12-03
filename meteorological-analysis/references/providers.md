@@ -2,7 +2,7 @@
 
 Open-Meteo current/hourly/daily calls accept `lat`, `long`, and `zone`; hourly and daily methods also accept `forecast_days` and `past_days`. Historical weather accepts `location`, ISO `date` (converted to a Python date by Registry), `zone`, and `count`. Google Weather current and alerts accept `address`, with language and timeout options; current also supports `units_system`. Do not send current-weather parameters to a historical-weather tool.
 
-Official sources: [Open-Meteo documentation](https://open-meteo.com/en/docs), [Google Weather API](https://developers.google.com/maps/documentation/weather).
+Official sources: [Open-Meteo forecast documentation](https://open-meteo.com/en/docs), [Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), [Google Weather API](https://developers.google.com/maps/documentation/weather).
 
 ## Execution contract
 

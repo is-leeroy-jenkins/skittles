@@ -4,7 +4,7 @@ description: >-
   Resolve addresses and place identifiers to coordinates, reverse geocode coordinates, and retrieve geographically referenced monitoring locations or earthquake records. Use for location verification, spatial research, and geographic data provenance.
 license: MIT
 compatibility: >-
-  Requires Python 3.11 or later, an installed Fonky package with skittles,
+  Requires Python 3.11 or later, installed Skittles and compatible Fonky packages (Fonky 0.1.0 or later with the required registry and catalog),
   provider dependencies, and host-authorized network access. Some tools
   require credentials configured through Fonky.
 metadata:
@@ -42,21 +42,21 @@ the subset needed for the current task and permitted by the host.
 ## Execution
 
 For a native function-calling host, import `create_registry` from
-`fonky.skittles`. The trusted host supplies the authorized names and retains
+`skittles`. The trusted host supplies the authorized names and retains
 the registry to dispatch model function calls. For example:
 
 ```python
-from fonky.skittles import create_registry
+from skittles import create_registry
 
 registry = create_registry( 'geospatial-research', [ 'geocode_location' ] )
 tools = registry.to_openai_responses( )
-# Dispatch authorized calls using registry.execute(name, arguments).
+# Dispatch authorized calls using registry.execute( name, arguments ).
 ```
 
-The same registry can export `to_openai()`, `to_gemini()`, or `to_grok()`
+The same registry can export `to_openai( )`, `to_gemini( )`, or `to_grok( )`
 for the corresponding supported function-calling format.
 
-For a shell-enabled host with the Fonky package installed, run from this
+For a shell-enabled host with Skittles and Fonky installed, run from this
 skill directory:
 
 ```text
