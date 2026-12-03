@@ -53,7 +53,8 @@ class SkittlesTests( unittest.TestCase ):
 		"""Verify each profile matches its bundled skill and catalog entries.
 
 		Purpose:
-			Verifies the six installed skill bundles, their ordered tool names, catalog entries, provider references, entry-point syntax, and total profile counts.
+			Verifies the six installed skill bundles, their ordered tool names, catalog
+			entries, provider references, entry-point syntax, and total profile counts.
 
 		Returns:
 			None: Assertions verify the documented contract.
@@ -87,7 +88,8 @@ class SkittlesTests( unittest.TestCase ):
 		"""Verify every bundled tool resolves to a declared fetcher method.
 
 		Purpose:
-			Parses the installed Fonky fetcher source and verifies that each registered provider class and method exists.
+			Parses the installed Fonky fetcher source and verifies that each registered
+			provider class and method exists.
 
 		Returns:
 			None: Assertions verify the documented contract.
@@ -108,7 +110,8 @@ class SkittlesTests( unittest.TestCase ):
 		"""Verify empty, independent, and unauthorized selections.
 
 		Purpose:
-			Checks registry isolation, empty selections, invalid skill identifiers, duplicate and unauthorized names, invalid argument types, and lazy provider resolution.
+			Checks registry isolation, empty selections, invalid skill identifiers, duplicate
+			and unauthorized names, invalid argument types, and lazy provider resolution.
 
 		Returns:
 			None: Assertions verify the documented contract.
@@ -136,7 +139,8 @@ class SkittlesTests( unittest.TestCase ):
 		"""Verify actual Registry execution with a controlled callable.
 
 		Purpose:
-			Exercises the existing Registry dispatch and argument binding against an offline provider fixture, including successful execution and rejection of missing required arguments.
+			Exercises the existing Registry dispatch and argument binding against an offline
+			provider fixture, including successful execution and rejection of missing arguments.
 
 		Returns:
 			None: Assertions verify the documented contract.
@@ -170,7 +174,8 @@ class SkittlesTests( unittest.TestCase ):
 		"""Verify CLI dispatch, error status, and out-of-profile rejection.
 
 		Purpose:
-			Checks schema export, execution envelopes, provider failure status, malformed JSON, and argparse rejection of tools outside the selected skill.
+			Checks schema export, execution envelopes, provider failure status, malformed
+			JSON, and argparse rejection of tools outside the selected skill.
 
 		Returns:
 			None: Assertions verify the documented contract.
@@ -205,10 +210,10 @@ class SkittlesTests( unittest.TestCase ):
 		"""Reject malformed and non-object JSON before registry construction.
 
 		Purpose:
-		    Verifies the CLI input contract and error envelope.
+			Verifies the CLI input contract and error envelope.
 
 		Returns:
-		    None: Assertions validate the execution boundary.
+			None: Assertions validate the execution boundary.
 		"""
 		for arguments in ( 'null', '[]', 'true', '123', '"text"', '{' ):
 			with (self.subTest( arguments=arguments ),
@@ -226,10 +231,10 @@ class SkittlesTests( unittest.TestCase ):
 		"""Preserve previously wrapped errors without duplicate logging.
 
 		Purpose:
-		    Verifies that CLI handling does not overwrite originating diagnostics.
+			Verifies that CLI handling does not overwrite originating diagnostics.
 
 		Returns:
-		    None: Assertions validate the original Error object.
+			None: Assertions validate the original Error object.
 		"""
 		error = Error( ValueError( 'Invalid tool' ) )
 		error.module = 'monky'
