@@ -1,5 +1,5 @@
 
-![](skittles/resources/images/skittles.png)
+![](resources/images/skittles.png)
 
 ## Skittles — Agent Skills
 
@@ -13,25 +13,24 @@ copy provider implementations.
 
 | Skill | Purpose | Registered operations |
 | --- | --- | ---: |
-| [Legislative Research](skittles/legislative-research/SKILL.md) | government research | 10 |
-| [Environmental Analysis](skittles/environmental-analysis/SKILL.md) | environment research | 13 |
-| [Meteorological Analysis](skittles/meteorological-analysis/SKILL.md) | weather research | 6 |
-| [Geospatial Research](skittles/geospatial-research/SKILL.md) | geospatial research | 6 |
-| [Scientific Research](skittles/scientific-research/SKILL.md) | science research | 7 |
-| [Demographic Analysis](skittles/demographic-analysis/SKILL.md) | demographics research | 4 |
+| [Legislative Research](legislative-research/SKILL.md) | government research | 10 |
+| [Environmental Analysis](environmental-analysis/SKILL.md) | environment research | 13 |
+| [Meteorological Analysis](meteorological-analysis/SKILL.md) | weather research | 6 |
+| [Geospatial Research](geospatial-research/SKILL.md) | geospatial research | 6 |
+| [Scientific Research](scientific-research/SKILL.md) | science research | 7 |
+| [Demographic Analysis](demographic-analysis/SKILL.md) | demographics research | 4 |
 
 ## Install and discover
 
-Install a compatible Fonky checkout or distribution first (the required Registry and Catalog interfaces are present in Fonky's package-separation branch). From the Skittles checkout, install Skittles in the same Python environment used by PyCharm:
+Install a compatible Fonky checkout or distribution first (the required Registry and Catalog interfaces are present in Fonky's package-separation branch). From the Skittles checkout, install Skittles:
 
 ```powershell
 python -m pip install -e .
-python -c "from skittles.runner import main; print(main.__module__)"
 ```
 
 Configure only the environment variables required by the selected provider
 before importing Fonky. Point a compatible skill host at the individual
-directories under the `skittles/` package directory, or copy the desired complete bundle to its
+directories under the `skittles` package directory, or copy the desired complete bundle to its
 configured skills location. The directory name is intentionally `skittles`;
 hosts that conventionally search a directory named `skills` must be
 configured explicitly. The wheel also includes the skill bundles as package
@@ -65,7 +64,7 @@ valid, and unknown, duplicate, or out-of-profile tools are rejected.
 From an individual skill directory, use the included script. For example:
 
 ```powershell
-Set-Location skittles/legislative-research
+Set-Location legislative-research
 python scripts/run.py --help
 python scripts/run.py schema congress_get_bill
 ```
