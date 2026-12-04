@@ -8,14 +8,13 @@ Classes:
     SkittlesTests: Regression tests for skill profiles, resources, selection, and dispatch.
 
 Copyright:
-    Copyright (c) 2026 Terry Eppler.
+    Copyright © 2026 Terry Eppler.
 
 License:
     Permission is hereby granted, free of charge, to any person obtaining a copy of this
     software and associated documentation files to use, copy, modify, merge, publish,
     distribute, sublicense, and/or sell copies of the software, subject to inclusion of
     the copyright notice and permission notice in substantial portions of the software.
-    Licensed under the MIT License. See LICENSE.txt.
 
 Contact:
     Terry Eppler, terryeppler@gmail.com or eppler.terry@epa.gov.
@@ -57,7 +56,7 @@ class SkittlesTests( unittest.TestCase ):
 			entries, provider references, entry-point syntax, and total profile counts.
 
 		Returns:
-			None: Assertions verify the documented contract.
+			None: This method verifies the documented contract through assertions.
 		"""
 		catalog = Catalog( )
 		root = files( 'skittles' )
@@ -92,7 +91,7 @@ class SkittlesTests( unittest.TestCase ):
 			provider class and method exists.
 
 		Returns:
-			None: Assertions verify the documented contract.
+			None: This method verifies the documented contract through assertions.
 		"""
 		source = files( 'fonky' ).joinpath( 'fetchers.py' )
 		tree = ast.parse( source.read_text( encoding='utf-8-sig' ) )
@@ -114,7 +113,7 @@ class SkittlesTests( unittest.TestCase ):
 			and unauthorized names, invalid argument types, and lazy provider resolution.
 
 		Returns:
-			None: Assertions verify the documented contract.
+			None: This method verifies the documented contract through assertions.
 		"""
 		with patch( 'fonky.monky.import_module' ) as import_module, patch.object( Logger, 'write' ):
 			first = create_registry( 'legislative-research', [ 'congress_get_bill' ] )
@@ -143,7 +142,7 @@ class SkittlesTests( unittest.TestCase ):
 			provider fixture, including successful execution and rejection of missing arguments.
 
 		Returns:
-			None: Assertions verify the documented contract.
+			None: This method verifies the documented contract through assertions.
 		"""
 		def fetch_bill( congress: int, bill_type: str, bill_number: int ) -> dict:
 			"""Return a deterministic provider response.
@@ -178,7 +177,7 @@ class SkittlesTests( unittest.TestCase ):
 			JSON, and argparse rejection of tools outside the selected skill.
 
 		Returns:
-			None: Assertions verify the documented contract.
+			None: This method verifies the documented contract through assertions.
 		"""
 		skill = 'legislative-research'
 		tool = 'congress_get_bill'

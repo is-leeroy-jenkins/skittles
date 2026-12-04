@@ -21,7 +21,6 @@ Repository = "https://github.com/is-leeroy-jenkins/skittles"
 Issues = "https://github.com/is-leeroy-jenkins/skittles/issues"
 
 [tool.setuptools]
-package-dir = { skittles = "." }
 packages = ["skittles"]
 
 [tool.setuptools.package-data]
