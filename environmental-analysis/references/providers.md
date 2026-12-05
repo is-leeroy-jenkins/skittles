@@ -1,4 +1,4 @@
-# Environmental Analysis provider notes
+# Environmental Analysis 
 
 AirNow accepts ZIP code or latitude/longitude and a `distance` argument. FIRMS area retrieval requires `source`; use a verified sensor name and a bounded `area_coordinates` string instead of the default worldwide area. EONET supports event category, status, date, bounding box, and limit filters. OpenAQ latest requires `location_id`. EPA table retrieval requires `table_name`. USGS monitoring and latest-value methods accept monitoring-location identifiers and parameter codes. The historical weather call requires `location` and an ISO `date`.
 
