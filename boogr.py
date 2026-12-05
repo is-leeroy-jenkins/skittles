@@ -59,7 +59,7 @@ from pathlib import Path
 from typing import Any, List
 from urllib.parse import quote, quote_plus
 
-from . import config as cfg
+import config as cfg
 
 
 class Error( Exception ):
