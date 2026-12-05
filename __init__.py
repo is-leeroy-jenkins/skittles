@@ -43,7 +43,7 @@ from __future__ import annotations
 from types import MappingProxyType
 from typing import List, Mapping
 
-from fonky.boogr import Error, Logger
+from boogr import Error, Logger
 from fonky.monky import Registry, throw_if
 
 
