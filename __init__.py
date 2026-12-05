@@ -1,20 +1,42 @@
-"""Reusable Agent Skills profiles for Skittles.
+"""
+    ******************************************************************************************
+      Assembly:                skittles
+      Filename:                __init__.py
+      Author:                  Terry D. Eppler
+      Created:                 09-05-2026
 
-Purpose:
-    Defines the approved tool collections for the bundled skills and constructs
-    independent registries for explicitly selected operations.
+      Last Modified By:        Terry D. Eppler
+      Last Modified On:        09-06-2026
+    ******************************************************************************************
+    <copyright file="claude.py" company="Terry D. Eppler">
 
-Copyright:
-    Copyright © 2026 Terry Eppler.
+         __init__.py
+         Copyright © 2026 Terry D. Eppler
 
-License:
-    Permission is hereby granted, free of charge, to any person obtaining a copy of this
-    software and associated documentation files to use, copy, modify, merge, publish,
-    distribute, sublicense, and/or sell copies of the software, subject to inclusion of
-    the copyright notice and permission notice in substantial portions of the software.
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the “Software”), to deal
+     in the Software without restriction, including without limitation the rights
+     to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+     of the Software, and to permit persons to whom the Software is furnished to do so,
+     subject to the following conditions:
 
-Contact:
-    Terry Eppler, terryeppler@gmail.com or eppler.terry@epa.gov.
+     The above copyright notice and this permission notice shall be included in all
+     copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+     PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+     HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+     CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+     OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+     You can contact me at: terryeppler@gmail.com or eppler.terry@epa.gov
+
+    </copyright>
+    <summary>
+        __init__.py
+    </summary>
+    ******************************************************************************************
 """
 from __future__ import annotations
 
@@ -111,8 +133,6 @@ def create_registry( skill: str, names: List[ str ] ) -> Registry:
 			initialization fails.
 	"""
 	try:
-		# -------- ARGUMENT VALIDATION --------
-
 		throw_if( 'skill', skill, str )
 		throw_if( 'names', names, list, allow_empty=True )
 		if skill not in SKILL_TOOLS:
