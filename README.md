@@ -1,14 +1,14 @@
-
+###### skittles
 ![](resources/images/skittles.png)
 
-## Skittles — Agent Skills
+## Agent Skills
 
 Skittles is an independent collection of reusable
 [Agent Skills](https://agentskills.io/specification). Each directory is a
 standalone skill bundle with a `SKILL.md`, a fixed-profile Python entry point,
 and provider notes. The bundles reuse the installed Fonky package and do not
 copy provider implementations.
-
+___
 ## Skill collection
 
 | Skill | Purpose | Registered operations |
