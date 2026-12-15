@@ -1,7 +1,6 @@
 ###### skittles
 ![](resources/images/skittles.png)
 
-## Agent Skills
 
 Skittles is an independent collection of reusable
 [Agent Skills](https://agentskills.io/specification). Each directory is a
