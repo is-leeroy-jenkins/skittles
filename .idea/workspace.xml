@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="396c8bc0-6b48-486d-8688-efbd3ff23893" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/test-skittles.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/git_toolbox_prj.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/icon.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/skittles.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/boogr.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/config.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/demographic-analysis/SKILL.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/demographic-analysis/references/providers.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/demographic-analysis/scripts/run.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/environmental-analysis/SKILL.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/environmental-analysis/references/providers.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/environmental-analysis/scripts/run.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/geospatial-research/SKILL.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/geospatial-research/references/providers.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/geospatial-research/scripts/run.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/legislative-research/SKILL.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/legislative-research/references/providers.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/legislative-research/scripts/run.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/meteorological-analysis/SKILL.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/meteorological-analysis/references/providers.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/meteorological-analysis/scripts/run.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/runner.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scientific-research/SKILL.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scientific-research/references/providers.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scientific-research/scripts/run.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_skittles.py" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 2
+}]]></component>
+  <component name="ProjectId" id="3NWz1Yp1ALOc4fN0QgFmnCdH0Tm" />
+  <component name="ProjectViewState">
+    <option name="foldersAlwaysOnTop" value="false" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showExcludedFiles" value="false" />
+    <option name="showLibraryContents" value="true" />
+    <option name="showMembers" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-PY-263.7307.351" />
+        <option value="bundled-python-sdk-342d7f33e45b-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.351" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="396c8bc0-6b48-486d-8688-efbd3ff23893" name="Changes" comment="" />
+      <created>1797377397023</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797377397023</updated>
+      <workItem from="1797377398372" duration="16000" />
+    </task>
+    <servers />
+  </component>
+</project>

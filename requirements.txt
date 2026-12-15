@@ -1,20 +1,3 @@
-# ==================================================================================================
-# Fonky Requirements
-# --------------------------------------------------------------------------------------------------
-# Purpose:
-#   Runtime dependencies for Fonky, including its literal LangChain @tool integration.
-#
-# Notes:
-#   - This file intentionally favors package families already reflected in fetchers.py/loaders.py.
-#   - Some packages are heavy, especially cartopy, crawl4ai, playwright, unstructured, and OCR tools.
-#   - If deployment size matters, split this into requirements-core.txt and requirements-optional.txt.
-# ==================================================================================================
-
-# --------------------------------------------------------------------------------------------------
-# Core Python Data / Validation
-# --------------------------------------------------------------------------------------------------
-fonky
-
 # --------------------------------------------------------------------------------------------------
 # MkDocs
 # --------------------------------------------------------------------------------------------------
