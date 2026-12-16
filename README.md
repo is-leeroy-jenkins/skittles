@@ -297,6 +297,12 @@ ___
 <details>
 <summary><strong>global-health</strong></summary>
 
+___
+
+- Look up WHO indicator definitions and query the Athena service for global health data.
+
+[Skill guide](global-health/SKILL.md) · [Tool reference](global-health/references/REFERENCE.md) · [Dependencies](global-health/requirements.txt) · [Back to index](#skill-index)
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -304,9 +310,6 @@ ___
 | [fetch_indicator_registry.py](global-health/scripts/fetch_indicator_registry.py) | Retrieve the WHO indicator metadata registry. | Request the registry webpage with the configured key header when present. Decode JSON when the content type includes application/json. Otherwise retain response text under html. |
 | [fetch_athena.py](global-health/scripts/fetch_athena.py) | Retrieve GHO API data using a relative path. | Normalize the query path, attach the requested $format parameter and configured key header when present, and issue a GET request. Decode JSON for application/json responses. Otherwise retain response text. |
 
-Look up WHO indicator definitions and query the Athena service for global health data.
-
-[Skill guide](global-health/SKILL.md) · [Tool reference](global-health/references/REFERENCE.md) · [Dependencies](global-health/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -314,6 +317,12 @@ Look up WHO indicator definitions and query the Athena service for global health
 
 <details>
 <summary><strong>global-imagery</strong></summary>
+
+___
+
+- Discover map services and request imagery through WMS. Build map URLs or retrieve a map in Mercator projection.
+
+[Skill guide](global-imagery/SKILL.md) · [Tool reference](global-imagery/references/REFERENCE.md) · [Dependencies](global-imagery/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -324,9 +333,6 @@ Look up WHO indicator definitions and query the Athena service for global health
 | [fetch_map_services.py](global-imagery/scripts/fetch_map_services.py) | Download the predefined global MODIS image. | Request the global MODIS Terra true-color image for 2021-09-21 in EPSG:4326 at 1200 by 600 pixels and save the PNG in python-examples. |
 | [fetch_mercator_map.py](global-imagery/scripts/fetch_mercator_map.py) | Download the predefined Mercator Landsat image. | Request the Landsat WELD annual reflectance image for 2000-12-01 in EPSG:3857 at 600 by 600 pixels and save the PNG in python-examples. |
 
-Discover map services and request imagery through WMS. Build map URLs or retrieve a map in Mercator projection.
-
-[Skill guide](global-imagery/SKILL.md) · [Tool reference](global-imagery/references/REFERENCE.md) · [Dependencies](global-imagery/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -334,6 +340,12 @@ Discover map services and request imagery through WMS. Build map URLs or retriev
 
 <details>
 <summary><strong>google-drive</strong></summary>
+
+___
+
+- Retrieve documents from Google Drive with LangChain. Inspect the supported file types, templates, and retrieval modes.
+
+[Skill guide](google-drive/SKILL.md) · [Tool reference](google-drive/references/REFERENCE.md) · [Dependencies](google-drive/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -343,9 +355,6 @@ Discover map services and request imagery through WMS. Build map URLs or retriev
 | [mode_options.py](google-drive/scripts/mode_options.py) | Return retrieval mode options. | Expose the document and snippet modes accepted by fetch. |
 | [fetch.py](google-drive/scripts/fetch.py) | Retrieve matching Google Drive documents. | Validate the selected template, mode, result range, and optional MIME filter. Use a wildcard for an empty query in supported folder or MIME templates, construct the retriever with configured credential paths, and invoke it. |
 
-Retrieve documents from Google Drive with LangChain. Inspect the supported file types, templates, and retrieval modes.
-
-[Skill guide](google-drive/SKILL.md) · [Tool reference](google-drive/references/REFERENCE.md) · [Dependencies](google-drive/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -354,6 +363,12 @@ Retrieve documents from Google Drive with LangChain. Inspect the supported file 
 <details>
 <summary><strong>google-geocoding</strong></summary>
 
+___
+
+- Find coordinates for an address, reverse geocode a point, or look up a location by Google place ID.
+
+[Skill guide](google-geocoding/SKILL.md) · [Tool reference](google-geocoding/references/REFERENCE.md) · [Dependencies](google-geocoding/requirements.txt) · [Back to index](#skill-index)
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -361,9 +376,6 @@ Retrieve documents from Google Drive with LangChain. Inspect the supported file 
 | [fetch_reverse.py](google-geocoding/scripts/fetch_reverse.py) | Reverse-geocode geographic coordinates. | Validate finite geographic coordinates, construct the latlng parameter, and attach optional result and location type filters. |
 | [fetch_place.py](google-geocoding/scripts/fetch_place.py) | Geocode a Google place identifier. | Submit a place identifier with the requested language and optional region. |
 
-Find coordinates for an address, reverse geocode a point, or look up a location by Google place ID.
-
-[Skill guide](google-geocoding/SKILL.md) · [Tool reference](google-geocoding/references/REFERENCE.md) · [Dependencies](google-geocoding/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -371,6 +383,12 @@ Find coordinates for an address, reverse geocode a point, or look up a location 
 
 <details>
 <summary><strong>google-maps</strong></summary>
+
+___
+
+- Validate postal addresses, convert between addresses and coordinates, and request directions between locations.
+
+[Skill guide](google-maps/SKILL.md) · [Tool reference](google-maps/references/REFERENCE.md) · [Dependencies](google-maps/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -380,9 +398,6 @@ Find coordinates for an address, reverse geocode a point, or look up a location 
 | [validate_address.py](google-maps/scripts/validate_address.py) | Submit postal address lines for validation. | Send the supplied address lines as JSON to the Address Validation API and retain its decoded response. |
 | [request_directions.py](google-maps/scripts/request_directions.py) | Retrieve directions between two locations. | Submit origin, destination, and travel mode to the Directions API and retain the first route when one is available. |
 
-Validate postal addresses, convert between addresses and coordinates, and request directions between locations.
-
-[Skill guide](google-maps/SKILL.md) · [Tool reference](google-maps/references/REFERENCE.md) · [Dependencies](google-maps/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -391,14 +406,16 @@ Validate postal addresses, convert between addresses and coordinates, and reques
 <details>
 <summary><strong>google-search</strong></summary>
 
+___
+
+- Search the web or find images through a configured Google Programmable Search engine.
+
+[Skill guide](google-search/SKILL.md) · [Tool reference](google-search/references/REFERENCE.md) · [Dependencies](google-search/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
 | [fetch.py](google-search/scripts/fetch.py) | Execute a Google Custom Search request. | Validate the nonblank query and requested result bounds, retain any supplied search engine override, assemble search filters, send an HTTP GET request, and store the decoded JSON response. Image filters are included only for image searches. |
 
-Search the web or find images through a configured Google Programmable Search engine.
-
-[Skill guide](google-search/SKILL.md) · [Tool reference](google-search/references/REFERENCE.md) · [Dependencies](google-search/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -406,6 +423,12 @@ Search the web or find images through a configured Google Programmable Search en
 
 <details>
 <summary><strong>google-weather</strong></summary>
+
+---
+
+- Resolve a location and retrieve current conditions, hourly or daily forecasts, recent hourly observations, and weather alerts.
+
+[Skill guide](google-weather/SKILL.md) · [Tool reference](google-weather/references/REFERENCE.md) · [Dependencies](google-weather/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -417,9 +440,6 @@ Search the web or find images through a configured Google Programmable Search en
 | [fetch_hourly_history.py](google-weather/scripts/fetch_hourly_history.py) | Retrieve historical hourly weather. | Validate the historical horizon, geocode the address, and request hourly weather history. |
 | [fetch_alerts.py](google-weather/scripts/fetch_alerts.py) | Retrieve public weather alerts. | Resolve the address and request public alerts in the selected language. |
 
-Resolve a location and retrieve current conditions, hourly or daily forecasts, recent hourly observations, and weather alerts.
-
-[Skill guide](google-weather/SKILL.md) · [Tool reference](google-weather/references/REFERENCE.md) · [Dependencies](google-weather/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -427,6 +447,12 @@ Resolve a location and retrieve current conditions, hourly or daily forecasts, r
 
 <details>
 <summary><strong>gov-data</strong></summary>
+
+___
+
+- Search GovInfo publications, inspect a publication package, or browse records in a collection.
+
+[Skill guide](gov-data/SKILL.md) · [Tool reference](gov-data/references/REFERENCE.md) · [Dependencies](gov-data/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -437,9 +463,6 @@ Resolve a location and retrieve current conditions, hourly or daily forecasts, r
 | [fetch_package_summary.py](gov-data/scripts/fetch_package_summary.py) | Retrieve a GovInfo package summary. | Request the package summary endpoint by package identifier and package its decoded response. |
 | [fetch_collection.py](gov-data/scripts/fetch_collection.py) | Retrieve GovInfo collection packages. | Build the collection endpoint using the collection code and start-date path value, attach pagination parameters, and package the decoded response. |
 
-Search GovInfo publications, inspect a publication package, or browse records in a collection.
-
-[Skill guide](gov-data/SKILL.md) · [Tool reference](gov-data/references/REFERENCE.md) · [Dependencies](gov-data/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -448,15 +471,17 @@ Search GovInfo publications, inspect a publication package, or browse records in
 <details>
 <summary><strong>grokipedia</strong></summary>
 
+___
+
+- Search Grokipedia for matching entries and retrieve a selected page for closer reading.
+
+[Skill guide](grokipedia/SKILL.md) · [Tool reference](grokipedia/references/REFERENCE.md) · [Dependencies](grokipedia/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
 | [fetch_search.py](grokipedia/scripts/fetch_search.py) | Search Grokipedia pages. | Validate required search arguments, instantiate GrokipediaClient without explicit credentials, invoke search, and package its response. |
 | [fetch_page.py](grokipedia/scripts/fetch_page.py) | Retrieve a Grokipedia page. | Validate the page and content flag, instantiate GrokipediaClient without explicit credentials, invoke get_page, and package its response. |
 
-Search Grokipedia for matching entries and retrieve a selected page for closer reading.
-
-[Skill guide](grokipedia/SKILL.md) · [Tool reference](grokipedia/references/REFERENCE.md) · [Dependencies](grokipedia/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -465,6 +490,11 @@ Search Grokipedia for matching entries and retrieve a selected page for closer r
 <details>
 <summary><strong>health-data</strong></summary>
 
+___
+
+- Inspect a health dataset’s metadata and retrieve rows from a Socrata-compatible public health portal.
+
+[Skill guide](health-data/SKILL.md) · [Tool reference](health-data/references/REFERENCE.md) · [Dependencies](health-data/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -473,9 +503,6 @@ Search Grokipedia for matching entries and retrieve a selected page for closer r
 | [fetch_metadata.py](health-data/scripts/fetch_metadata.py) | Retrieve dataset metadata. | Normalize the domain and dataset identifier, construct the metadata endpoint, attach the application token if configured, issue a GET request, and decode JSON. |
 | [fetch_rows.py](health-data/scripts/fetch_rows.py) | Retrieve dataset rows. | Normalize endpoint identifiers, validate pagination, assemble optional SoQL clauses, issue a GET request with the configured application token when present, and package the decoded response. |
 
-Inspect a health dataset’s metadata and retrieve rows from a Socrata-compatible public health portal.
-
-[Skill guide](health-data/SKILL.md) · [Tool reference](health-data/references/REFERENCE.md) · [Dependencies](health-data/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -484,6 +511,11 @@ Inspect a health dataset’s metadata and retrieve rows from a Socrata-compatibl
 <details>
 <summary><strong>historical-weather</strong></summary>
 
+___
+
+- Resolve a place name and retrieve historical weather at daily or hourly intervals.
+
+[Skill guide](historical-weather/SKILL.md) · [Tool reference](historical-weather/references/REFERENCE.md) · [Dependencies](historical-weather/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -491,9 +523,6 @@ Inspect a health dataset’s metadata and retrieve rows from a Socrata-compatibl
 | [fetch_historical.py](historical-weather/scripts/fetch_historical.py) | Retrieve historical weather for one date. | Validate geographic bounds and the datetime.date input, use its ISO representation as both archive start and end date, and request daily and hourly metrics with a fixed thirty-second timeout. |
 | [fetch.py](historical-weather/scripts/fetch.py) | Retrieve historical weather for a named location. | Resolve the location, return a diagnostic dictionary if no usable coordinates are available, otherwise retrieve the requested date and attach geocoding metadata. |
 
-Resolve a place name and retrieve historical weather at daily or hourly intervals.
-
-[Skill guide](historical-weather/SKILL.md) · [Tool reference](historical-weather/references/REFERENCE.md) · [Dependencies](historical-weather/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -502,15 +531,18 @@ Resolve a place name and retrieve historical weather at daily or hourly interval
 <details>
 <summary><strong>internet-archive</strong></summary>
 
+___
+
+- Search Internet Archive holdings and narrow the results by collection or media type.
+
+[Skill guide](internet-archive/SKILL.md) · [Tool reference](internet-archive/references/REFERENCE.md) · [Dependencies](internet-archive/requirements.txt) · [Back to index](#skill-index)
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
 | [build_query.py](internet-archive/scripts/build_query.py) | Construct an advanced-search expression. | Wrap the stripped keyword expression in parentheses and append nonblank media-type and collection clauses using AND. |
 | [fetch.py](internet-archive/scripts/fetch.py) | Search Internet Archive metadata. | Validate paging, select default or caller-supplied fields, construct the search expression, request JSON, and return it with operation metadata. |
 
-Search Internet Archive holdings and narrow the results by collection or media type.
-
-[Skill guide](internet-archive/SKILL.md) · [Tool reference](internet-archive/references/REFERENCE.md) · [Dependencies](internet-archive/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -519,6 +551,11 @@ Search Internet Archive holdings and narrow the results by collection or media t
 <details>
 <summary><strong>nasa-firms</strong></summary>
 
+___
+
+- Check sensor data availability and retrieve fire detections for an area. Convert FIRMS CSV results into rows and summaries.
+
+[Skill guide](nasa-firms/SKILL.md) · [Tool reference](nasa-firms/references/REFERENCE.md) · [Dependencies](nasa-firms/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -530,9 +567,6 @@ Search Internet Archive holdings and narrow the results by collection or media t
 | [fetch_area.py](nasa-firms/scripts/fetch_area.py) | Retrieve FIRMS area fire-detection records. | Validate source, geographic selector, integer day range and optional date. Construct the authenticated area CSV path, retrieve and parse records, and package the response. |
 | [fetch_data_availability.py](nasa-firms/scripts/fetch_data_availability.py) | Retrieve FIRMS sensor data availability. | Validate sensor, construct the authenticated data_availability CSV path, retrieve and parse records, and package the result. |
 
-Check sensor data availability and retrieve fire detections for an area. Convert FIRMS CSV results into rows and summaries.
-
-[Skill guide](nasa-firms/SKILL.md) · [Tool reference](nasa-firms/references/REFERENCE.md) · [Dependencies](nasa-firms/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -541,6 +575,11 @@ Check sensor data availability and retrieve fire detections for an area. Convert
 <details>
 <summary><strong>national-map</strong></summary>
 
+___
+
+- Browse USGS National Map datasets and find downloadable products that cover a geographic bounding box.
+
+[Skill guide](national-map/SKILL.md) · [Tool reference](national-map/references/REFERENCE.md) · [Dependencies](national-map/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -552,9 +591,6 @@ Check sensor data availability and retrieve fire detections for an area. Convert
 | [fetch_datasets.py](national-map/scripts/fetch_datasets.py) | Retrieve TNMAccess dataset metadata. | Request the datasets endpoint, extract records, shape dataset rows, and package the result. |
 | [fetch_products.py](national-map/scripts/fetch_products.py) | Search TNMAccess products. | Validate geographic bounds and pagination, attach optional dataset, search and format filters, retrieve products, and shape metadata rows. |
 
-Browse USGS National Map datasets and find downloadable products that cover a geographic bounding box.
-
-[Skill guide](national-map/SKILL.md) · [Tool reference](national-map/references/REFERENCE.md) · [Dependencies](national-map/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -563,6 +599,11 @@ Browse USGS National Map datasets and find downloadable products that cover a ge
 <details>
 <summary><strong>naval-observatory</strong></summary>
 
+___
+
+- Retrieve U.S. Naval Observatory celestial navigation data for a specified observation date, time, and location.
+
+[Skill guide](naval-observatory/SKILL.md) · [Tool reference](naval-observatory/references/REFERENCE.md) · [Dependencies](naval-observatory/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -571,9 +612,6 @@ Browse USGS National Map datasets and find downloadable products that cover a ge
 | [validate_coordinates.py](naval-observatory/scripts/validate_coordinates.py) | Validate geographic coordinates. | Check that latitude and longitude are finite and within their respective geographic bounds. |
 | [fetch_celnav.py](naval-observatory/scripts/fetch_celnav.py) | Retrieve celestial-navigation data. | Validate observation inputs, send the date, time, and coordinate pair to the USNO celnav endpoint, check HTTP status and provider errors, and package the JSON object. |
 
-Retrieve U.S. Naval Observatory celestial navigation data for a specified observation date, time, and location.
-
-[Skill guide](naval-observatory/SKILL.md) · [Tool reference](naval-observatory/references/REFERENCE.md) · [Dependencies](naval-observatory/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -582,6 +620,11 @@ Retrieve U.S. Naval Observatory celestial navigation data for a specified observ
 <details>
 <summary><strong>nearby-objects</strong></summary>
 
+___
+
+- Explore close approaches, small-body records, and fireball reports. Look up potential human exploration targets in NHATS.
+
+[Skill guide](nearby-objects/SKILL.md) · [Tool reference](nearby-objects/references/REFERENCE.md) · [Dependencies](nearby-objects/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -592,9 +635,6 @@ Retrieve U.S. Naval Observatory celestial navigation data for a specified observ
 | [fetch_nhats_object.py](nearby-objects/scripts/fetch_nhats_object.py) | Retrieve accessibility data for a designated object. | Validate the object designation and mission filters and request individual NHATS data. |
 | [fetch_fireballs.py](nearby-objects/scripts/fetch_fireballs.py) | Retrieve fireball observations. | Validate the record limit and optional minimum date, then query fireball.api and package its tabular response. |
 
-Explore close approaches, small-body records, and fireball reports. Look up potential human exploration targets in NHATS.
-
-[Skill guide](nearby-objects/SKILL.md) · [Tool reference](nearby-objects/references/REFERENCE.md) · [Dependencies](nearby-objects/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -603,6 +643,11 @@ Explore close approaches, small-body records, and fireball reports. Look up pote
 <details>
 <summary><strong>open-aq</strong></summary>
 
+___
+
+- Find OpenAQ monitoring locations by country, provider, or measured pollutant. Retrieve the latest readings by location or parameter.
+
+[Skill guide](open-aq/SKILL.md) · [Tool reference](open-aq/references/REFERENCE.md) · [Dependencies](open-aq/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -620,9 +665,6 @@ Explore close approaches, small-body records, and fireball reports. Look up pote
 | [fetch_locations.py](open-aq/scripts/fetch_locations.py) | Retrieve OpenAQ monitoring locations. | Validate optional country identifier, coordinate pair, radius and pagination, attach optional provider and parameter filters, and shape location results. Radius is submitted even when coordinates are omitted. |
 | [fetch_latest.py](open-aq/scripts/fetch_latest.py) | Retrieve latest measurements by location. | Validate the location identifier, request its latest endpoint without pagination arguments, and shape measurement records. |
 
-Find OpenAQ monitoring locations by country, provider, or measured pollutant. Retrieve the latest readings by location or parameter.
-
-[Skill guide](open-aq/SKILL.md) · [Tool reference](open-aq/references/REFERENCE.md) · [Dependencies](open-aq/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -631,6 +673,11 @@ Find OpenAQ monitoring locations by country, provider, or measured pollutant. Re
 <details>
 <summary><strong>open-science</strong></summary>
 
+___
+
+- Look up a research dataset by accession and retrieve its metadata, assay details, or associated data.
+
+[Skill guide](open-science/SKILL.md) · [Tool reference](open-science/references/REFERENCE.md) · [Dependencies](open-science/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -641,9 +688,6 @@ Find OpenAQ monitoring locations by country, provider, or measured pollutant. Re
 | [fetch_assays.py](open-science/scripts/fetch_assays.py) | Retrieve assay information. | Parse the query into parameters, validate and attach the format, and request the assays endpoint. |
 | [fetch_data.py](open-science/scripts/fetch_data.py) | Retrieve OSDR data. | Parse the query into parameters, validate and attach the format, and request the data endpoint. |
 
-Look up a research dataset by accession and retrieve its metadata, assay details, or associated data.
-
-[Skill guide](open-science/SKILL.md) · [Tool reference](open-science/references/REFERENCE.md) · [Dependencies](open-science/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -651,6 +695,12 @@ Look up a research dataset by accession and retrieve its metadata, assay details
 
 <details>
 <summary><strong>open-sky</strong></summary>
+
+___
+
+- Retrieve aircraft positions, flight histories, airport arrivals and departures, or a flight track from OpenSky.
+
+[Skill guide](open-sky/SKILL.md) · [Tool reference](open-sky/references/REFERENCE.md) · [Dependencies](open-sky/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -668,9 +718,6 @@ Look up a research dataset by accession and retrieve its metadata, assay details
 | [fetch_departures_airport.py](open-sky/scripts/fetch_departures_airport.py) | Retrieve historical departures from an airport. | Validate airport code and epoch range, request departures, and normalize records. No maximum interval is enforced locally. |
 | [fetch_track_aircraft.py](open-sky/scripts/fetch_track_aircraft.py) | Retrieve an aircraft track. | Validate the aircraft address and optional epoch, use zero when time_value is None, request the track endpoint, and normalize path records. |
 
-Retrieve aircraft positions, flight histories, airport arrivals and departures, or a flight track from OpenSky.
-
-[Skill guide](open-sky/SKILL.md) · [Tool reference](open-sky/references/REFERENCE.md) · [Dependencies](open-sky/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -679,6 +726,11 @@ Retrieve aircraft positions, flight histories, airport arrivals and departures, 
 <details>
 <summary><strong>open-weather</strong></summary>
 
+___
+
+- Find a location with Open-Meteo and retrieve current conditions or hourly and daily forecasts.
+
+[Skill guide](open-weather/SKILL.md) · [Tool reference](open-weather/references/REFERENCE.md) · [Dependencies](open-weather/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -688,9 +740,6 @@ Retrieve aircraft positions, flight histories, airport arrivals and departures, 
 | [fetch_daily.py](open-weather/scripts/fetch_daily.py) | Retrieve daily weather by coordinates. | Validate coordinates and timezone, submit configured daily variables and requested forecast and preceding days using a fixed thirty-second timeout. |
 | [fetch.py](open-weather/scripts/fetch.py) | Retrieve weather for a named location. | Geocode the location, return a diagnostic dictionary if no usable coordinates are available, otherwise dispatch the selected weather mode and attach geocoding metadata. |
 
-Find a location with Open-Meteo and retrieve current conditions or hourly and daily forecasts.
-
-[Skill guide](open-weather/SKILL.md) · [Tool reference](open-weather/references/REFERENCE.md) · [Dependencies](open-weather/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -698,6 +747,12 @@ Find a location with Open-Meteo and retrieve current conditions or hourly and da
 
 <details>
 <summary><strong>purple-air</strong></summary>
+
+___
+
+- Find PurpleAir sensors within a bounding box, select measurement fields, and summarize readings for a sensor or an area.
+
+[Skill guide](purple-air/SKILL.md) · [Tool reference](purple-air/references/REFERENCE.md) · [Dependencies](purple-air/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -710,9 +765,6 @@ Find a location with Open-Meteo and retrieve current conditions or hourly and da
 | [fetch_sensors.py](purple-air/scripts/fetch_sensors.py) | Retrieve sensors within a geographic bounding box. | Validate bounding coordinates and integer filters, normalize requested fields, request sensors, and shape the returned array records. |
 | [fetch_sensor.py](purple-air/scripts/fetch_sensor.py) | Retrieve an individual PurpleAir sensor. | Validate sensor index, normalize fields, request its endpoint, and shape detail metadata. |
 
-Find PurpleAir sensors within a bounding box, select measurement fields, and summarize readings for a sensor or an area.
-
-[Skill guide](purple-air/SKILL.md) · [Tool reference](purple-air/references/REFERENCE.md) · [Dependencies](purple-air/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -721,6 +773,11 @@ Find PurpleAir sensors within a bounding box, select measurement fields, and sum
 <details>
 <summary><strong>satellite-center</strong></summary>
 
+___
+
+- List observatories and ground stations and retrieve location data for selected objects.
+
+[Skill guide](satellite-center/SKILL.md) · [Tool reference](satellite-center/references/REFERENCE.md) · [Dependencies](satellite-center/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -728,9 +785,6 @@ Find PurpleAir sensors within a bounding box, select measurement fields, and sum
 | [fetch_ground_stations.py](satellite-center/scripts/fetch_ground_stations.py) | Retrieve the ground-station inventory. | Construct SscWs with the current user-agent and timeout, request ground-station metadata, check the returned dictionary and status, and retain its GroundStation records. |
 | [fetch_locations.py](satellite-center/scripts/fetch_locations.py) | Retrieve spacecraft location data. | Validate SSC identifiers, coordinate systems, UTC interval, and resolution factor. Construct the REST endpoint and return its decoded response after checking HTTP and provider status. |
 
-List observatories and ground stations and retrieve location data for selected objects.
-
-[Skill guide](satellite-center/SKILL.md) · [Tool reference](satellite-center/references/REFERENCE.md) · [Dependencies](satellite-center/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -739,6 +793,11 @@ List observatories and ground stations and retrieve location data for selected o
 <details>
 <summary><strong>socrata-data</strong></summary>
 
+___
+
+- Inspect a dataset’s metadata and query rows by portal domain and dataset identifier across Socrata-compatible sites.
+
+[Skill guide](socrata-data/SKILL.md) · [Tool reference](socrata-data/references/REFERENCE.md) · [Dependencies](socrata-data/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -747,9 +806,6 @@ List observatories and ground stations and retrieve location data for selected o
 | [fetch_metadata.py](socrata-data/scripts/fetch_metadata.py) | Retrieve dataset metadata. | Normalize the domain and dataset identifier, construct the metadata endpoint, attach the application token if configured, issue a GET request, and decode JSON. |
 | [fetch_rows.py](socrata-data/scripts/fetch_rows.py) | Retrieve dataset rows. | Normalize endpoint identifiers, validate pagination, assemble optional SoQL clauses, issue a GET request with the configured application token when present, and package the decoded response. |
 
-Inspect a dataset’s metadata and query rows by portal domain and dataset identifier across Socrata-compatible sites.
-
-[Skill guide](socrata-data/SKILL.md) · [Tool reference](socrata-data/references/REFERENCE.md) · [Dependencies](socrata-data/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -758,15 +814,18 @@ Inspect a dataset’s metadata and query rows by portal domain and dataset ident
 <details>
 <summary><strong>space-weather</strong></summary>
 
+___
+
+- Retrieve NASA DONKI space weather records for a selected event type and date range.
+
+[Skill guide](space-weather/SKILL.md) · [Tool reference](space-weather/references/REFERENCE.md) · [Dependencies](space-weather/requirements.txt) · [Back to index](#skill-index)
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
 | [fetch_endpoint.py](space-weather/scripts/fetch_endpoint.py) | Retrieve a DONKI endpoint response. | Validate the endpoint and paired date interval, add applicable IPS, CMEAnalysis, or notification filters, request JSON, check provider errors, and exclude the API key from returned parameters. |
 | [fetch.py](space-weather/scripts/fetch.py) | Dispatch a DONKI retrieval operation. | Map the selected operation to its provider endpoint and delegate with date and endpoint-specific filters. |
 
-Retrieve NASA DONKI space weather records for a selected event type and date range.
-
-[Skill guide](space-weather/SKILL.md) · [Tool reference](space-weather/references/REFERENCE.md) · [Dependencies](space-weather/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -775,6 +834,11 @@ Retrieve NASA DONKI space weather records for a selected event type and date ran
 <details>
 <summary><strong>star-chart</strong></summary>
 
+___
+
+- Search for an astronomical object and retrieve a static sky chart by object name or coordinates.
+
+[Skill guide](star-chart/SKILL.md) · [Tool reference](star-chart/references/REFERENCE.md) · [Dependencies](star-chart/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -783,9 +847,6 @@ Retrieve NASA DONKI space weather records for a selected event type and date ran
 | [fetch_coordinate_chart.py](star-chart/scripts/fetch_coordinate_chart.py) | Construct an interactive coordinate chart URL. | Prepare a coordinate chart URL with marker and overlay settings. Grid, line and boundary flags use inverted numeric encoding. No HTTP request is issued. |
 | [fetch_static_chart.py](star-chart/scripts/fetch_static_chart.py) | Construct a static chart image URL. | Prepare a static image URL with coordinates, dimensions, magnitude threshold, imagery source, and overlays without downloading the image. |
 
-Search for an astronomical object and retrieve a static sky chart by object name or coordinates.
-
-[Skill guide](star-chart/SKILL.md) · [Tool reference](star-chart/references/REFERENCE.md) · [Dependencies](star-chart/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -794,6 +855,11 @@ Search for an astronomical object and retrieve a static sky chart by object name
 <details>
 <summary><strong>star-map</strong></summary>
 
+___
+
+- Generate interactive sky map links for an object or sky position and retrieve a snapshot.
+
+[Skill guide](star-map/SKILL.md) · [Tool reference](star-map/references/REFERENCE.md) · [Dependencies](star-map/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -802,9 +868,6 @@ Search for an astronomical object and retrieve a static sky chart by object name
 | [fetch_coordinate_link.py](star-map/scripts/fetch_coordinate_link.py) | Retrieve an interactive coordinate map page. | Construct a coordinate-centered URL with marker, grid, and constellation options, issue a GET request, and return metadata and an HTML preview. |
 | [fetch_snapshot.py](star-map/scripts/fetch_snapshot.py) | Retrieve snapshot image links. | Request the coordinate-centered snapshot page, extract image-format links, and prefer PNG over JPEG without downloading the linked images. |
 
-Generate interactive sky map links for an object or sky position and retrieve a snapshot.
-
-[Skill guide](star-map/SKILL.md) · [Tool reference](star-map/references/REFERENCE.md) · [Dependencies](star-map/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -813,14 +876,17 @@ Generate interactive sky map links for an object or sky position and retrieve a 
 <details>
 <summary><strong>the-news</strong></summary>
 
+___
+
+- Search for news articles using the filters available for the selected news endpoint.
+
+[Skill guide](the-news/SKILL.md) · [Tool reference](the-news/references/REFERENCE.md) · [Dependencies](the-news/requirements.txt) · [Back to index](#skill-index)
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
 | [fetch.py](the-news/scripts/fetch.py) | Retrieve news articles, headlines, or sources. | Select the requested endpoint, assemble only its applicable filters with the configured API token, send an HTTP GET request, check its status, and return decoded JSON. |
 
-Search for news articles using the filters available for the selected news endpoint.
-
-[Skill guide](the-news/SKILL.md) · [Tool reference](the-news/references/REFERENCE.md) · [Dependencies](the-news/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -829,6 +895,11 @@ Search for news articles using the filters available for the selected news endpo
 <details>
 <summary><strong>tides-and-currents</strong></summary>
 
+___
+
+- Look up a NOAA station and compare observed water levels with predicted tides for a chosen date range and datum.
+
+[Skill guide](tides-and-currents/SKILL.md) · [Tool reference](tides-and-currents/references/REFERENCE.md) · [Dependencies](tides-and-currents/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -843,9 +914,6 @@ Search for news articles using the filters available for the selected news endpo
 | [fetch_water_level.py](tides-and-currents/scripts/fetch_water_level.py) | Retrieve water-level observations. | Validate station, dates, datum, units and timezone. Request the water_level product and shape the returned observation records. |
 | [fetch_tide_predictions.py](tides-and-currents/scripts/fetch_tide_predictions.py) | Retrieve tide predictions. | Validate station, dates, datum, units, timezone and interval. Request the predictions product and shape the returned records. |
 
-Look up a NOAA station and compare observed water levels with predicted tides for a chosen date range and datum.
-
-[Skill guide](tides-and-currents/SKILL.md) · [Tool reference](tides-and-currents/references/REFERENCE.md) · [Dependencies](tides-and-currents/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -854,6 +922,11 @@ Look up a NOAA station and compare observed water levels with predicted tides fo
 <details>
 <summary><strong>united-nations</strong></summary>
 
+___
+
+- Download UNdata datasets or submit an SDMX query for statistical data.
+
+[Skill guide](united-nations/SKILL.md) · [Tool reference](united-nations/references/REFERENCE.md) · [Dependencies](united-nations/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -861,9 +934,6 @@ Look up a NOAA station and compare observed water levels with predicted tides fo
 | [fetch_datasets.py](united-nations/scripts/fetch_datasets.py) | Retrieve content from the configured UNdata catalog URL. | Send a GET request to the download handler without query parameters. Decode application/json or text/json responses, otherwise retain response text. |
 | [fetch_sdmx_query.py](united-nations/scripts/fetch_sdmx_query.py) | Retrieve content using an appended UNdata query path. | Normalize the relative query path, append it to the configured download-handler URL, and issue a GET request. Decode JSON content or retain response text. |
 
-Download UNdata datasets or submit an SDMX query for statistical data.
-
-[Skill guide](united-nations/SKILL.md) · [Tool reference](united-nations/references/REFERENCE.md) · [Dependencies](united-nations/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -872,6 +942,11 @@ Download UNdata datasets or submit an SDMX query for statistical data.
 <details>
 <summary><strong>us-census</strong></summary>
 
+___
+
+- Inspect Census variable definitions and request tables for selected fields, filters, and geographic areas.
+
+[Skill guide](us-census/SKILL.md) · [Tool reference](us-census/references/REFERENCE.md) · [Dependencies](us-census/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -881,9 +956,6 @@ Download UNdata datasets or submit an SDMX query for statistical data.
 | [fetch_variables.py](us-census/scripts/fetch_variables.py) | Retrieve Census variable metadata. | Validate vintage and dataset path, request variables.json without an API key, and reject non-object or error-bearing JSON. |
 | [fetch_data.py](us-census/scripts/fetch_data.py) | Retrieve Census geographic data. | Validate dataset identifiers, parse predicates and variables, require target geography, and attach optional parent geography and configured API key. Require a JSON table with a list header row and shape its records. |
 
-Inspect Census variable definitions and request tables for selected fields, filters, and geographic areas.
-
-[Skill guide](us-census/SKILL.md) · [Tool reference](us-census/references/REFERENCE.md) · [Dependencies](us-census/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -892,6 +964,11 @@ Inspect Census variable definitions and request tables for selected fields, filt
 <details>
 <summary><strong>us-congress</strong></summary>
 
+___
+
+- Browse Congresses and search bills, laws, and committee reports. Retrieve individual records by their legislative identifiers.
+
+[Skill guide](us-congress/SKILL.md) · [Tool reference](us-congress/references/REFERENCE.md) · [Dependencies](us-congress/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -906,9 +983,6 @@ Inspect Census variable definitions and request tables for selected fields, filt
 | [fetch_reports.py](us-congress/scripts/fetch_reports.py) | Retrieve committee reports for a Congress. | Build the committee-report collection endpoint, optionally restrict report type, and attach paging and conference filters. |
 | [fetch_report.py](us-congress/scripts/fetch_report.py) | Retrieve an individual committee report. | Validate report type and construct the endpoint for the supplied Congress and report number. |
 
-Browse Congresses and search bills, laws, and committee reports. Retrieve individual records by their legislative identifiers.
-
-[Skill guide](us-congress/SKILL.md) · [Tool reference](us-congress/references/REFERENCE.md) · [Dependencies](us-congress/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -917,6 +991,11 @@ Browse Congresses and search bills, laws, and committee reports. Retrieve indivi
 <details>
 <summary><strong>usgs-earthquakes</strong></summary>
 
+___
+
+- Read USGS earthquake feeds or run a filtered event search. Convert timestamps and summarize earthquake features.
+
+[Skill guide](usgs-earthquakes/SKILL.md) · [Tool reference](usgs-earthquakes/references/REFERENCE.md) · [Dependencies](usgs-earthquakes/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -928,9 +1007,6 @@ Browse Congresses and search bills, laws, and committee reports. Retrieve indivi
 | [fetch_feed.py](usgs-earthquakes/scripts/fetch_feed.py) | Retrieve a predefined earthquake feed. | Validate the feed filename, request the summary feed, require a successful GeoJSON object with a features list, and package the result. |
 | [fetch_search.py](usgs-earthquakes/scripts/fetch_search.py) | Search USGS earthquake events. | Parse and compare date bounds, validate magnitude and ordering filters, require paired radial coordinates when supplied, request GeoJSON, and package its features. |
 
-Read USGS earthquake feeds or run a filtered event search. Convert timestamps and summarize earthquake features.
-
-[Skill guide](usgs-earthquakes/SKILL.md) · [Tool reference](usgs-earthquakes/references/REFERENCE.md) · [Dependencies](usgs-earthquakes/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -939,6 +1015,11 @@ Read USGS earthquake feeds or run a filtered event search. Convert timestamps an
 <details>
 <summary><strong>usgs-science-base</strong></summary>
 
+___
+
+- Search the USGS ScienceBase catalog or retrieve a single item by ID. Combine pages and summarize item records.
+
+[Skill guide](usgs-science-base/SKILL.md) · [Tool reference](usgs-science-base/references/REFERENCE.md) · [Dependencies](usgs-science-base/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -949,9 +1030,6 @@ Read USGS earthquake feeds or run a filtered event search. Convert timestamps an
 | [fetch_items.py](usgs-science-base/scripts/fetch_items.py) | Search ScienceBase catalog items. | Validate pagination, request JSON with optional query and fields, extract records, and package shaped item rows. |
 | [fetch_item.py](usgs-science-base/scripts/fetch_item.py) | Retrieve a single ScienceBase catalog item. | Require an item identifier, request its catalog path, shape the decoded item, and package one row. |
 
-Search the USGS ScienceBase catalog or retrieve a single item by ID. Combine pages and summarize item records.
-
-[Skill guide](usgs-science-base/SKILL.md) · [Tool reference](usgs-science-base/references/REFERENCE.md) · [Dependencies](usgs-science-base/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -960,6 +1038,11 @@ Search the USGS ScienceBase catalog or retrieve a single item by ID. Combine pag
 <details>
 <summary><strong>usgs-water-data</strong></summary>
 
+___
+
+- Find monitoring sites, inspect time series metadata, and retrieve the latest continuous or daily water measurements.
+
+[Skill guide](usgs-water-data/SKILL.md) · [Tool reference](usgs-water-data/references/REFERENCE.md) · [Dependencies](usgs-water-data/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -975,9 +1058,6 @@ Search the USGS ScienceBase catalog or retrieve a single item by ID. Combine pag
 | [fetch_latest_continuous.py](usgs-water-data/scripts/fetch_latest_continuous.py) | Retrieve latest continuous observations. | Request the latest-continuous collection using a required monitoring location identifier, optional parameter code and validated limit, then shape latest observation records. |
 | [fetch_latest_daily.py](usgs-water-data/scripts/fetch_latest_daily.py) | Retrieve latest daily observations. | Request the latest-daily collection using a required monitoring location identifier, optional parameter code and validated limit, then shape latest observation records. |
 
-Find monitoring sites, inspect time series metadata, and retrieve the latest continuous or daily water measurements.
-
-[Skill guide](usgs-water-data/SKILL.md) · [Tool reference](usgs-water-data/references/REFERENCE.md) · [Dependencies](usgs-water-data/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -986,6 +1066,11 @@ Find monitoring sites, inspect time series metadata, and retrieve the latest con
 <details>
 <summary><strong>uv-index</strong></summary>
 
+___
+
+- Retrieve hourly or daily EPA UV Index forecasts by ZIP code or by city and state.
+
+[Skill guide](uv-index/SKILL.md) · [Tool reference](uv-index/references/REFERENCE.md) · [Dependencies](uv-index/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -996,9 +1081,6 @@ Find monitoring sites, inspect time series metadata, and retrieve the latest con
 | [fetch_hourly_zip.py](uv-index/scripts/fetch_hourly_zip.py) | Retrieve hourly UV forecasts by ZIP code. | Validate the location, encode its values as URL path segments, request the EPA hourly endpoint, and shape and summarize the returned records. |
 | [fetch_hourly_city_state.py](uv-index/scripts/fetch_hourly_city_state.py) | Retrieve hourly UV forecasts by city and state. | Validate the location, encode its values as URL path segments, request the EPA hourly endpoint, and shape and summarize the returned records. |
 
-Retrieve hourly or daily EPA UV Index forecasts by ZIP code or by city and state.
-
-[Skill guide](uv-index/SKILL.md) · [Tool reference](uv-index/references/REFERENCE.md) · [Dependencies](uv-index/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -1006,6 +1088,12 @@ Retrieve hourly or daily EPA UV Index forecasts by ZIP code or by city and state
 
 <details>
 <summary><strong>web-crawler</strong></summary>
+
+___
+
+- Follow links across multiple pages and collect page content. Use optional Playwright rendering for JavaScript-driven sites.
+
+[Skill guide](web-crawler/SKILL.md) · [Tool reference](web-crawler/references/REFERENCE.md) · [Dependencies](web-crawler/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -1015,9 +1103,6 @@ Retrieve hourly or daily EPA UV Index forecasts by ZIP code or by city and state
 | [scrape_page.py](web-crawler/scripts/scrape_page.py) | Retrieve and extract a single page. | Collect response metadata, links, selected text and HTML groups, and content size. Truncate HTML by UTF-8 byte count before extraction when the positive limit is exceeded. Record failures in the result. |
 | [crawl.py](web-crawler/scripts/crawl.py) | Traverse and extract linked pages. | Process the normalized seed and optionally discovered links in breadth-first order, respecting depth, page, and host limits. Store collected pages and a traversal summary. |
 
-Follow links across multiple pages and collect page content. Use optional Playwright rendering for JavaScript-driven sites.
-
-[Skill guide](web-crawler/SKILL.md) · [Tool reference](web-crawler/references/REFERENCE.md) · [Dependencies](web-crawler/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -1026,6 +1111,11 @@ Follow links across multiple pages and collect page content. Use optional Playwr
 <details>
 <summary><strong>web-fetcher</strong></summary>
 
+___
+
+- Fetch a single page and extract text, headings, tables, links, images, or structured data from its HTML.
+
+[Skill guide](web-fetcher/SKILL.md) · [Tool reference](web-fetcher/references/REFERENCE.md) · [Dependencies](web-fetcher/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -1049,9 +1139,6 @@ Follow links across multiple pages and collect page content. Use optional Playwr
 | [scrape_hyperlinks.py](web-fetcher/scripts/scrape_hyperlinks.py) | Extract hyperlinks from a web page. | Fetch the page and return distinct absolute HTTP or HTTPS anchor URLs in discovery order. |
 | [scrape_images.py](web-fetcher/scripts/scrape_images.py) | Extract images from a web page. | Fetch the page and return distinct absolute HTTP or HTTPS image source URLs in discovery order. |
 
-Fetch a single page and extract text, headings, tables, links, images, or structured data from its HTML.
-
-[Skill guide](web-fetcher/SKILL.md) · [Tool reference](web-fetcher/references/REFERENCE.md) · [Dependencies](web-fetcher/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -1060,14 +1147,16 @@ Fetch a single page and extract text, headings, tables, links, images, or struct
 <details>
 <summary><strong>wikipedia</strong></summary>
 
+___
+
+- Retrieve Wikipedia articles as LangChain documents for a search query.
+
+[Skill guide](wikipedia/SKILL.md) · [Tool reference](wikipedia/references/REFERENCE.md) · [Dependencies](wikipedia/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
 | [fetch.py](wikipedia/scripts/fetch.py) | Retrieve Wikipedia article documents. | Resolve per-request overrides against constructor defaults, construct WikipediaRetriever, invoke it with the search text, and store the resulting documents. |
 
-Retrieve Wikipedia articles as LangChain documents for a search query.
-
-[Skill guide](wikipedia/SKILL.md) · [Tool reference](wikipedia/references/REFERENCE.md) · [Dependencies](wikipedia/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -1076,6 +1165,11 @@ Retrieve Wikipedia articles as LangChain documents for a search query.
 <details>
 <summary><strong>wonder</strong></summary>
 
+___
+
+- Build an XML request for a CDC WONDER dataset, retrieve a template, or submit a completed query.
+
+[Skill guide](wonder/SKILL.md) · [Tool reference](wonder/references/REFERENCE.md) · [Dependencies](wonder/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -1084,9 +1178,6 @@ Retrieve Wikipedia articles as LangChain documents for a search query.
 | [fetch_template.py](wonder/scripts/fetch_template.py) | Package a local CDC WONDER request template. | Build the dataset URL, generate the XML template, and package it with notes about POST submission. No metadata is retrieved from the provider. |
 | [submit_query.py](wonder/scripts/submit_query.py) | Submit a CDC WONDER XML query. | Validate the dataset and nonblank XML, POST form data with acceptance of data-use restrictions set to true, and retain the raw response text without parsing XML. |
 
-Build an XML request for a CDC WONDER dataset, retrieve a template, or submit a completed query.
-
-[Skill guide](wonder/SKILL.md) · [Tool reference](wonder/references/REFERENCE.md) · [Dependencies](wonder/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -1095,6 +1186,11 @@ Build an XML request for a CDC WONDER dataset, retrieve a template, or submit a 
 <details>
 <summary><strong>world-population</strong></summary>
 
+___
+
+- Browse or search the WorldPop catalog and inspect raster metadata before selecting a population dataset.
+
+[Skill guide](world-population/SKILL.md) · [Tool reference](world-population/references/REFERENCE.md) · [Dependencies](world-population/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -1103,9 +1199,6 @@ Build an XML request for a CDC WONDER dataset, retrieve a template, or submit a 
 | [search_catalog.py](world-population/scripts/search_catalog.py) | Search the configured WorldPop catalog. | Validate nonblank search text and pagination, request the REST search path with q, page, and page_size, and decode JSON or retain text. |
 | [fetch_raster_metadata.py](world-population/scripts/fetch_raster_metadata.py) | Retrieve content for a relative raster asset path. | Normalize the asset path, append it to the REST base URL, and request JSON or textual metadata. |
 
-Browse or search the WorldPop catalog and inspect raster metadata before selecting a population dataset.
-
-[Skill guide](world-population/SKILL.md) · [Tool reference](world-population/references/REFERENCE.md) · [Dependencies](world-population/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
