@@ -8,7 +8,7 @@
 # skittles
 
 
-#### AI Skill Inventory
+#### 📝 AI Skill Inventory
 
 ___
 
