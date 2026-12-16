@@ -132,6 +132,7 @@ The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 <details>
 <summary><strong>air-now</strong></summary>
 
+
 - Compare current AirNow observations with air quality forecasts for a ZIP code or coordinates. Convert results to rows and summarize them.
 
 [Skill guide](air-now/SKILL.md) · [Tool reference](air-now/references/REFERENCE.md) · [Dependencies](air-now/requirements.txt) · [Back to index](#skill-index)
