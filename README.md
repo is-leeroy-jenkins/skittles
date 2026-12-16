@@ -10,7 +10,7 @@ Skittles is a collection of 48 standalone [Agent Skills](https://agentskills.io/
 
 ![Bundle architecture showing agent discovery and direct Python calls](resources/image/architecture.svg)
 
-## Quick start
+### Quick start
 
 Choose a bundle from the [skill index](#skill-index). For an agent host, point it at the bundle directory or copy the complete directory into its configured skills location. Keep the scripts and references together.
 
@@ -34,7 +34,7 @@ for document in documents or []:
 
 Start a fresh Python session when switching bundles because several use the same module names. Check the selected bundle’s reference for inputs, credentials, and return types. Keep credentials out of logs and respect provider quotas. Where available, use the processing tools on existing records to avoid repeating network requests.
 
-## Usage examples
+### Usage examples
 
 Start each example in a fresh terminal at the repository root with your virtual environment active. Run the PowerShell commands first, then paste the Python block into the interpreter.
 
@@ -106,7 +106,7 @@ print( summary[ 'strongest_place' ], summary[ 'max_magnitude' ] )
 
 The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 
-## Skill index
+### Skill index
 
 | A–G | G–S | S–W |
 | --- | --- | --- |
