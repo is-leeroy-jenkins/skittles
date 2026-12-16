@@ -130,7 +130,16 @@ The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 <details>
 <summary><strong>air-now</strong></summary>
 
-## :arrows_counterclockwise: air-now
+### air-now
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [shape_rows.py](air-now/scripts/shape_rows.py) | Shape AirNow observation or forecast records. | Extract observed date and hour, reporting area, state, coordinates, pollutant, AQI, category name, action day, and discussion. |
+| [summarize_rows.py](air-now/scripts/summarize_rows.py) | Summarize air-quality rows. | Count rows, retain the first nonempty reporting area, and find the maximum convertible AQI with its associated pollutant and category. |
+| [fetch_current_zip.py](air-now/scripts/fetch_current_zip.py) | Retrieve current observations by ZIP code. | Trim and validate the ZIP code, validate positive integer distance, request current observations, and package the records. |
+| [fetch_current_latlon.py](air-now/scripts/fetch_current_latlon.py) | Retrieve current observations by coordinates. | Validate finite geographic coordinates and positive integer distance, request current observations, and package the records. |
+| [fetch_forecast_zip.py](air-now/scripts/fetch_forecast_zip.py) | Retrieve forecasts by ZIP code. | Validate ZIP code and positive integer distance, trim the required forecast date, request forecasts, and package the records. |
+| [fetch_forecast_latlon.py](air-now/scripts/fetch_forecast_latlon.py) | Retrieve forecasts by coordinates. | Validate geographic coordinates and positive integer distance, trim the required forecast date, request forecasts, and package the records. |
 
 Compare current AirNow observations with air quality forecasts for a ZIP code or coordinates. Convert results to rows and summarize them.
 
@@ -143,7 +152,11 @@ Compare current AirNow observations with air quality forecasts for a ZIP code or
 <details>
 <summary><strong>arxiv</strong></summary>
 
-## :arrows_counterclockwise: arxiv
+### arxiv
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch.py](arxiv/scripts/fetch.py) | Retrieve scholarly documents from arXiv. | Resolve optional overrides against constructor defaults, construct ArxivRetriever, invoke it with the query, and store the resulting documents. |
 
 Search arXiv for scholarly papers. Choose how many documents to return, whether to retrieve full text, and how much metadata to include.
 
@@ -156,7 +169,15 @@ Search arXiv for scholarly papers. Choose how many documents to return, whether 
 <details>
 <summary><strong>astro-catalog</strong></summary>
 
-## :arrows_counterclockwise: astro-catalog
+### astro-catalog
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [normalize_attribute_path.py](astro-catalog/scripts/normalize_attribute_path.py) | Assemble a legacy attribute path. | Strip nonblank quantity and comma-separated attribute components and join them with slashes. |
+| [parse_argument.py](astro-catalog/scripts/parse_argument.py) | Parse provider argument text. | Split text on commas and newlines, trim tokens, split each key/value pair on its first equals sign, and use an empty value for bare keys. |
+| [serialize_table.py](astro-catalog/scripts/serialize_table.py) | Serialize an Astropy catalog table. | Convert table rows to dictionaries, replace masked cells with None, unwrap NumPy scalars, decode bytes as UTF-8, and stringify other unsupported cell values. |
+| [fetch_object.py](astro-catalog/scripts/fetch_object.py) | Query an astronomical object by name. | Encode the object name, reject unsupported legacy quantity and attribute paths, parse provider options, and delegate to request. |
+| [cone_search.py](astro-catalog/scripts/cone_search.py) | Query an astronomical coordinate cone. | Validate coordinates, radius and format, reject unsupported legacy paths, and delegate to request using the catalog route. |
 
 Look up an object by name or search a circular region around sky coordinates. Convert catalog tables into records for analysis.
 
@@ -169,7 +190,14 @@ Look up an object by name or search a circular region around sky coordinates. Co
 <details>
 <summary><strong>astro-query</strong></summary>
 
-## :arrows_counterclockwise: astro-query
+### astro-query
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [table_to_records.py](astro-query/scripts/table_to_records.py) | Convert an Astropy table to text records. | Convert each cell to a string, substituting an empty string for individual conversion failures. Return no records for None. |
+| [object_search.py](astro-query/scripts/object_search.py) | Retrieve SIMBAD object records. | Set the SIMBAD row limit, query the named object, and convert the result table to text records. |
+| [object_ids.py](astro-query/scripts/object_ids.py) | Retrieve alternate SIMBAD identifiers. | Set the SIMBAD row limit, query identifiers for the named object, and convert the result table to text records. |
+| [region_search.py](astro-query/scripts/region_search.py) | Retrieve SIMBAD objects in a sky region. | Construct a SkyCoord with hour-angle right ascension and degree declination, resolve the radius unit, and query SIMBAD around the coordinate. |
 
 Query SIMBAD for an astronomical object, list its alternate identifiers, or find objects in a region of the sky.
 
@@ -182,7 +210,17 @@ Query SIMBAD for an astronomical object, list its alternate identifiers, or find
 <details>
 <summary><strong>climate-data</strong></summary>
 
-## :arrows_counterclockwise: climate-data
+### climate-data
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_date_range.py](climate-data/scripts/validate_date_range.py) | Validate a climate observation date range. | Trim both values, parse ISO 8601 dates or datetimes with Z/z interpreted as UTC, reject mixed timezone-aware and naive values, and require a nondecreasing interval. |
+| [coalesce_records.py](climate-data/scripts/coalesce_records.py) | Extract dictionary records from a response. | Filter list payloads to dictionaries, select the first list under results, data, items, or records in a dictionary payload, or wrap a standalone dictionary. Return an empty list for other payloads. |
+| [shape_dataset_rows.py](climate-data/scripts/shape_dataset_rows.py) | Shape climate dataset metadata. | Extract identifier, dataset, title, description, and date bounds using alternate provider field names. |
+| [shape_data_rows.py](climate-data/scripts/shape_data_rows.py) | Shape climate data records. | Replace underscores in each field name with spaces, apply title case, and preserve the associated values. |
+| [summarize_rows.py](climate-data/scripts/summarize_rows.py) | Summarize shaped climate records. | Count rows and derive the first title and dataset from the first row's available metadata fields. |
+| [fetch_datasets.py](climate-data/scripts/fetch_datasets.py) | Search NCEI climate datasets. | Validate integer paging and optional ISO date filters, query the datasets search path with keyword and date parameters, and package shaped metadata. |
+| [fetch_data.py](climate-data/scripts/fetch_data.py) | Retrieve NCEI climate observations. | Validate dataset and required date range, attach optional station and data-type selectors and limit, request JSON, and package shaped data. |
 
 Find NCEI climate datasets and retrieve observations for a date range. Combine result pages and summarize the records.
 
@@ -195,7 +233,14 @@ Find NCEI climate datasets and retrieve observations for a date range. Combine r
 <details>
 <summary><strong>earth-observatory</strong></summary>
 
-## :arrows_counterclockwise: earth-observatory
+### earth-observatory
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch_events.py](earth-observatory/scripts/fetch_events.py) | Retrieve natural events. | Validate status, positive limits and paired dates. Request events using an explicit date range when present, otherwise use the lookback period. |
+| [fetch_categories.py](earth-observatory/scripts/fetch_categories.py) | Retrieve event categories. | Request the categories endpoint and validate that the returned category collection is a list. |
+| [fetch_sources.py](earth-observatory/scripts/fetch_sources.py) | Retrieve event sources. | Request the sources endpoint and validate that the returned source collection is a list. |
+| [fetch_layers.py](earth-observatory/scripts/fetch_layers.py) | Retrieve imagery-layer metadata. | Optionally validate a category identifier, request the layers endpoint, and flatten nested category layer lists or use the top-level layers list. |
 
 Explore natural events alongside their categories, reporting sources, and available imagery layers.
 
@@ -208,7 +253,17 @@ Explore natural events alongside their categories, reporting sources, and availa
 <details>
 <summary><strong>eo-net</strong></summary>
 
-## :arrows_counterclockwise: eo-net
+### eo-net
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_bbox.py](eo-net/scripts/validate_bbox.py) | Validate and serialize EONET bounding coordinates. | Allow empty bounds. Otherwise parse four finite values in EONET coordinate order, enforce geographic ranges and strict axis ordering, and serialize the numeric values. |
+| [validate_date_pair.py](eo-net/scripts/validate_date_pair.py) | Validate optional EONET date bounds. | Trim both dates, require both or neither, parse nonempty dates using YYYY-MM-DD, and reject reversed intervals. |
+| [shape_event_rows.py](eo-net/scripts/shape_event_rows.py) | Shape EONET natural-event records. | Extract event metadata and derive status from the closed date. Use the last geometry list entry and extract coordinates only for point geometry. |
+| [shape_category_rows.py](eo-net/scripts/shape_category_rows.py) | Shape EONET category records. | Extract category identifier, title, description, and link. |
+| [summarize_rows.py](eo-net/scripts/summarize_rows.py) | Summarize shaped EONET records. | Count rows, count rows with open status, and retain the first title and categories. |
+| [fetch_events.py](eo-net/scripts/fetch_events.py) | Retrieve EONET natural events. | Validate status, integer limit and lookback, optional date pair and bounding box, submit event filters including days even when explicit dates are supplied, and package shaped events. |
+| [fetch_categories.py](eo-net/scripts/fetch_categories.py) | Retrieve EONET event categories. | Request the categories endpoint without filters and package shaped category metadata. |
 
 Filter NASA EONET v3 events by date or geographic extent. Convert events and categories into rows for summary reports.
 
@@ -221,7 +276,15 @@ Filter NASA EONET v3 events by date or geographic extent. Convert events and cat
 <details>
 <summary><strong>epa-envirofacts</strong></summary>
 
-## :arrows_counterclockwise: epa-envirofacts
+### epa-envirofacts
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_table_name.py](epa-envirofacts/scripts/validate_table_name.py) | Validate an Envirofacts table name. | Trim and uppercase the name and require one of the supported tables. |
+| [resolve_table_path.py](epa-envirofacts/scripts/resolve_table_path.py) | Construct an Envirofacts table query path. | Validate table, state and limit, select STATE or STATE_ABBR according to the table, append optional FACILITY_NAME and inclusive zero-based row bounds, and URL-encode each segment. |
+| [shape_rows.py](epa-envirofacts/scripts/shape_rows.py) | Shape provider records for display. | Skip non-dictionary records and replace underscores in field names with spaces before applying title case. Preserve associated values unless transformed keys collide. |
+| [summarize_rows.py](epa-envirofacts/scripts/summarize_rows.py) | Summarize shaped table records. | Count rows and extract the first row's facility and state using alternative display field names. |
+| [fetch_table.py](epa-envirofacts/scripts/fetch_table.py) | Retrieve a supported Envirofacts table. | Build the encoded table path, retain descriptive filter parameters, retrieve records, and shape and summarize the result. |
 
 Query EPA Envirofacts tables and turn the returned environmental records into rows and summaries.
 
@@ -234,7 +297,13 @@ Query EPA Envirofacts tables and turn the returned environmental records into ro
 <details>
 <summary><strong>global-health</strong></summary>
 
-## :arrows_counterclockwise: global-health
+### global-health
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [normalize_query_path.py](global-health/scripts/normalize_query_path.py) | Normalize a relative GHO query path. | Trim whitespace and leading slashes, then reject empty paths, full HTTP or HTTPS URLs, and any parent-directory markers. |
+| [fetch_indicator_registry.py](global-health/scripts/fetch_indicator_registry.py) | Retrieve the WHO indicator metadata registry. | Request the registry webpage with the configured key header when present. Decode JSON when the content type includes application/json. Otherwise retain response text under html. |
+| [fetch_athena.py](global-health/scripts/fetch_athena.py) | Retrieve GHO API data using a relative path. | Normalize the query path, attach the requested $format parameter and configured key header when present, and issue a GET request. Decode JSON for application/json responses. Otherwise retain response text. |
 
 Look up WHO indicator definitions and query the Athena service for global health data.
 
@@ -247,7 +316,15 @@ Look up WHO indicator definitions and query the Athena service for global health
 <details>
 <summary><strong>global-imagery</strong></summary>
 
-## :arrows_counterclockwise: global-imagery
+### global-imagery
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [get_capabilities_url.py](global-imagery/scripts/get_capabilities_url.py) | Build a WMS capabilities URL. | Validate projection, quality and version, then assemble the GetCapabilities query without issuing a request. |
+| [build_wms_url.py](global-imagery/scripts/build_wms_url.py) | Build a WMS map URL. | Validate bounds, dimensions, projection, layer, format and transparency. Use CRS and latitude-first EPSG:4326 bounds for WMS 1.3.0, otherwise the applicable SRS or CRS ordering. |
+| [fetch_wms_map.py](global-imagery/scripts/fetch_wms_map.py) | Download a GIBS map image. | Construct a GetMap URL using the builder's default WMS version, create the output directory, request the image, require an image content type, and write the response bytes to disk. |
+| [fetch_map_services.py](global-imagery/scripts/fetch_map_services.py) | Download the predefined global MODIS image. | Request the global MODIS Terra true-color image for 2021-09-21 in EPSG:4326 at 1200 by 600 pixels and save the PNG in python-examples. |
+| [fetch_mercator_map.py](global-imagery/scripts/fetch_mercator_map.py) | Download the predefined Mercator Landsat image. | Request the Landsat WELD annual reflectance image for 2000-12-01 in EPSG:3857 at 600 by 600 pixels and save the PNG in python-examples. |
 
 Discover map services and request imagery through WMS. Build map URLs or retrieve a map in Mercator projection.
 
@@ -260,7 +337,14 @@ Discover map services and request imagery through WMS. Build map URLs or retriev
 <details>
 <summary><strong>google-drive</strong></summary>
 
-## :arrows_counterclockwise: google-drive
+### google-drive
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [mime_options.py](google-drive/scripts/mime_options.py) | Return MIME filter options. | Expose MIME types supported by the wrapper, including a blank option for no filter. |
+| [template_options.py](google-drive/scripts/template_options.py) | Return Drive query templates. | Expose the supported folder, text, name, and MIME query templates. |
+| [mode_options.py](google-drive/scripts/mode_options.py) | Return retrieval mode options. | Expose the document and snippet modes accepted by fetch. |
+| [fetch.py](google-drive/scripts/fetch.py) | Retrieve matching Google Drive documents. | Validate the selected template, mode, result range, and optional MIME filter. Use a wildcard for an empty query in supported folder or MIME templates, construct the retriever with configured credential paths, and invoke it. |
 
 Retrieve documents from Google Drive with LangChain. Inspect the supported file types, templates, and retrieval modes.
 
@@ -273,7 +357,13 @@ Retrieve documents from Google Drive with LangChain. Inspect the supported file 
 <details>
 <summary><strong>google-geocoding</strong></summary>
 
-## :arrows_counterclockwise: google-geocoding
+### google-geocoding
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch_forward.py](google-geocoding/scripts/fetch_forward.py) | Geocode an address or location query. | Submit the query as the address parameter with the requested language and optional region. |
+| [fetch_reverse.py](google-geocoding/scripts/fetch_reverse.py) | Reverse-geocode geographic coordinates. | Validate finite geographic coordinates, construct the latlng parameter, and attach optional result and location type filters. |
+| [fetch_place.py](google-geocoding/scripts/fetch_place.py) | Geocode a Google place identifier. | Submit a place identifier with the requested language and optional region. |
 
 Find coordinates for an address, reverse geocode a point, or look up a location by Google place ID.
 
@@ -286,7 +376,14 @@ Find coordinates for an address, reverse geocode a point, or look up a location 
 <details>
 <summary><strong>google-maps</strong></summary>
 
-## :arrows_counterclockwise: google-maps
+### google-maps
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [geocode_location.py](google-maps/scripts/geocode_location.py) | Resolve an address to geographic coordinates. | Submit an address to the Geocoding API, check HTTP and provider status, select the first result, and store its latitude and longitude. |
+| [geocode_coordinates.py](google-maps/scripts/geocode_coordinates.py) | Resolve geographic coordinates to an address. | Submit the latitude and longitude to the Geocoding API and retain the formatted address from the first returned result. |
+| [validate_address.py](google-maps/scripts/validate_address.py) | Submit postal address lines for validation. | Send the supplied address lines as JSON to the Address Validation API and retain its decoded response. |
+| [request_directions.py](google-maps/scripts/request_directions.py) | Retrieve directions between two locations. | Submit origin, destination, and travel mode to the Directions API and retain the first route when one is available. |
 
 Validate postal addresses, convert between addresses and coordinates, and request directions between locations.
 
@@ -299,7 +396,11 @@ Validate postal addresses, convert between addresses and coordinates, and reques
 <details>
 <summary><strong>google-search</strong></summary>
 
-## :arrows_counterclockwise: google-search
+### google-search
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch.py](google-search/scripts/fetch.py) | Execute a Google Custom Search request. | Validate the nonblank query and requested result bounds, retain any supplied search engine override, assemble search filters, send an HTTP GET request, and store the decoded JSON response. Image filters are included only for image searches. |
 
 Search the web or find images through a configured Google Programmable Search engine.
 
@@ -312,7 +413,16 @@ Search the web or find images through a configured Google Programmable Search en
 <details>
 <summary><strong>google-weather</strong></summary>
 
-## :arrows_counterclockwise: google-weather
+### google-weather
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [resolve_coordinates.py](google-weather/scripts/resolve_coordinates.py) | Resolve an address to coordinates. | Delegate forward geocoding to GoogleMaps and retain the resolved geographic coordinates. |
+| [fetch_current.py](google-weather/scripts/fetch_current.py) | Retrieve current weather conditions. | Resolve the address and request current conditions using the specified measurement system and language. |
+| [fetch_hourly_forecast.py](google-weather/scripts/fetch_hourly_forecast.py) | Retrieve an hourly weather forecast. | Validate the forecast horizon, geocode the address, and request hourly forecast data. |
+| [fetch_daily_forecast.py](google-weather/scripts/fetch_daily_forecast.py) | Retrieve a daily weather forecast. | Validate the forecast horizon, geocode the address, and request daily forecast data. |
+| [fetch_hourly_history.py](google-weather/scripts/fetch_hourly_history.py) | Retrieve historical hourly weather. | Validate the historical horizon, geocode the address, and request hourly weather history. |
+| [fetch_alerts.py](google-weather/scripts/fetch_alerts.py) | Retrieve public weather alerts. | Resolve the address and request public alerts in the selected language. |
 
 Resolve a location and retrieve current conditions, hourly or daily forecasts, recent hourly observations, and weather alerts.
 
@@ -325,7 +435,15 @@ Resolve a location and retrieve current conditions, hourly or daily forecasts, r
 <details>
 <summary><strong>gov-data</strong></summary>
 
-## :arrows_counterclockwise: gov-data
+### gov-data
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_sort_field.py](gov-data/scripts/validate_sort_field.py) | Validate a GovInfo search sort field. | Accept only score or lastModified. |
+| [validate_sort_order.py](gov-data/scripts/validate_sort_order.py) | Validate a GovInfo search sort direction. | Accept only ASC or DESC. |
+| [fetch_search.py](gov-data/scripts/fetch_search.py) | Search GovInfo publications. | Validate query, paging and sorting options, submit a JSON POST to the search endpoint, and package the decoded response. |
+| [fetch_package_summary.py](gov-data/scripts/fetch_package_summary.py) | Retrieve a GovInfo package summary. | Request the package summary endpoint by package identifier and package its decoded response. |
+| [fetch_collection.py](gov-data/scripts/fetch_collection.py) | Retrieve GovInfo collection packages. | Build the collection endpoint using the collection code and start-date path value, attach pagination parameters, and package the decoded response. |
 
 Search GovInfo publications, inspect a publication package, or browse records in a collection.
 
@@ -338,7 +456,12 @@ Search GovInfo publications, inspect a publication package, or browse records in
 <details>
 <summary><strong>grokipedia</strong></summary>
 
-## :arrows_counterclockwise: grokipedia
+### grokipedia
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch_search.py](grokipedia/scripts/fetch_search.py) | Search Grokipedia pages. | Validate required search arguments, instantiate GrokipediaClient without explicit credentials, invoke search, and package its response. |
+| [fetch_page.py](grokipedia/scripts/fetch_page.py) | Retrieve a Grokipedia page. | Validate the page and content flag, instantiate GrokipediaClient without explicit credentials, invoke get_page, and package its response. |
 
 Search Grokipedia for matching entries and retrieve a selected page for closer reading.
 
@@ -351,7 +474,14 @@ Search Grokipedia for matching entries and retrieve a selected page for closer r
 <details>
 <summary><strong>health-data</strong></summary>
 
-## :arrows_counterclockwise: health-data
+### health-data
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [normalize_domain.py](health-data/scripts/normalize_domain.py) | Normalize a portal domain. | Strip surrounding whitespace, remove HTTP and HTTPS scheme strings and surrounding slashes, then require a nonempty value containing a dot. |
+| [normalize_dataset_id.py](health-data/scripts/normalize_dataset_id.py) | Normalize a dataset identifier. | Strip whitespace, remove .json substrings and surrounding slashes, and reject an empty result. |
+| [fetch_metadata.py](health-data/scripts/fetch_metadata.py) | Retrieve dataset metadata. | Normalize the domain and dataset identifier, construct the metadata endpoint, attach the application token if configured, issue a GET request, and decode JSON. |
+| [fetch_rows.py](health-data/scripts/fetch_rows.py) | Retrieve dataset rows. | Normalize endpoint identifiers, validate pagination, assemble optional SoQL clauses, issue a GET request with the configured application token when present, and package the decoded response. |
 
 Inspect a health dataset’s metadata and retrieve rows from a Socrata-compatible public health portal.
 
@@ -364,7 +494,13 @@ Inspect a health dataset’s metadata and retrieve rows from a Socrata-compatibl
 <details>
 <summary><strong>historical-weather</strong></summary>
 
-## :arrows_counterclockwise: historical-weather
+### historical-weather
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [geocode_location.py](historical-weather/scripts/geocode_location.py) | Resolve a location using Open-Meteo geocoding. | Request location candidates with a fixed twenty-second timeout, validate the response object and results list, retain coordinates and available timezone from the first candidate. |
+| [fetch_historical.py](historical-weather/scripts/fetch_historical.py) | Retrieve historical weather for one date. | Validate geographic bounds and the datetime.date input, use its ISO representation as both archive start and end date, and request daily and hourly metrics with a fixed thirty-second timeout. |
+| [fetch.py](historical-weather/scripts/fetch.py) | Retrieve historical weather for a named location. | Resolve the location, return a diagnostic dictionary if no usable coordinates are available, otherwise retrieve the requested date and attach geocoding metadata. |
 
 Resolve a place name and retrieve historical weather at daily or hourly intervals.
 
@@ -377,7 +513,12 @@ Resolve a place name and retrieve historical weather at daily or hourly interval
 <details>
 <summary><strong>internet-archive</strong></summary>
 
-## :arrows_counterclockwise: internet-archive
+### internet-archive
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [build_query.py](internet-archive/scripts/build_query.py) | Construct an advanced-search expression. | Wrap the stripped keyword expression in parentheses and append nonblank media-type and collection clauses using AND. |
+| [fetch.py](internet-archive/scripts/fetch.py) | Search Internet Archive metadata. | Validate paging, select default or caller-supplied fields, construct the search expression, request JSON, and return it with operation metadata. |
 
 Search Internet Archive holdings and narrow the results by collection or media type.
 
@@ -390,7 +531,17 @@ Search Internet Archive holdings and narrow the results by collection or media t
 <details>
 <summary><strong>nasa-firms</strong></summary>
 
-## :arrows_counterclockwise: nasa-firms
+### nasa-firms
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_source.py](nasa-firms/scripts/validate_source.py) | Validate a FIRMS product source. | Trim and uppercase the supplied source and accept only the supported LANDSAT, MODIS and VIIRS identifiers. |
+| [validate_sensor.py](nasa-firms/scripts/validate_sensor.py) | Validate a FIRMS sensor selector. | Trim and uppercase the supplied sensor and accept only supported sensor identifiers. |
+| [validate_area_coordinates.py](nasa-firms/scripts/validate_area_coordinates.py) | Validate the FIRMS geographic selector. | Normalize world to lowercase or parse four finite geographic coordinates, require strict west-to-east and south-to-north ordering, and serialize using general numeric format. |
+| [csv_to_rows.py](nasa-firms/scripts/csv_to_rows.py) | Parse FIRMS CSV records. | Return no rows for blank text. Require at least two nonblank header fields and reject records containing extra cells. Convert field names to title case with spaces, retaining CSV string values and None for missing cells. |
+| [summarize_rows.py](nasa-firms/scripts/summarize_rows.py) | Summarize shaped FIRMS records. | Count rows and extract date, sensor, latitude and longitude from the first row using alternative display field names and truthiness-based fallbacks. |
+| [fetch_area.py](nasa-firms/scripts/fetch_area.py) | Retrieve FIRMS area fire-detection records. | Validate source, geographic selector, integer day range and optional date. Construct the authenticated area CSV path, retrieve and parse records, and package the response. |
+| [fetch_data_availability.py](nasa-firms/scripts/fetch_data_availability.py) | Retrieve FIRMS sensor data availability. | Validate sensor, construct the authenticated data_availability CSV path, retrieve and parse records, and package the result. |
 
 Check sensor data availability and retrieve fire detections for an area. Convert FIRMS CSV results into rows and summaries.
 
@@ -403,7 +554,17 @@ Check sensor data availability and retrieve fire detections for an area. Convert
 <details>
 <summary><strong>national-map</strong></summary>
 
-## :arrows_counterclockwise: national-map
+### national-map
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_bbox.py](national-map/scripts/validate_bbox.py) | Validate and serialize geographic bounds. | Allow an empty selection. Otherwise parse four finite coordinates, check geographic ranges and strict axis ordering, and serialize the numeric values. |
+| [coalesce_records.py](national-map/scripts/coalesce_records.py) | Extract dictionary records from a response. | Filter list payloads to dictionaries, select the first list under items, datasets, data, results, or products in a dictionary payload, or wrap a standalone dictionary. Return an empty list for other payloads. |
+| [shape_dataset_rows.py](national-map/scripts/shape_dataset_rows.py) | Shape dataset metadata records. | Extract dataset identifier, tag, name, category, type, and description using alternate provider field names. |
+| [shape_product_rows.py](national-map/scripts/shape_product_rows.py) | Shape product metadata records. | Extract title, dataset, format, publication date, size, download and metadata URLs, and bounding box using alternate provider field names. |
+| [summarize_rows.py](national-map/scripts/summarize_rows.py) | Summarize shaped TNM records. | Count rows and retain the first row's title, name or dataset and its dataset field. |
+| [fetch_datasets.py](national-map/scripts/fetch_datasets.py) | Retrieve TNMAccess dataset metadata. | Request the datasets endpoint, extract records, shape dataset rows, and package the result. |
+| [fetch_products.py](national-map/scripts/fetch_products.py) | Search TNMAccess products. | Validate geographic bounds and pagination, attach optional dataset, search and format filters, retrieve products, and shape metadata rows. |
 
 Browse USGS National Map datasets and find downloadable products that cover a geographic bounding box.
 
@@ -416,7 +577,14 @@ Browse USGS National Map datasets and find downloadable products that cover a ge
 <details>
 <summary><strong>naval-observatory</strong></summary>
 
-## :arrows_counterclockwise: naval-observatory
+### naval-observatory
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_date.py](naval-observatory/scripts/validate_date.py) | Validate an observation date. | Parse the supplied date and enforce the supported year range of 1800 through 2050. |
+| [validate_time.py](naval-observatory/scripts/validate_time.py) | Validate an observation time. | Match a 24-hour time with optional seconds and one to six fractional second digits. |
+| [validate_coordinates.py](naval-observatory/scripts/validate_coordinates.py) | Validate geographic coordinates. | Check that latitude and longitude are finite and within their respective geographic bounds. |
+| [fetch_celnav.py](naval-observatory/scripts/fetch_celnav.py) | Retrieve celestial-navigation data. | Validate observation inputs, send the date, time, and coordinate pair to the USNO celnav endpoint, check HTTP status and provider errors, and package the JSON object. |
 
 Retrieve U.S. Naval Observatory celestial navigation data for a specified observation date, time, and location.
 
@@ -429,7 +597,16 @@ Retrieve U.S. Naval Observatory celestial navigation data for a specified observ
 <details>
 <summary><strong>nearby-objects</strong></summary>
 
-## :arrows_counterclockwise: nearby-objects
+### nearby-objects
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_nhats_options.py](nearby-objects/scripts/validate_nhats_options.py) | Validate NHATS mission filters. | Store the supplied mission filters and check allowed delta-v, duration, stay, and launch-window values. |
+| [fetch_close_approaches.py](nearby-objects/scripts/fetch_close_approaches.py) | Retrieve small-body close approaches. | Validate dates, record limit, distance expression and sort field, then query cad.api and package its tabular response. |
+| [fetch_object_lookup.py](nearby-objects/scripts/fetch_object_lookup.py) | Retrieve small-body object details. | Validate the search selector, assemble optional physical, close-approach and discovery flags, and query sbdb.api. |
+| [fetch_nhats_summary.py](nearby-objects/scripts/fetch_nhats_summary.py) | Retrieve human-accessible target summaries. | Validate mission and magnitude filters and orbit condition code, then request NHATS summary data. |
+| [fetch_nhats_object.py](nearby-objects/scripts/fetch_nhats_object.py) | Retrieve accessibility data for a designated object. | Validate the object designation and mission filters and request individual NHATS data. |
+| [fetch_fireballs.py](nearby-objects/scripts/fetch_fireballs.py) | Retrieve fireball observations. | Validate the record limit and optional minimum date, then query fireball.api and package its tabular response. |
 
 Explore close approaches, small-body records, and fireball reports. Look up potential human exploration targets in NHATS.
 
@@ -442,7 +619,23 @@ Explore close approaches, small-body records, and fireball reports. Look up pote
 <details>
 <summary><strong>open-aq</strong></summary>
 
-## :arrows_counterclockwise: open-aq
+### open-aq
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_coordinates.py](open-aq/scripts/validate_coordinates.py) | Validate and serialize a coordinate pair. | Allow blank or parse two finite numeric coordinates, validate geographic ranges, and serialize latitude then longitude. |
+| [validate_radius.py](open-aq/scripts/validate_radius.py) | Validate the geographic search radius. | Delegate positive integer validation with maximum 100000. |
+| [coalesce_results.py](open-aq/scripts/coalesce_results.py) | Extract OpenAQ result objects. | Filter a list payload or a dictionary's results list to dictionaries. Return an empty list for other input. |
+| [shape_resource_rows.py](open-aq/scripts/shape_resource_rows.py) | Shape OpenAQ resource metadata. | Extract identifier, name, display name, code, resource label and date bounds. Include parameter count and first parameter for nonempty parameter lists. |
+| [shape_location_rows.py](open-aq/scripts/shape_location_rows.py) | Shape monitoring location records. | Extract location identifiers, names, locality, timezone, country, provider or owner, parameter metadata, coordinates and date bounds. |
+| [shape_latest_rows.py](open-aq/scripts/shape_latest_rows.py) | Shape latest measurement records. | Extract location and sensor identifiers, parameter metadata, measured value, unit, UTC datetime or supplied date value, period label, and coordinates. |
+| [summarize_rows.py](open-aq/scripts/summarize_rows.py) | Summarize shaped OpenAQ records. | Count rows and extract first-row resource, parameter and country labels using alternate display fields. |
+| [fetch_countries.py](open-aq/scripts/fetch_countries.py) | Retrieve OpenAQ country resources. | Validate pagination, attach optional provider and parameter filters, request countries and shape resource metadata. |
+| [fetch_providers.py](open-aq/scripts/fetch_providers.py) | Retrieve OpenAQ providers. | Validate page size and page number, request the providers endpoint, and shape resource metadata. |
+| [fetch_parameters.py](open-aq/scripts/fetch_parameters.py) | Retrieve OpenAQ parameters. | Validate page size and page number, request the parameters endpoint, and shape resource metadata. |
+| [fetch_parameter_latest.py](open-aq/scripts/fetch_parameter_latest.py) | Retrieve latest measurements by parameter. | Validate parameter identifier and pagination, request its latest endpoint, shape measurement records, and retain descriptive parameter metadata. |
+| [fetch_locations.py](open-aq/scripts/fetch_locations.py) | Retrieve OpenAQ monitoring locations. | Validate optional country identifier, coordinate pair, radius and pagination, attach optional provider and parameter filters, and shape location results. Radius is submitted even when coordinates are omitted. |
+| [fetch_latest.py](open-aq/scripts/fetch_latest.py) | Retrieve latest measurements by location. | Validate the location identifier, request its latest endpoint without pagination arguments, and shape measurement records. |
 
 Find OpenAQ monitoring locations by country, provider, or measured pollutant. Retrieve the latest readings by location or parameter.
 
@@ -455,7 +648,16 @@ Find OpenAQ monitoring locations by country, provider, or measured pollutant. Re
 <details>
 <summary><strong>open-science</strong></summary>
 
-## :arrows_counterclockwise: open-science
+### open-science
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_format.py](open-science/scripts/validate_format.py) | Validate the requested output format. | Check that the supplied format is one of json, csv, tsv, or browser. |
+| [coerce_response.py](open-science/scripts/coerce_response.py) | Decode an OSDR HTTP response. | Decode JSON directly for application/json content. Otherwise attempt JSON decoding and fall back to response text. |
+| [fetch_dataset.py](open-science/scripts/fetch_dataset.py) | Retrieve a dataset by accession. | Validate the accession identifier, build the dataset endpoint, and package the retrieved data. |
+| [fetch_metadata.py](open-science/scripts/fetch_metadata.py) | Retrieve dataset metadata. | Parse the query into parameters, validate and attach the format, and request the metadata endpoint. |
+| [fetch_assays.py](open-science/scripts/fetch_assays.py) | Retrieve assay information. | Parse the query into parameters, validate and attach the format, and request the assays endpoint. |
+| [fetch_data.py](open-science/scripts/fetch_data.py) | Retrieve OSDR data. | Parse the query into parameters, validate and attach the format, and request the data endpoint. |
 
 Look up a research dataset by accession and retrieve its metadata, assay details, or associated data.
 
@@ -468,7 +670,22 @@ Look up a research dataset by accession and retrieve its metadata, assay details
 <details>
 <summary><strong>open-sky</strong></summary>
 
-## :arrows_counterclockwise: open-sky
+### open-sky
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_icao24.py](open-sky/scripts/validate_icao24.py) | Validate an aircraft address. | Trim and lowercase the input and require six hexadecimal characters. |
+| [validate_airport.py](open-sky/scripts/validate_airport.py) | Validate an airport code. | Trim and uppercase the input and require four letters or digits. |
+| [validate_time_range.py](open-sky/scripts/validate_time_range.py) | Validate a flight query interval. | Validate both epoch values and require begin strictly less than end. |
+| [validate_bbox.py](open-sky/scripts/validate_bbox.py) | Validate a geographic bounding box. | Validate all four coordinates and require strict increasing latitude and longitude bounds. |
+| [normalize_states.py](open-sky/scripts/normalize_states.py) | Shape OpenSky aircraft state vectors. | Map the first seventeen positional state-vector fields to named dictionary keys, trim callsigns, use None for missing positions, and skip non-list entries. Additional positional fields are not retained. |
+| [normalize_flights.py](open-sky/scripts/normalize_flights.py) | Shape OpenSky flight records. | Skip non-dictionary records and map provider fields to named keys for aircraft, callsign, first and last seen times, estimated airports, distances and candidate counts. |
+| [normalize_track.py](open-sky/scripts/normalize_track.py) | Shape an OpenSky aircraft track. | Map path array positions to time, coordinates, barometric altitude, heading and ground status, skip non-list entries, and retain track metadata. Return empty items and None metadata for falsey payloads. |
+| [fetch_states.py](open-sky/scripts/fetch_states.py) | Retrieve OpenSky aircraft state vectors. | Apply optional aircraft address and epoch filters, require all four geographic bounds when any is supplied, submit extended=1 for truthy extended values, request state vectors and normalize the response. |
+| [fetch_flights_aircraft.py](open-sky/scripts/fetch_flights_aircraft.py) | Retrieve historical flights for an aircraft. | Validate aircraft address and epoch range, enforce a maximum interval of 172800 seconds, request aircraft flights, and normalize records. |
+| [fetch_arrivals_airport.py](open-sky/scripts/fetch_arrivals_airport.py) | Retrieve historical arrivals at an airport. | Validate airport code and epoch range, enforce a maximum interval of 172800 seconds, request arrivals, and normalize records. |
+| [fetch_departures_airport.py](open-sky/scripts/fetch_departures_airport.py) | Retrieve historical departures from an airport. | Validate airport code and epoch range, request departures, and normalize records. No maximum interval is enforced locally. |
+| [fetch_track_aircraft.py](open-sky/scripts/fetch_track_aircraft.py) | Retrieve an aircraft track. | Validate the aircraft address and optional epoch, use zero when time_value is None, request the track endpoint, and normalize path records. |
 
 Retrieve aircraft positions, flight histories, airport arrivals and departures, or a flight track from OpenSky.
 
@@ -481,7 +698,15 @@ Retrieve aircraft positions, flight histories, airport arrivals and departures, 
 <details>
 <summary><strong>open-weather</strong></summary>
 
-## :arrows_counterclockwise: open-weather
+### open-weather
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [geocode_location.py](open-weather/scripts/geocode_location.py) | Resolve a location using Open-Meteo geocoding. | Request location candidates with a fixed twenty-second timeout, validate the response object and results list, retain coordinates and available timezone from the first candidate. |
+| [fetch_current.py](open-weather/scripts/fetch_current.py) | Retrieve current weather by coordinates. | Validate coordinates and timezone, submit current variables and preceding-day setting to the forecast endpoint using a fixed thirty-second timeout, and package the response. |
+| [fetch_hourly.py](open-weather/scripts/fetch_hourly.py) | Retrieve hourly weather by coordinates. | Validate coordinates and timezone, submit configured hourly variables and requested forecast and preceding days using a fixed thirty-second timeout. |
+| [fetch_daily.py](open-weather/scripts/fetch_daily.py) | Retrieve daily weather by coordinates. | Validate coordinates and timezone, submit configured daily variables and requested forecast and preceding days using a fixed thirty-second timeout. |
+| [fetch.py](open-weather/scripts/fetch.py) | Retrieve weather for a named location. | Geocode the location, return a diagnostic dictionary if no usable coordinates are available, otherwise dispatch the selected weather mode and attach geocoding metadata. |
 
 Find a location with Open-Meteo and retrieve current conditions or hourly and daily forecasts.
 
@@ -494,7 +719,17 @@ Find a location with Open-Meteo and retrieve current conditions or hourly and da
 <details>
 <summary><strong>purple-air</strong></summary>
 
-## :arrows_counterclockwise: purple-air
+### purple-air
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_bbox.py](purple-air/scripts/validate_bbox.py) | Validate a northwest/southeast bounding box. | Validate all four coordinates and require west longitude less than east longitude and north latitude greater than south latitude. |
+| [normalize_fields.py](purple-air/scripts/normalize_fields.py) | Normalize a sensor field selection. | Use default fields when the requested string is blank, trim comma-separated names, discard blank entries, require at least one field, and retain the joined selection. |
+| [shape_sensor_list_rows.py](purple-air/scripts/shape_sensor_list_rows.py) | Shape PurpleAir sensor list records. | Map each array record to provider field names by position, fill missing cells with None, and extract fixed display columns. |
+| [shape_sensor_detail_rows.py](purple-air/scripts/shape_sensor_detail_rows.py) | Shape an individual sensor record. | Extract the sensor object and fixed detail fields, using the retained sensor index when the response omits it. |
+| [summarize_rows.py](purple-air/scripts/summarize_rows.py) | Summarize shaped sensor records. | Count rows, retain the first nonempty sensor name or index, and compute maximum finite PM2.5 using the list field or CF 1 A detail field. |
+| [fetch_sensors.py](purple-air/scripts/fetch_sensors.py) | Retrieve sensors within a geographic bounding box. | Validate bounding coordinates and integer filters, normalize requested fields, request sensors, and shape the returned array records. |
+| [fetch_sensor.py](purple-air/scripts/fetch_sensor.py) | Retrieve an individual PurpleAir sensor. | Validate sensor index, normalize fields, request its endpoint, and shape detail metadata. |
 
 Find PurpleAir sensors within a bounding box, select measurement fields, and summarize readings for a sensor or an area.
 
@@ -507,7 +742,13 @@ Find PurpleAir sensors within a bounding box, select measurement fields, and sum
 <details>
 <summary><strong>satellite-center</strong></summary>
 
-## :arrows_counterclockwise: satellite-center
+### satellite-center
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch_observatories.py](satellite-center/scripts/fetch_observatories.py) | Retrieve the spacecraft observatory inventory. | Construct SscWs with the current user-agent and timeout, request observatory metadata, check the returned dictionary and status, and retain its Observatory records. |
+| [fetch_ground_stations.py](satellite-center/scripts/fetch_ground_stations.py) | Retrieve the ground-station inventory. | Construct SscWs with the current user-agent and timeout, request ground-station metadata, check the returned dictionary and status, and retain its GroundStation records. |
+| [fetch_locations.py](satellite-center/scripts/fetch_locations.py) | Retrieve spacecraft location data. | Validate SSC identifiers, coordinate systems, UTC interval, and resolution factor. Construct the REST endpoint and return its decoded response after checking HTTP and provider status. |
 
 List observatories and ground stations and retrieve location data for selected objects.
 
@@ -520,7 +761,14 @@ List observatories and ground stations and retrieve location data for selected o
 <details>
 <summary><strong>socrata-data</strong></summary>
 
-## :arrows_counterclockwise: socrata-data
+### socrata-data
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [normalize_domain.py](socrata-data/scripts/normalize_domain.py) | Normalize a portal domain. | Strip surrounding whitespace, remove HTTP and HTTPS scheme strings and surrounding slashes, then require a nonempty value containing a dot. |
+| [normalize_dataset_id.py](socrata-data/scripts/normalize_dataset_id.py) | Normalize a dataset identifier. | Strip whitespace, remove .json substrings and surrounding slashes, and reject an empty result. |
+| [fetch_metadata.py](socrata-data/scripts/fetch_metadata.py) | Retrieve dataset metadata. | Normalize the domain and dataset identifier, construct the metadata endpoint, attach the application token if configured, issue a GET request, and decode JSON. |
+| [fetch_rows.py](socrata-data/scripts/fetch_rows.py) | Retrieve dataset rows. | Normalize endpoint identifiers, validate pagination, assemble optional SoQL clauses, issue a GET request with the configured application token when present, and package the decoded response. |
 
 Inspect a dataset’s metadata and query rows by portal domain and dataset identifier across Socrata-compatible sites.
 
@@ -533,7 +781,12 @@ Inspect a dataset’s metadata and query rows by portal domain and dataset ident
 <details>
 <summary><strong>space-weather</strong></summary>
 
-## :arrows_counterclockwise: space-weather
+### space-weather
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch_endpoint.py](space-weather/scripts/fetch_endpoint.py) | Retrieve a DONKI endpoint response. | Validate the endpoint and paired date interval, add applicable IPS, CMEAnalysis, or notification filters, request JSON, check provider errors, and exclude the API key from returned parameters. |
+| [fetch.py](space-weather/scripts/fetch.py) | Dispatch a DONKI retrieval operation. | Map the selected operation to its provider endpoint and delegate with date and endpoint-specific filters. |
 
 Retrieve NASA DONKI space weather records for a selected event type and date range.
 
@@ -546,7 +799,14 @@ Retrieve NASA DONKI space weather records for a selected event type and date ran
 <details>
 <summary><strong>star-chart</strong></summary>
 
-## :arrows_counterclockwise: star-chart
+### star-chart
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [search_object.py](star-chart/scripts/search_object.py) | Search for an astronomical object. | Request the XML search endpoint, parse status and star metadata, and retain returned coordinates when a star element exists. |
+| [fetch_object_chart.py](star-chart/scripts/fetch_object_chart.py) | Construct an interactive object chart and search for the object. | Prepare the chart URL without fetching the chart page, then execute the XML object search. The search updates instance URL and parameters before packaging the result. |
+| [fetch_coordinate_chart.py](star-chart/scripts/fetch_coordinate_chart.py) | Construct an interactive coordinate chart URL. | Prepare a coordinate chart URL with marker and overlay settings. Grid, line and boundary flags use inverted numeric encoding. No HTTP request is issued. |
+| [fetch_static_chart.py](star-chart/scripts/fetch_static_chart.py) | Construct a static chart image URL. | Prepare a static image URL with coordinates, dimensions, magnitude threshold, imagery source, and overlays without downloading the image. |
 
 Search for an astronomical object and retrieve a static sky chart by object name or coordinates.
 
@@ -559,7 +819,14 @@ Search for an astronomical object and retrieve a static sky chart by object name
 <details>
 <summary><strong>star-map</strong></summary>
 
-## :arrows_counterclockwise: star-map
+### star-map
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [extract_links.py](star-map/scripts/extract_links.py) | Extract image-format links from HTML. | Match anchor elements labeled JPEG, PNG, GIF, BMP, or TIFF, resolve their references against the base URL, and retain the last link for each lowercase format. |
+| [fetch_object_link.py](star-map/scripts/fetch_object_link.py) | Retrieve an interactive object map page. | Construct a named-object URL with marker and zoom options, issue a GET request, and return metadata and an HTML preview. |
+| [fetch_coordinate_link.py](star-map/scripts/fetch_coordinate_link.py) | Retrieve an interactive coordinate map page. | Construct a coordinate-centered URL with marker, grid, and constellation options, issue a GET request, and return metadata and an HTML preview. |
+| [fetch_snapshot.py](star-map/scripts/fetch_snapshot.py) | Retrieve snapshot image links. | Request the coordinate-centered snapshot page, extract image-format links, and prefer PNG over JPEG without downloading the linked images. |
 
 Generate interactive sky map links for an object or sky position and retrieve a snapshot.
 
@@ -572,7 +839,11 @@ Generate interactive sky map links for an object or sky position and retrieve a 
 <details>
 <summary><strong>the-news</strong></summary>
 
-## :arrows_counterclockwise: the-news
+### the-news
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch.py](the-news/scripts/fetch.py) | Retrieve news articles, headlines, or sources. | Select the requested endpoint, assemble only its applicable filters with the configured API token, send an HTTP GET request, check its status, and return decoded JSON. |
 
 Search for news articles using the filters available for the selected news endpoint.
 
@@ -585,7 +856,20 @@ Search for news articles using the filters available for the selected news endpo
 <details>
 <summary><strong>tides-and-currents</strong></summary>
 
-## :arrows_counterclockwise: tides-and-currents
+### tides-and-currents
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_station_id.py](tides-and-currents/scripts/validate_station_id.py) | Validate a NOAA station identifier. | Trim the identifier and require the permitted characters and length. |
+| [validate_date_range.py](tides-and-currents/scripts/validate_date_range.py) | Validate a NOAA calendar date interval. | Require eight digits for each date, parse valid calendar dates, and reject reversed intervals. |
+| [validate_datum.py](tides-and-currents/scripts/validate_datum.py) | Validate the vertical datum. | Trim and uppercase the datum and accept only the listed codes. |
+| [validate_interval.py](tides-and-currents/scripts/validate_interval.py) | Validate the prediction interval. | Trim and lowercase the interval and accept only the supported codes. |
+| [shape_station_rows.py](tides-and-currents/scripts/shape_station_rows.py) | Shape NOAA station metadata. | Use the first stations list entry, a stations dictionary, or the top-level payload. Construct one display-oriented station row even when metadata is empty. |
+| [shape_data_rows.py](tides-and-currents/scripts/shape_data_rows.py) | Shape observations or predictions. | Read data or, when data is None, predictions. Skip non-dictionaries and convert field names to title case with spaces. |
+| [summarize_rows.py](tides-and-currents/scripts/summarize_rows.py) | Summarize shaped NOAA records. | Count rows and extract first-row station, value and time with truthiness-based alternative-field selection. |
+| [fetch_station.py](tides-and-currents/scripts/fetch_station.py) | Retrieve NOAA station metadata. | Validate station ID, request its metadata JSON endpoint, shape one station row, and package the response. |
+| [fetch_water_level.py](tides-and-currents/scripts/fetch_water_level.py) | Retrieve water-level observations. | Validate station, dates, datum, units and timezone. Request the water_level product and shape the returned observation records. |
+| [fetch_tide_predictions.py](tides-and-currents/scripts/fetch_tide_predictions.py) | Retrieve tide predictions. | Validate station, dates, datum, units, timezone and interval. Request the predictions product and shape the returned records. |
 
 Look up a NOAA station and compare observed water levels with predicted tides for a chosen date range and datum.
 
@@ -598,7 +882,13 @@ Look up a NOAA station and compare observed water levels with predicted tides fo
 <details>
 <summary><strong>united-nations</strong></summary>
 
-## :arrows_counterclockwise: united-nations
+### united-nations
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [normalize_query_path.py](united-nations/scripts/normalize_query_path.py) | Normalize a relative resource path. | Strip surrounding whitespace and leading slashes, then reject an empty result, full HTTP or HTTPS URL, or parent-directory markers. |
+| [fetch_datasets.py](united-nations/scripts/fetch_datasets.py) | Retrieve content from the configured UNdata catalog URL. | Send a GET request to the download handler without query parameters. Decode application/json or text/json responses, otherwise retain response text. |
+| [fetch_sdmx_query.py](united-nations/scripts/fetch_sdmx_query.py) | Retrieve content using an appended UNdata query path. | Normalize the relative query path, append it to the configured download-handler URL, and issue a GET request. Decode JSON content or retain response text. |
 
 Download UNdata datasets or submit an SDMX query for statistical data.
 
@@ -611,7 +901,15 @@ Download UNdata datasets or submit an SDMX query for statistical data.
 <details>
 <summary><strong>us-census</strong></summary>
 
-## :arrows_counterclockwise: us-census
+### us-census
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [normalize_fields.py](us-census/scripts/normalize_fields.py) | Parse Census variable selection. | Split comma-separated names, trim and discard blank entries, retain the resulting list, and reject an empty selection. |
+| [parse_predicates.py](us-census/scripts/parse_predicates.py) | Parse additional Census predicates. | Reset the predicate dictionary, parse nonblank lines on the first equals sign, trim names and values, and reject missing separators or blank keys and values. |
+| [shape_table.py](us-census/scripts/shape_table.py) | Convert Census table rows to records. | Use the first list row as column names, convert subsequent list rows to dictionaries, fill missing cells with empty strings, and ignore extra cells and non-list data rows. |
+| [fetch_variables.py](us-census/scripts/fetch_variables.py) | Retrieve Census variable metadata. | Validate vintage and dataset path, request variables.json without an API key, and reject non-object or error-bearing JSON. |
+| [fetch_data.py](us-census/scripts/fetch_data.py) | Retrieve Census geographic data. | Validate dataset identifiers, parse predicates and variables, require target geography, and attach optional parent geography and configured API key. Require a JSON table with a list header row and shape its records. |
 
 Inspect Census variable definitions and request tables for selected fields, filters, and geographic areas.
 
@@ -624,7 +922,20 @@ Inspect Census variable definitions and request tables for selected fields, filt
 <details>
 <summary><strong>us-congress</strong></summary>
 
-## :arrows_counterclockwise: us-congress
+### us-congress
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [normalize_bill_type.py](us-congress/scripts/normalize_bill_type.py) | Validate a bill type. | Accept only supported lowercase bill and resolution type codes without changing their values. |
+| [normalize_law_type.py](us-congress/scripts/normalize_law_type.py) | Validate a law type. | Accept only pub or priv without changing the supplied value. |
+| [normalize_report_type.py](us-congress/scripts/normalize_report_type.py) | Validate a committee report type. | Accept only hrpt, srpt, or erpt without changing the supplied value. |
+| [fetch_congresses.py](us-congress/scripts/fetch_congresses.py) | Retrieve Congress records. | Build the us-congress endpoint with common list parameters and descending update-date sorting. |
+| [fetch_bills.py](us-congress/scripts/fetch_bills.py) | Retrieve bills for a Congress. | Build the Congress-specific bill endpoint, optionally restrict bill type, and attach paging, sort, and nonblank update-date-time filters. |
+| [fetch_bill.py](us-congress/scripts/fetch_bill.py) | Retrieve an individual bill. | Validate the bill type and construct the endpoint for the supplied Congress and bill number. |
+| [fetch_laws.py](us-congress/scripts/fetch_laws.py) | Retrieve laws for a Congress. | Build the law collection endpoint, optionally restrict law type, and attach common list parameters. |
+| [fetch_law.py](us-congress/scripts/fetch_law.py) | Retrieve an individual law. | Validate the law type and construct the endpoint for the supplied Congress and law number. |
+| [fetch_reports.py](us-congress/scripts/fetch_reports.py) | Retrieve committee reports for a Congress. | Build the committee-report collection endpoint, optionally restrict report type, and attach paging and conference filters. |
+| [fetch_report.py](us-congress/scripts/fetch_report.py) | Retrieve an individual committee report. | Validate report type and construct the endpoint for the supplied Congress and report number. |
 
 Browse Congresses and search bills, laws, and committee reports. Retrieve individual records by their legislative identifiers.
 
@@ -637,7 +948,17 @@ Browse Congresses and search bills, laws, and committee reports. Retrieve indivi
 <details>
 <summary><strong>usgs-earthquakes</strong></summary>
 
-## :arrows_counterclockwise: usgs-earthquakes
+### usgs-earthquakes
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_feed.py](usgs-earthquakes/scripts/validate_feed.py) | Validate a predefined feed filename. | Accept only the predefined combinations of magnitude/category prefix and hour, day, week, or month periods. |
+| [validate_magnitude.py](usgs-earthquakes/scripts/validate_magnitude.py) | Validate an earthquake magnitude filter. | Require a finite magnitude from zero through ten. |
+| [epoch_millis_to_iso.py](usgs-earthquakes/scripts/epoch_millis_to_iso.py) | Convert an epoch timestamp to UTC ISO text. | Convert milliseconds since the Unix epoch to seconds and produce a timezone-aware UTC ISO string. Return an empty string on missing or invalid input. |
+| [shape_feature_rows.py](usgs-earthquakes/scripts/shape_feature_rows.py) | Shape earthquake GeoJSON features. | Extract event properties, longitude, latitude, depth, and UTC timestamps into display-oriented dictionaries. |
+| [summarize_features.py](usgs-earthquakes/scripts/summarize_features.py) | Summarize shaped earthquake rows. | Count rows, find the greatest convertible magnitude and associated place, and retain the first nonempty event time encountered. |
+| [fetch_feed.py](usgs-earthquakes/scripts/fetch_feed.py) | Retrieve a predefined earthquake feed. | Validate the feed filename, request the summary feed, require a successful GeoJSON object with a features list, and package the result. |
+| [fetch_search.py](usgs-earthquakes/scripts/fetch_search.py) | Search USGS earthquake events. | Parse and compare date bounds, validate magnitude and ordering filters, require paired radial coordinates when supplied, request GeoJSON, and package its features. |
 
 Read USGS earthquake feeds or run a filtered event search. Convert timestamps and summarize earthquake features.
 
@@ -650,7 +971,16 @@ Read USGS earthquake feeds or run a filtered event search. Convert timestamps an
 <details>
 <summary><strong>usgs-science-base</strong></summary>
 
-## :arrows_counterclockwise: usgs-science-base
+### usgs-science-base
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [coalesce_records.py](usgs-science-base/scripts/coalesce_records.py) | Extract dictionary records from a response. | Filter list payloads to dictionaries, select the first list under items, results, or data in a dictionary payload, or wrap a standalone dictionary. Return an empty list for other payloads. |
+| [shape_single_item.py](usgs-science-base/scripts/shape_single_item.py) | Shape a ScienceBase item. | Extract item metadata, flag non-None spatial metadata, count file, web-link and contact lists, and retain the raw item. Non-dictionary input is replaced with an empty dictionary. |
+| [shape_item_rows.py](usgs-science-base/scripts/shape_item_rows.py) | Shape ScienceBase item records. | Apply single-item shaping to each supplied record. |
+| [summarize_rows.py](usgs-science-base/scripts/summarize_rows.py) | Summarize shaped ScienceBase records. | Count rows and rows with spatial metadata, and retain the first title and type. |
+| [fetch_items.py](usgs-science-base/scripts/fetch_items.py) | Search ScienceBase catalog items. | Validate pagination, request JSON with optional query and fields, extract records, and package shaped item rows. |
+| [fetch_item.py](usgs-science-base/scripts/fetch_item.py) | Retrieve a single ScienceBase catalog item. | Require an item identifier, request its catalog path, shape the decoded item, and package one row. |
 
 Search the USGS ScienceBase catalog or retrieve a single item by ID. Combine pages and summarize item records.
 
@@ -663,7 +993,21 @@ Search the USGS ScienceBase catalog or retrieve a single item by ID. Combine pag
 <details>
 <summary><strong>usgs-water-data</strong></summary>
 
-## :arrows_counterclockwise: usgs-water-data
+### usgs-water-data
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [validate_collection.py](usgs-water-data/scripts/validate_collection.py) | Validate an OGC collection identifier. | Accept only the four supported monitoring and observation collection identifiers. |
+| [validate_parameter_code.py](usgs-water-data/scripts/validate_parameter_code.py) | Validate an optional parameter code. | Accept a blank value or a truthy string matching exactly five digits. Return the original value. |
+| [coalesce_records.py](usgs-water-data/scripts/coalesce_records.py) | Extract dictionary records from a response. | Filter list payloads to dictionaries, select the first list under supported collection keys in dictionary payloads, or wrap a standalone dictionary. Return an empty list for other payloads. |
+| [shape_monitoring_locations.py](usgs-water-data/scripts/shape_monitoring_locations.py) | Shape monitoring location records. | Read nested properties or the record itself, prefer geometry coordinates, and fall back to alternate provider property names for location metadata. |
+| [shape_time_series_metadata.py](usgs-water-data/scripts/shape_time_series_metadata.py) | Shape time-series metadata records. | Extract location, parameter, statistic, unit, and time bounds using alternate provider field names. |
+| [shape_latest_values.py](usgs-water-data/scripts/shape_latest_values.py) | Shape latest observation records. | Extract location, parameter, statistic, measured value, unit, time, and approval status using alternate provider field names and truthiness-based fallbacks. |
+| [summarize_rows.py](usgs-water-data/scripts/summarize_rows.py) | Summarize shaped water data rows. | Count records and retain the first row's location, parameter, value, and time as strings, using empty strings when missing or falsey. |
+| [fetch_monitoring_locations.py](usgs-water-data/scripts/fetch_monitoring_locations.py) | Retrieve monitoring locations. | Request the monitoring-locations collection using optional geographic and site filters, extract records, and shape location metadata. |
+| [fetch_time_series_metadata.py](usgs-water-data/scripts/fetch_time_series_metadata.py) | Retrieve time-series metadata. | Request the time-series-metadata collection using a required monitoring location identifier, optional parameter code and validated limit, then shape time-series metadata records. |
+| [fetch_latest_continuous.py](usgs-water-data/scripts/fetch_latest_continuous.py) | Retrieve latest continuous observations. | Request the latest-continuous collection using a required monitoring location identifier, optional parameter code and validated limit, then shape latest observation records. |
+| [fetch_latest_daily.py](usgs-water-data/scripts/fetch_latest_daily.py) | Retrieve latest daily observations. | Request the latest-daily collection using a required monitoring location identifier, optional parameter code and validated limit, then shape latest observation records. |
 
 Find monitoring sites, inspect time series metadata, and retrieve the latest continuous or daily water measurements.
 
@@ -676,7 +1020,16 @@ Find monitoring sites, inspect time series metadata, and retrieve the latest con
 <details>
 <summary><strong>uv-index</strong></summary>
 
-## :arrows_counterclockwise: uv-index
+### uv-index
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [shape_rows.py](uv-index/scripts/shape_rows.py) | Shape provider records for display. | Skip non-dictionary records and replace underscores in field names with spaces before applying title case. Preserve associated values unless transformed keys collide. |
+| [summarize_rows.py](uv-index/scripts/summarize_rows.py) | Summarize UV forecast rows. | Count rows, retain the first nonempty location and alert, and find the maximum finite convertible UV value using supported alternate field names. |
+| [fetch_daily_zip.py](uv-index/scripts/fetch_daily_zip.py) | Retrieve daily UV forecasts by ZIP code. | Validate the location, encode its values as URL path segments, request the EPA daily endpoint, and shape and summarize the returned records. |
+| [fetch_daily_city_state.py](uv-index/scripts/fetch_daily_city_state.py) | Retrieve daily UV forecasts by city and state. | Validate the location, encode its values as URL path segments, request the EPA daily endpoint, and shape and summarize the returned records. |
+| [fetch_hourly_zip.py](uv-index/scripts/fetch_hourly_zip.py) | Retrieve hourly UV forecasts by ZIP code. | Validate the location, encode its values as URL path segments, request the EPA hourly endpoint, and shape and summarize the returned records. |
+| [fetch_hourly_city_state.py](uv-index/scripts/fetch_hourly_city_state.py) | Retrieve hourly UV forecasts by city and state. | Validate the location, encode its values as URL path segments, request the EPA hourly endpoint, and shape and summarize the returned records. |
 
 Retrieve hourly or daily EPA UV Index forecasts by ZIP code or by city and state.
 
@@ -689,7 +1042,14 @@ Retrieve hourly or daily EPA UV Index forecasts by ZIP code or by city and state
 <details>
 <summary><strong>web-crawler</strong></summary>
 
-## :arrows_counterclockwise: web-crawler
+### web-crawler
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch.py](web-crawler/scripts/fetch.py) | Retrieve a page using HTTP or Chromium. | Use Playwright when enabled, storing rendered HTML and a parsed document. Otherwise delegate to WebFetcher.fetch. |
+| [render_with_playwright.py](web-crawler/scripts/render_with_playwright.py) | Render a web page using Chromium. | Launch Chromium, navigate to the requested URL, wait for network idle, obtain the rendered HTML, and close the browser on success. |
+| [scrape_page.py](web-crawler/scripts/scrape_page.py) | Retrieve and extract a single page. | Collect response metadata, links, selected text and HTML groups, and content size. Truncate HTML by UTF-8 byte count before extraction when the positive limit is exceeded. Record failures in the result. |
+| [crawl.py](web-crawler/scripts/crawl.py) | Traverse and extract linked pages. | Process the normalized seed and optionally discovered links in breadth-first order, respecting depth, page, and host limits. Store collected pages and a traversal summary. |
 
 Follow links across multiple pages and collect page content. Use optional Playwright rendering for JavaScript-driven sites.
 
@@ -702,7 +1062,29 @@ Follow links across multiple pages and collect page content. Use optional Playwr
 <details>
 <summary><strong>web-fetcher</strong></summary>
 
-## :arrows_counterclockwise: web-fetcher
+### web-fetcher
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch.py](web-fetcher/scripts/fetch.py) | Retrieve a web page over HTTP. | Send a GET request with configured headers and timeout, check its status, store HTML and a BeautifulSoup tree, and wrap the response in Result. |
+| [html_to_text.py](web-fetcher/scripts/html_to_text.py) | Convert HTML into plain text. | Remove script and style blocks, strip markup, and collapse whitespace, storing the resulting text. |
+| [coerce_items.py](web-fetcher/scripts/coerce_items.py) | Convert extraction values into strings. | Convert a scalar into a single string, convert non-None list entries to strings, or return an empty list for None. |
+| [extract_title.py](web-fetcher/scripts/extract_title.py) | Extract the HTML page title. | Read the title through BeautifulSoup, falling back to a regular-expression search, and collapse whitespace. |
+| [truncate_text.py](web-fetcher/scripts/truncate_text.py) | Limit text to a character count. | Return the original text when it fits. Otherwise slice to the requested count and append a truncation marker. |
+| [normalize_url.py](web-fetcher/scripts/normalize_url.py) | Resolve a hyperlink to an HTTP URL. | Resolve relative references against the base URL, remove fragments, and supply a root path when absent. Reject unsupported schemes and hostless URLs. |
+| [same_domain.py](web-fetcher/scripts/same_domain.py) | Compare the network locations of two URLs. | Compare parsed network locations case-insensitively. Ports remain part of the comparison. |
+| [extract_links.py](web-fetcher/scripts/extract_links.py) | Extract unique page hyperlinks. | Parse anchor elements, resolve their references, and retain valid distinct URLs in discovery order. |
+| [extract_structured_data.py](web-fetcher/scripts/extract_structured_data.py) | Extract selected HTML element groups. | Run registered extractors for requested method names, ignore unknown names, and deduplicate each group while retaining discovery order. |
+| [scrape_paragraphs.py](web-fetcher/scripts/scrape_paragraphs.py) | Extract paragraphs from a web page. | Fetch the page and return distinct paragraph text in discovery order. |
+| [scrape_lists.py](web-fetcher/scripts/scrape_lists.py) | Extract lists from a web page. | Fetch the page and return distinct individual list-item text in discovery order. |
+| [scrape_tables.py](web-fetcher/scripts/scrape_tables.py) | Extract tables from a web page. | Fetch the page and return distinct individual table header and data cell text in discovery order. |
+| [scrape_articles.py](web-fetcher/scripts/scrape_articles.py) | Extract articles from a web page. | Fetch the page and return distinct article element text in discovery order. |
+| [scrape_headings.py](web-fetcher/scripts/scrape_headings.py) | Extract headings from a web page. | Fetch the page and return distinct heading text from h1 through h6 elements in discovery order. |
+| [scrape_divisions.py](web-fetcher/scripts/scrape_divisions.py) | Extract divisions from a web page. | Fetch the page and return distinct div element text in discovery order. |
+| [scrape_sections.py](web-fetcher/scripts/scrape_sections.py) | Extract sections from a web page. | Fetch the page and return distinct section element text in discovery order. |
+| [scrape_blockquotes.py](web-fetcher/scripts/scrape_blockquotes.py) | Extract blockquotes from a web page. | Fetch the page and return distinct blockquote text in discovery order. |
+| [scrape_hyperlinks.py](web-fetcher/scripts/scrape_hyperlinks.py) | Extract hyperlinks from a web page. | Fetch the page and return distinct absolute HTTP or HTTPS anchor URLs in discovery order. |
+| [scrape_images.py](web-fetcher/scripts/scrape_images.py) | Extract images from a web page. | Fetch the page and return distinct absolute HTTP or HTTPS image source URLs in discovery order. |
 
 Fetch a single page and extract text, headings, tables, links, images, or structured data from its HTML.
 
@@ -715,7 +1097,11 @@ Fetch a single page and extract text, headings, tables, links, images, or struct
 <details>
 <summary><strong>wikipedia</strong></summary>
 
-## :arrows_counterclockwise: wikipedia
+### wikipedia
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [fetch.py](wikipedia/scripts/fetch.py) | Retrieve Wikipedia article documents. | Resolve per-request overrides against constructor defaults, construct WikipediaRetriever, invoke it with the search text, and store the resulting documents. |
 
 Retrieve Wikipedia articles as LangChain documents for a search query.
 
@@ -728,7 +1114,14 @@ Retrieve Wikipedia articles as LangChain documents for a search query.
 <details>
 <summary><strong>wonder</strong></summary>
 
-## :arrows_counterclockwise: wonder
+### wonder
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [normalize_dataset_id.py](wonder/scripts/normalize_dataset_id.py) | Validate a CDC WONDER dataset identifier. | Require uppercase D followed by one to four digits. Preserve the accepted identifier. |
+| [build_template.py](wonder/scripts/build_template.py) | Build a local XML request template. | Validate the dataset identifier and construct XML containing data-use acceptance, B_1, M_1, and totals parameters. No network request is issued. |
+| [fetch_template.py](wonder/scripts/fetch_template.py) | Package a local CDC WONDER request template. | Build the dataset URL, generate the XML template, and package it with notes about POST submission. No metadata is retrieved from the provider. |
+| [submit_query.py](wonder/scripts/submit_query.py) | Submit a CDC WONDER XML query. | Validate the dataset and nonblank XML, POST form data with acceptance of data-use restrictions set to true, and retain the raw response text without parsing XML. |
 
 Build an XML request for a CDC WONDER dataset, retrieve a template, or submit a completed query.
 
@@ -741,7 +1134,14 @@ Build an XML request for a CDC WONDER dataset, retrieve a template, or submit a 
 <details>
 <summary><strong>world-population</strong></summary>
 
-## :arrows_counterclockwise: world-population
+### world-population
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [normalize_asset_path.py](world-population/scripts/normalize_asset_path.py) | Normalize a relative resource path. | Strip surrounding whitespace and leading slashes, then reject an empty result, full HTTP or HTTPS URL, or parent-directory markers. |
+| [fetch_catalog.py](world-population/scripts/fetch_catalog.py) | Retrieve WorldPop REST catalog content. | Request the REST base URL without query parameters and decode JSON or retain the response under html. |
+| [search_catalog.py](world-population/scripts/search_catalog.py) | Search the configured WorldPop catalog. | Validate nonblank search text and pagination, request the REST search path with q, page, and page_size, and decode JSON or retain text. |
+| [fetch_raster_metadata.py](world-population/scripts/fetch_raster_metadata.py) | Retrieve content for a relative raster asset path. | Normalize the asset path, append it to the REST base URL, and request JSON or textual metadata. |
 
 Browse or search the WorldPop catalog and inspect raster metadata before selecting a population dataset.
 
