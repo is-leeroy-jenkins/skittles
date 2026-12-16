@@ -146,7 +146,7 @@ py -3.11 -m venv .venv
 
 [GitHub Actions](.github/workflows/validate-skills.yml) runs offline checks on Python 3.11 and 3.13. The suite checks the inventory, links, syntax, example signatures, credential handling, selected workflows and import isolation. The [activation prompts](tests/activation.tsv) test whether the intended description ranks first by weighted word overlap. They also serve as manual host prompts. For a live evaluation, run each in a fresh session and record the selected bundle, operation and any missing inputs. Include ambiguous requests such as “What is the air quality?” and check that the agent asks for location and scope.
 
-## Troubleshooting
+## 🩺 Troubleshooting
 
 | Symptom | Action |
 | --- | --- |
