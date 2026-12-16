@@ -104,9 +104,11 @@ summary = summarize_features( rows )
 print( summary[ 'strongest_place' ], summary[ 'max_magnitude' ] )
 ```
 
-The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
+- The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 
 ### Skill index
+
+___
 
 <a id=air-now></a>
 
@@ -155,6 +157,7 @@ ___
 
 <details>
 <summary><strong>astro-catalog</strong></summary>
+
 ___
 
  - Look up an object by name or search a circular region around sky coordinates. Convert catalog tables into records for analysis.
