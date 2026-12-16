@@ -1104,6 +1104,6 @@ ___
 
 </details>
 
-### License
+### ⚖️ License
 
 Skittles is available under the [MIT License](LICENSE.txt).
