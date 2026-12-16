@@ -4,6 +4,10 @@
 
 Skittles is a collection of 48 standalone [Agent Skills](https://agentskills.io/specification) for finding, retrieving, and analyzing data. Each bundle lives in its own directory and includes a `SKILL.md` guide, Python tools in `scripts/`, a function reference, and a list of dependencies.
 
+[Quick start](#quick-start) · [Usage examples](#usage-examples) · [Skill index](#skill-index)
+
+![Bundle architecture showing agent discovery and direct Python calls](resources/image/architecture.svg)
+
 ## Quick start
 
 Choose a bundle from the [skill index](#skill-index). For an agent host, point it at the bundle directory or copy the complete directory into its configured skills location. Keep the scripts and references together.
@@ -27,6 +31,78 @@ for document in documents or []:
 ```
 
 Start a fresh Python session when switching bundles because several use the same module names. Check the selected bundle’s reference for inputs, credentials, and return types. Keep credentials out of logs and respect provider quotas. Where available, use the processing tools on existing records to avoid repeating network requests.
+
+## Usage examples
+
+Start each example in a fresh terminal at the repository root with your virtual environment active. Run the PowerShell commands first, then paste the Python block into the interpreter.
+
+![Census rows become named records and a count](resources/image/census-data-flow.svg)
+
+### Turn a Census table into named records
+
+[US Census](#us-census) uses the first row as column names. This small sample runs offline and shows how to access a value by name.
+
+```powershell
+Set-Location .\us-census
+python -m pip install -r requirements.txt
+python
+```
+
+```python
+from scripts.shape_table import shape_table
+
+table = shape_table( [ [ 'NAME', 'state' ], [ 'Virginia', '51' ], [ 'Maryland', '24' ] ] )
+print( table[ 'count' ] )
+print( table[ 'rows' ][ 0 ] )
+```
+
+Expected output
+
+```text
+2
+{'NAME': 'Virginia', 'state': '51'}
+```
+
+![Live and saved USGS data paths produce an event summary](resources/image/workflows.svg)
+
+### Find the strongest earthquake in the past day
+
+[USGS Earthquakes](#usgs-earthquakes) returns a summary alongside the event records. This example requires internet access. The results change as USGS updates the feed.
+
+```powershell
+Set-Location .\usgs-earthquakes
+python -m pip install -r requirements.txt
+python
+```
+
+```python
+from scripts.fetch_feed import fetch_feed
+
+report = fetch_feed( feed='all_day.geojson' )
+summary = report[ 'summary' ]
+print( summary[ 'count' ] )
+if summary[ 'max_magnitude' ] is not None:
+    print( summary[ 'strongest_place' ], summary[ 'max_magnitude' ] )
+```
+
+### Analyze saved earthquake data offline
+
+In the same USGS Python session, run the following block independently of the live request. Replace the sample list with the `features` array from a saved GeoJSON file to analyze your own records.
+
+```python
+from scripts.shape_feature_rows import shape_feature_rows
+from scripts.summarize_features import summarize_features
+
+features = [
+    { 'properties': { 'place': 'Site A', 'mag': 2.1 } },
+    { 'properties': { 'place': 'Site B', 'mag': 3.6 } }
+]
+rows = shape_feature_rows( features )
+summary = summarize_features( rows )
+print( summary[ 'strongest_place' ], summary[ 'max_magnitude' ] )
+```
+
+The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 
 ## Skill index
 
