@@ -154,7 +154,7 @@ Compare current AirNow observations with air quality forecasts for a ZIP code or
 <details>
 <summary><strong>arxiv</strong></summary>
 
-### arxiv
+ 
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -171,7 +171,7 @@ Search arXiv for scholarly papers. Choose how many documents to return, whether 
 <details>
 <summary><strong>astro-catalog</strong></summary>
 
-### astro-catalog
+ 
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -192,7 +192,7 @@ Look up an object by name or search a circular region around sky coordinates. Co
 <details>
 <summary><strong>astro-query</strong></summary>
 
-### astro-query
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -212,7 +212,6 @@ Query SIMBAD for an astronomical object, list its alternate identifiers, or find
 <details>
 <summary><strong>climate-data</strong></summary>
 
-### climate-data
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -235,7 +234,6 @@ Find NCEI climate datasets and retrieve observations for a date range. Combine r
 <details>
 <summary><strong>earth-observatory</strong></summary>
 
-### earth-observatory
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -255,7 +253,6 @@ Explore natural events alongside their categories, reporting sources, and availa
 <details>
 <summary><strong>eo-net</strong></summary>
 
-### eo-net
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -278,7 +275,6 @@ Filter NASA EONET v3 events by date or geographic extent. Convert events and cat
 <details>
 <summary><strong>epa-envirofacts</strong></summary>
 
-### epa-envirofacts
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -299,7 +295,6 @@ Query EPA Envirofacts tables and turn the returned environmental records into ro
 <details>
 <summary><strong>global-health</strong></summary>
 
-### global-health
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -318,7 +313,6 @@ Look up WHO indicator definitions and query the Athena service for global health
 <details>
 <summary><strong>global-imagery</strong></summary>
 
-### global-imagery
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -339,7 +333,6 @@ Discover map services and request imagery through WMS. Build map URLs or retriev
 <details>
 <summary><strong>google-drive</strong></summary>
 
-### google-drive
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -359,7 +352,6 @@ Retrieve documents from Google Drive with LangChain. Inspect the supported file 
 <details>
 <summary><strong>google-geocoding</strong></summary>
 
-### google-geocoding
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -378,7 +370,6 @@ Find coordinates for an address, reverse geocode a point, or look up a location 
 <details>
 <summary><strong>google-maps</strong></summary>
 
-### google-maps
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -398,7 +389,6 @@ Validate postal addresses, convert between addresses and coordinates, and reques
 <details>
 <summary><strong>google-search</strong></summary>
 
-### google-search
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -415,7 +405,6 @@ Search the web or find images through a configured Google Programmable Search en
 <details>
 <summary><strong>google-weather</strong></summary>
 
-### google-weather
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -437,7 +426,6 @@ Resolve a location and retrieve current conditions, hourly or daily forecasts, r
 <details>
 <summary><strong>gov-data</strong></summary>
 
-### gov-data
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -458,7 +446,6 @@ Search GovInfo publications, inspect a publication package, or browse records in
 <details>
 <summary><strong>grokipedia</strong></summary>
 
-### grokipedia
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -476,7 +463,6 @@ Search Grokipedia for matching entries and retrieve a selected page for closer r
 <details>
 <summary><strong>health-data</strong></summary>
 
-### health-data
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -496,7 +482,6 @@ Inspect a health dataset’s metadata and retrieve rows from a Socrata-compatibl
 <details>
 <summary><strong>historical-weather</strong></summary>
 
-### historical-weather
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -515,7 +500,6 @@ Resolve a place name and retrieve historical weather at daily or hourly interval
 <details>
 <summary><strong>internet-archive</strong></summary>
 
-### internet-archive
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -533,7 +517,6 @@ Search Internet Archive holdings and narrow the results by collection or media t
 <details>
 <summary><strong>nasa-firms</strong></summary>
 
-### nasa-firms
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -556,7 +539,6 @@ Check sensor data availability and retrieve fire detections for an area. Convert
 <details>
 <summary><strong>national-map</strong></summary>
 
-### national-map
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -579,7 +561,6 @@ Browse USGS National Map datasets and find downloadable products that cover a ge
 <details>
 <summary><strong>naval-observatory</strong></summary>
 
-### naval-observatory
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -599,7 +580,6 @@ Retrieve U.S. Naval Observatory celestial navigation data for a specified observ
 <details>
 <summary><strong>nearby-objects</strong></summary>
 
-### nearby-objects
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -621,7 +601,6 @@ Explore close approaches, small-body records, and fireball reports. Look up pote
 <details>
 <summary><strong>open-aq</strong></summary>
 
-### open-aq
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -650,7 +629,6 @@ Find OpenAQ monitoring locations by country, provider, or measured pollutant. Re
 <details>
 <summary><strong>open-science</strong></summary>
 
-### open-science
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -672,7 +650,6 @@ Look up a research dataset by accession and retrieve its metadata, assay details
 <details>
 <summary><strong>open-sky</strong></summary>
 
-### open-sky
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -700,7 +677,6 @@ Retrieve aircraft positions, flight histories, airport arrivals and departures, 
 <details>
 <summary><strong>open-weather</strong></summary>
 
-### open-weather
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -721,7 +697,6 @@ Find a location with Open-Meteo and retrieve current conditions or hourly and da
 <details>
 <summary><strong>purple-air</strong></summary>
 
-### purple-air
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -744,7 +719,6 @@ Find PurpleAir sensors within a bounding box, select measurement fields, and sum
 <details>
 <summary><strong>satellite-center</strong></summary>
 
-### satellite-center
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -763,7 +737,6 @@ List observatories and ground stations and retrieve location data for selected o
 <details>
 <summary><strong>socrata-data</strong></summary>
 
-### socrata-data
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -783,7 +756,6 @@ Inspect a dataset’s metadata and query rows by portal domain and dataset ident
 <details>
 <summary><strong>space-weather</strong></summary>
 
-### space-weather
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -801,7 +773,6 @@ Retrieve NASA DONKI space weather records for a selected event type and date ran
 <details>
 <summary><strong>star-chart</strong></summary>
 
-### star-chart
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -821,7 +792,6 @@ Search for an astronomical object and retrieve a static sky chart by object name
 <details>
 <summary><strong>star-map</strong></summary>
 
-### star-map
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -841,7 +811,6 @@ Generate interactive sky map links for an object or sky position and retrieve a 
 <details>
 <summary><strong>the-news</strong></summary>
 
-### the-news
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -858,7 +827,6 @@ Search for news articles using the filters available for the selected news endpo
 <details>
 <summary><strong>tides-and-currents</strong></summary>
 
-### tides-and-currents
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -884,7 +852,6 @@ Look up a NOAA station and compare observed water levels with predicted tides fo
 <details>
 <summary><strong>united-nations</strong></summary>
 
-### united-nations
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -903,7 +870,6 @@ Download UNdata datasets or submit an SDMX query for statistical data.
 <details>
 <summary><strong>us-census</strong></summary>
 
-### us-census
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -924,7 +890,6 @@ Inspect Census variable definitions and request tables for selected fields, filt
 <details>
 <summary><strong>us-congress</strong></summary>
 
-### us-congress
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -950,7 +915,6 @@ Browse Congresses and search bills, laws, and committee reports. Retrieve indivi
 <details>
 <summary><strong>usgs-earthquakes</strong></summary>
 
-### usgs-earthquakes
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -973,7 +937,6 @@ Read USGS earthquake feeds or run a filtered event search. Convert timestamps an
 <details>
 <summary><strong>usgs-science-base</strong></summary>
 
-### usgs-science-base
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -995,7 +958,6 @@ Search the USGS ScienceBase catalog or retrieve a single item by ID. Combine pag
 <details>
 <summary><strong>usgs-water-data</strong></summary>
 
-### usgs-water-data
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -1022,7 +984,6 @@ Find monitoring sites, inspect time series metadata, and retrieve the latest con
 <details>
 <summary><strong>uv-index</strong></summary>
 
-### uv-index
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -1044,7 +1005,6 @@ Retrieve hourly or daily EPA UV Index forecasts by ZIP code or by city and state
 <details>
 <summary><strong>web-crawler</strong></summary>
 
-### web-crawler
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -1064,7 +1024,6 @@ Follow links across multiple pages and collect page content. Use optional Playwr
 <details>
 <summary><strong>web-fetcher</strong></summary>
 
-### web-fetcher
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -1099,7 +1058,6 @@ Fetch a single page and extract text, headings, tables, links, images, or struct
 <details>
 <summary><strong>wikipedia</strong></summary>
 
-### wikipedia
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -1116,7 +1074,6 @@ Retrieve Wikipedia articles as LangChain documents for a search query.
 <details>
 <summary><strong>wonder</strong></summary>
 
-### wonder
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -1136,7 +1093,6 @@ Build an XML request for a CDC WONDER dataset, retrieve a template, or submit a 
 <details>
 <summary><strong>world-population</strong></summary>
 
-### world-population
 
 | Component | What it does | How it works |
 | --- | --- | --- |
