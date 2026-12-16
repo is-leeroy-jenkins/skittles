@@ -130,8 +130,9 @@ The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 <a id=air-now></a>
 
 <details>
-<summary><strong>### air-now</strong></summary>
+<summary><strong>air-now</strong></summary>
 
+___
 
 - Compare current AirNow observations with air quality forecasts for a ZIP code or coordinates. Convert results to rows and summarize them.
 
