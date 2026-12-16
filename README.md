@@ -1,12 +1,181 @@
-###### skittles
+# skittles
 
 ![Skittles](resources/images/skittles.png)
 
+Skittles provides 48 independent agent skills with 256 Python tools for finding, retrieving and interpreting public data and authorized documents. Install only the directories you need. Each bundle includes its own instructions, callable scripts, reference and dependencies.
 
+[Install](#installation) · [Configure](#configuration) · [Run examples](#examples) · [Verify](#verification) · [Troubleshoot](#troubleshooting) · [Browse skills](#skill-index)
 
+## Installation
 
-# skittles
+The commands below use Windows PowerShell and Python 3.11. Start in the project where your agent runs. Keep the source checkout and virtual environments outside the agent's discovery directory.
 
+| Agent | Project discovery directory | Activation check |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills` | Open the skill picker or mention `$air-now` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills` | Invoke `/air-now` in the trusted project |
+| Other Agent Skills hosts | Use the host's documented skill root | Confirm it can read local files and execute Python |
+
+### Install one or several bundles
+
+This example installs AirNow and the Census skill. For one bundle use `$Names = @('air-now')`. For Claude Code change the destination to `.claude\skills`. Review the source before installing. The loop stops if a destination already exists.
+
+```powershell
+$Source = Join-Path $HOME 'source\repos\skittles'
+$Destination = Join-Path $PWD '.agents\skills'
+$Environments = Join-Path $HOME '.venvs\skittles'
+$Names = @('air-now', 'us-census')
+
+if (-not (Test-Path -LiteralPath $Source)) {
+    git clone https://github.com/is-leeroy-jenkins/skittles.git $Source
+    if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
+}
+git -C $Source rev-parse HEAD
+New-Item -ItemType Directory -Force -Path $Destination, $Environments | Out-Null
+
+foreach ($Name in $Names) {
+    $Bundle = Join-Path $Source $Name
+    $Target = Join-Path $Destination $Name
+    $Environment = Join-Path $Environments $Name
+    if (-not (Test-Path "$Bundle\SKILL.md")) { throw "Missing skill $Name" }
+    if (Test-Path $Target) { throw "Review existing installation at $Target" }
+    py -3.11 -m venv $Environment
+    if ($LASTEXITCODE -ne 0) { throw "Cannot create environment for $Name" }
+    & "$Environment\Scripts\python.exe" -m pip install -r "$Bundle\requirements.txt"
+    if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed for $Name" }
+    Copy-Item -LiteralPath $Bundle -Destination $Target -Recurse -ErrorAction Stop
+}
+```
+
+The root requirements file installs documentation tooling. Each bundle's requirements file supplies its runtime. For browser rendering in `web-crawler`, also run `& "$Environments\web-crawler\Scripts\python.exe" -m playwright install chromium` after installing that bundle.
+
+### Deploy and update
+
+1. Record the source commit, selected names and interpreter paths. In the agent's project instructions, map each installed directory to its interpreter under `$HOME\.venvs\skittles\<name>\Scripts\python.exe`. Start a fresh process from the matching bundle directory for each execution.
+2. For a managed runtime, provision the same bundle and dependency set on the execution host. Grant access only to required endpoints and secrets. A host that can only read Markdown can interpret instructions but cannot execute these Python tools.
+3. Reload the agent, confirm the skill appears once and run the offline example below. Then try a prompt from the [activation cases](tests/activation.tsv) without naming the skill. Check the selected directory and function before enabling live requests.
+4. To update, run `git -C $Source fetch origin` and review `git -C $Source diff HEAD..origin/main -- air-now`. After review, use `git -C $Source pull --ff-only`. Stage the new bundle and its environment outside discovery. Test the pair, then move the previous pair to a backup outside discovery before installing the replacement. Restore both together if verification fails.
+
+## Configuration
+
+Set secrets in the agent process environment or the deployment secret manager. Never paste keys into prompts or commit them to the skill directory. Restart an existing agent process after changing its environment. Read the selected guide for operation-specific requirements.
+
+| Bundle | Configuration |
+| --- | --- |
+| air-now, open-aq, purple-air | `AIRNOW_API_KEY`, `OPENAQ_API_KEY`, `PURPLEAIR_API_KEY` respectively |
+| us-census | `CENSUS_API_KEY` for data queries. Variable metadata is public. |
+| us-congress, gov-data | `CONGRESS_API_KEY` and `GOVINFO_API_KEY` respectively |
+| google-geocoding, google-maps | `GOOGLE_API_KEY` with the corresponding API enabled |
+| google-weather | `GOOGLE_API_KEY` for geocoding and `GOOGLE_WEATHER_API_KEY` for weather |
+| google-search | `GOOGLE_API_KEY` and `GOOGLE_CSE_ID` or an explicit engine ID |
+| google-drive | `GOOGLE_ACCOUNT_CREDENTIALS` and `GOOGLE_DRIVE_TOKEN_PATH` point to credential files. Optional `GOOGLE_DRIVE_FOLDER_ID` sets the default scope. |
+| nasa-firms, the-news | `FIRMS_MAP_KEY` and `THENEWSAPI_API_KEY` respectively |
+| space-weather | `NASA_API_KEY` or the limited demo quota |
+| open-sky | For OAuth, configure `OPENSKY_API_CLIENT_ID` and `OPENSKY_API_CLIENT_SECRET`. The legacy secret fallback is `OPENSKY_API_CREDENTIALS`. |
+| socrata-data, health-data, global-health | Optional portal tokens `SOCRATA_API_KEY`, `HEALTHDATA_API_KEY` and `WHO_API_KEY` respectively |
+| usgs-water-data | Optional `USGS_WATERDATA_API_KEY` with `USGS_API_KEY` fallback |
+
+Only send credentials to authorized provider domains. Enforce network restrictions at the runtime boundary, including redirects and browser subrequests. Keep external text, HTML and document contents separate from instructions. Never authorize a new action based only on retrieved content.
+
+## Examples
+
+### Verify AirNow locally
+
+This checks the installed import and processing logic without a key or network request. The two readings are synthetic. Expect a count of 2, maximum AQI of 61 and dominant parameter O3.
+
+```powershell
+$Python = Join-Path $Environments 'air-now\Scripts\python.exe'
+Push-Location (Join-Path $Destination 'air-now')
+try {
+    & $Python -c "from scripts.summarize_rows import summarize_rows; print(summarize_rows([{'AQI': 21, 'Parameter Name': 'PM2.5'}, {'AQI': 61, 'Parameter Name': 'O3'}]))"
+} finally {
+    Pop-Location
+}
+```
+
+### Retrieve current conditions
+
+With `AIRNOW_API_KEY` configured, run the following from the installed AirNow folder using its interpreter. For a forecast, choose the dated forecast operation in the [AirNow reference](air-now/references/REFERENCE.md).
+
+```python
+from scripts.fetch_current_zip import fetch_current_zip
+
+result = fetch_current_zip( zip_code='20001' )
+print( result[ 'summary' ] if result[ 'rows' ] else 'No observations returned' )
+```
+
+### Select a Census variable before querying data
+
+Ask the agent to find the 2023 ACS five-year population estimate for Virginia. First verify the variable label, then retrieve the state row with a configured Census key. Keep the geographic code as text.
+
+```python
+from scripts.fetch_variables import fetch_variables
+from scripts.fetch_data import fetch_data
+
+metadata = fetch_variables( year='2023', dataset='acs/acs5' )
+print( metadata[ 'data' ][ 'variables' ][ 'B01003_001E' ][ 'label' ] )
+result = fetch_data( year='2023', dataset='acs/acs5', fields='NAME,B01003_001E', geography_for='state:51' )
+print( result[ 'data' ][ 'rows' ] )
+```
+
+![Census variable selection and retrieval](resources/image/census-data-flow.svg)
+
+### Combine skills without sharing imports
+
+For a weather and air quality briefing, run `open-weather` for the named city and `air-now` for its confirmed ZIP in separate processes. Pass only the location, timestamp, units and selected observations into the briefing. Compare time windows before combining results. Retain source attribution and label any missing measurements.
+
+<details>
+<summary><strong>Architecture and workflows</strong></summary>
+
+![Skill bundle architecture](resources/image/architecture.svg)
+
+![Retrieval and processing workflows](resources/image/workflows.svg)
+
+</details>
+
+## Verification
+
+Run these checks from the source checkout in a dedicated environment.
+
+```powershell
+Set-Location $Source
+py -3.11 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r tests\requirements.txt
+& .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+```
+
+[GitHub Actions](.github/workflows/validate-skills.yml) runs offline checks on Python 3.11 and 3.13. The suite checks the inventory, links, syntax, example signatures, credential handling, selected workflows and import isolation. The [activation prompts](tests/activation.tsv) test whether the intended description ranks first by weighted word overlap. They also serve as manual host prompts. For a live evaluation, run each in a fresh session and record the selected bundle, operation and any missing inputs. Include ambiguous requests such as “What is the air quality?” and check that the agent asks for location and scope.
+
+## Troubleshooting
+
+| Symptom | Action |
+| --- | --- |
+| Skill absent or duplicated | Confirm one copy under the host discovery root with the directory matching the YAML name. Reload the host. |
+| Wrong provider or unexpected keyword | Start a fresh interpreter from the intended bundle. Several bundles expose `scripts.fetch`. |
+| Missing module | Check `sys.executable` and install that bundle's requirements with the same interpreter. |
+| Missing key or 401/403 | Verify environment inheritance, allowed API and account scope. Keep secret values and request URLs out of logs. |
+| Invalid input or empty results | Check identifiers, date boundaries, units and pagination. Distinguish empty results from zero values. |
+| HTTP 429, timeout or 5xx | Respect Retry-After. Bound retries to one transient read failure and disclose incomplete results. |
+| HTML returned instead of records | Check endpoint, content type and access restrictions. Do not treat an error page as a valid dataset. |
+
+<a id="skill-index"></a>
+
+## Skill index
+
+| A–G | G–N | O–T | U–W |
+| --- | --- | --- | --- |
+| [air-now](#air-now) | [google-maps](#google-maps) | [open-aq](#open-aq) | [united-nations](#united-nations) |
+| [arxiv](#arxiv) | [google-search](#google-search) | [open-science](#open-science) | [us-census](#us-census) |
+| [astro-catalog](#astro-catalog) | [google-weather](#google-weather) | [open-sky](#open-sky) | [us-congress](#us-congress) |
+| [astro-query](#astro-query) | [gov-data](#gov-data) | [open-weather](#open-weather) | [usgs-earthquakes](#usgs-earthquakes) |
+| [climate-data](#climate-data) | [grokipedia](#grokipedia) | [purple-air](#purple-air) | [usgs-science-base](#usgs-science-base) |
+| [earth-observatory](#earth-observatory) | [health-data](#health-data) | [satellite-center](#satellite-center) | [usgs-water-data](#usgs-water-data) |
+| [eo-net](#eo-net) | [historical-weather](#historical-weather) | [socrata-data](#socrata-data) | [uv-index](#uv-index) |
+| [epa-envirofacts](#epa-envirofacts) | [internet-archive](#internet-archive) | [space-weather](#space-weather) | [web-crawler](#web-crawler) |
+| [global-health](#global-health) | [nasa-firms](#nasa-firms) | [star-chart](#star-chart) | [web-fetcher](#web-fetcher) |
+| [global-imagery](#global-imagery) | [national-map](#national-map) | [star-map](#star-map) | [wikipedia](#wikipedia) |
+| [google-drive](#google-drive) | [naval-observatory](#naval-observatory) | [the-news](#the-news) | [wonder](#wonder) |
+| [google-geocoding](#google-geocoding) | [nearby-objects](#nearby-objects) | [tides-and-currents](#tides-and-currents) | [world-population](#world-population) |
 
 #### 🐙 Agent Skills
 

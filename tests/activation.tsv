@@ -1,0 +1,48 @@
+air-now	Compare the current AQI with tomorrow's forecast for ZIP code 20001.
+arxiv	Find preprints on retrieval augmented generation.
+astro-catalog	Compare VizieR catalog entries for M31.
+astro-query	Resolve aliases for Betelgeuse in SIMBAD.
+climate-data	Find NOAA climate datasets with temperature observations.
+earth-observatory	List EONET event categories and sources for a NASA map.
+eo-net	Summarize EONET incidents inside this bounding box.
+epa-envirofacts	Show EPA TRI facilities in Virginia.
+global-health	Find the WHO indicator code for life expectancy.
+global-imagery	Download a dated NASA GIBS satellite image for this extent.
+google-drive	Find annual reports in my Google Drive folder.
+google-geocoding	Resolve this Google place ID to an address.
+google-maps	Get directions between these two addresses using Google Maps.
+google-search	Find images using my programmable search engine.
+google-weather	Check Google weather alerts and hourly forecasts by address.
+gov-data	Find GovInfo publications and retrieve a package summary.
+grokipedia	Find the Grokipedia article on Saturn.
+health-data	Inspect the columns in this HealthData.gov dataset.
+historical-weather	Show archived weather for Berlin on January 15, 2024.
+internet-archive	Search Internet Archive holdings for recorded interviews.
+nasa-firms	Find VIIRS fire detections in this region.
+national-map	Which USGS National Map products can I download?
+naval-observatory	Calculate celestial navigation data for this UTC observation.
+nearby-objects	Which JPL close approaches occur within ten lunar distances?
+open-aq	Find international air monitoring stations reporting ozone.
+open-science	Inspect the assays for this NASA Open Science Data Repository accession.
+open-sky	Get an OpenSky snapshot of aircraft states.
+open-weather	Get the current Open-Meteo forecast for Berlin.
+purple-air	Compare outdoor PurpleAir sensor readings near Arlington.
+satellite-center	List SSCWeb observatories with spacecraft positions.
+socrata-data	Inspect a city Socrata portal dataset by identifier.
+space-weather	Look up solar flares in NASA DONKI.
+star-chart	Construct a static chart URL for a celestial object.
+star-map	Find the Sky-Map snapshot formats for M31.
+the-news	Find headlines on renewable energy by language.
+tides-and-currents	Compare tide predictions and observed water levels at a NOAA station.
+united-nations	Retrieve a UNdata SDMX series.
+us-census	Which Census variables estimate population for this geography?
+us-congress	Look up a bill by Congress number and type.
+usgs-earthquakes	Show recent earthquakes from a USGS earthquake feed.
+usgs-science-base	Find groundwater items in the ScienceBase catalog.
+usgs-water-data	Which USGS monitoring sites have recent stream measurements?
+uv-index	Find hourly EPA UV forecasts by ZIP code.
+web-crawler	Collect text from linked pages with bounded traversal.
+web-fetcher	Extract tables from one web page.
+wikipedia	Find a Wikipedia article in German.
+wonder	Prepare a CDC WONDER XML request template.
+world-population	Find WorldPop population rasters for Kenya.
