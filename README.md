@@ -1,6 +1,6 @@
 # skittles
 
-![Skittles](resources/images/skittles.png)
+![Skittles](resources/image/skittles.png)
 
 Skittles provides 48 independent agent skills with 256 Python tools for finding, retrieving and interpreting public data and authorized documents. Install only the directories you need. Each bundle includes its own instructions, callable scripts, reference and dependencies.
 
