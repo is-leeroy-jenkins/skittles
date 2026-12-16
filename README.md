@@ -132,7 +132,10 @@ The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 <details>
 <summary><strong>air-now</strong></summary>
 
-### air-now
+Compare current AirNow observations with air quality forecasts for a ZIP code or coordinates. Convert results to rows and summarize them.
+
+[Skill guide](air-now/SKILL.md) · [Tool reference](air-now/references/REFERENCE.md) · [Dependencies](air-now/requirements.txt) · [Back to index](#skill-index)
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -143,9 +146,6 @@ The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 | [fetch_forecast_zip.py](air-now/scripts/fetch_forecast_zip.py) | Retrieve forecasts by ZIP code. | Validate ZIP code and positive integer distance, trim the required forecast date, request forecasts, and package the records. |
 | [fetch_forecast_latlon.py](air-now/scripts/fetch_forecast_latlon.py) | Retrieve forecasts by coordinates. | Validate geographic coordinates and positive integer distance, trim the required forecast date, request forecasts, and package the records. |
 
-Compare current AirNow observations with air quality forecasts for a ZIP code or coordinates. Convert results to rows and summarize them.
-
-[Skill guide](air-now/SKILL.md) · [Tool reference](air-now/references/REFERENCE.md) · [Dependencies](air-now/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -154,15 +154,15 @@ Compare current AirNow observations with air quality forecasts for a ZIP code or
 <details>
 <summary><strong>arxiv</strong></summary>
 
- 
+ Search arXiv for scholarly papers. Choose how many documents to return, whether to retrieve full text, and how much metadata to include.
+
+[Skill guide](arxiv/SKILL.md) · [Tool reference](arxiv/references/REFERENCE.md) · [Dependencies](arxiv/requirements.txt) · [Back to index](#skill-index)
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
 | [fetch.py](arxiv/scripts/fetch.py) | Retrieve scholarly documents from arXiv. | Resolve optional overrides against constructor defaults, construct ArxivRetriever, invoke it with the query, and store the resulting documents. |
 
-Search arXiv for scholarly papers. Choose how many documents to return, whether to retrieve full text, and how much metadata to include.
-
-[Skill guide](arxiv/SKILL.md) · [Tool reference](arxiv/references/REFERENCE.md) · [Dependencies](arxiv/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -171,7 +171,10 @@ Search arXiv for scholarly papers. Choose how many documents to return, whether 
 <details>
 <summary><strong>astro-catalog</strong></summary>
 
- 
+ Look up an object by name or search a circular region around sky coordinates. Convert catalog tables into records for analysis.
+
+[Skill guide](astro-catalog/SKILL.md) · [Tool reference](astro-catalog/references/REFERENCE.md) · [Dependencies](astro-catalog/requirements.txt) · [Back to index](#skill-index)
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -181,9 +184,6 @@ Search arXiv for scholarly papers. Choose how many documents to return, whether 
 | [fetch_object.py](astro-catalog/scripts/fetch_object.py) | Query an astronomical object by name. | Encode the object name, reject unsupported legacy quantity and attribute paths, parse provider options, and delegate to request. |
 | [cone_search.py](astro-catalog/scripts/cone_search.py) | Query an astronomical coordinate cone. | Validate coordinates, radius and format, reject unsupported legacy paths, and delegate to request using the catalog route. |
 
-Look up an object by name or search a circular region around sky coordinates. Convert catalog tables into records for analysis.
-
-[Skill guide](astro-catalog/SKILL.md) · [Tool reference](astro-catalog/references/REFERENCE.md) · [Dependencies](astro-catalog/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -192,6 +192,9 @@ Look up an object by name or search a circular region around sky coordinates. Co
 <details>
 <summary><strong>astro-query</strong></summary>
 
+Query SIMBAD for an astronomical object, list its alternate identifiers, or find objects in a region of the sky.
+
+[Skill guide](astro-query/SKILL.md) · [Tool reference](astro-query/references/REFERENCE.md) · [Dependencies](astro-query/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -201,9 +204,6 @@ Look up an object by name or search a circular region around sky coordinates. Co
 | [object_ids.py](astro-query/scripts/object_ids.py) | Retrieve alternate SIMBAD identifiers. | Set the SIMBAD row limit, query identifiers for the named object, and convert the result table to text records. |
 | [region_search.py](astro-query/scripts/region_search.py) | Retrieve SIMBAD objects in a sky region. | Construct a SkyCoord with hour-angle right ascension and degree declination, resolve the radius unit, and query SIMBAD around the coordinate. |
 
-Query SIMBAD for an astronomical object, list its alternate identifiers, or find objects in a region of the sky.
-
-[Skill guide](astro-query/SKILL.md) · [Tool reference](astro-query/references/REFERENCE.md) · [Dependencies](astro-query/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -211,6 +211,10 @@ Query SIMBAD for an astronomical object, list its alternate identifiers, or find
 
 <details>
 <summary><strong>climate-data</strong></summary>
+
+Find NCEI climate datasets and retrieve observations for a date range. Combine result pages and summarize the records.
+
+[Skill guide](climate-data/SKILL.md) · [Tool reference](climate-data/references/REFERENCE.md) · [Dependencies](climate-data/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -223,9 +227,6 @@ Query SIMBAD for an astronomical object, list its alternate identifiers, or find
 | [fetch_datasets.py](climate-data/scripts/fetch_datasets.py) | Search NCEI climate datasets. | Validate integer paging and optional ISO date filters, query the datasets search path with keyword and date parameters, and package shaped metadata. |
 | [fetch_data.py](climate-data/scripts/fetch_data.py) | Retrieve NCEI climate observations. | Validate dataset and required date range, attach optional station and data-type selectors and limit, request JSON, and package shaped data. |
 
-Find NCEI climate datasets and retrieve observations for a date range. Combine result pages and summarize the records.
-
-[Skill guide](climate-data/SKILL.md) · [Tool reference](climate-data/references/REFERENCE.md) · [Dependencies](climate-data/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -233,6 +234,9 @@ Find NCEI climate datasets and retrieve observations for a date range. Combine r
 
 <details>
 <summary><strong>earth-observatory</strong></summary>
+Explore natural events alongside their categories, reporting sources, and available imagery layers.
+
+[Skill guide](earth-observatory/SKILL.md) · [Tool reference](earth-observatory/references/REFERENCE.md) · [Dependencies](earth-observatory/requirements.txt) · [Back to index](#skill-index)
 
 
 | Component | What it does | How it works |
@@ -242,9 +246,6 @@ Find NCEI climate datasets and retrieve observations for a date range. Combine r
 | [fetch_sources.py](earth-observatory/scripts/fetch_sources.py) | Retrieve event sources. | Request the sources endpoint and validate that the returned source collection is a list. |
 | [fetch_layers.py](earth-observatory/scripts/fetch_layers.py) | Retrieve imagery-layer metadata. | Optionally validate a category identifier, request the layers endpoint, and flatten nested category layer lists or use the top-level layers list. |
 
-Explore natural events alongside their categories, reporting sources, and available imagery layers.
-
-[Skill guide](earth-observatory/SKILL.md) · [Tool reference](earth-observatory/references/REFERENCE.md) · [Dependencies](earth-observatory/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
@@ -253,6 +254,9 @@ Explore natural events alongside their categories, reporting sources, and availa
 <details>
 <summary><strong>eo-net</strong></summary>
 
+Filter NASA EONET v3 events by date or geographic extent. Convert events and categories into rows for summary reports.
+
+[Skill guide](eo-net/SKILL.md) · [Tool reference](eo-net/references/REFERENCE.md) · [Dependencies](eo-net/requirements.txt) · [Back to index](#skill-index)
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -264,9 +268,6 @@ Explore natural events alongside their categories, reporting sources, and availa
 | [fetch_events.py](eo-net/scripts/fetch_events.py) | Retrieve EONET natural events. | Validate status, integer limit and lookback, optional date pair and bounding box, submit event filters including days even when explicit dates are supplied, and package shaped events. |
 | [fetch_categories.py](eo-net/scripts/fetch_categories.py) | Retrieve EONET event categories. | Request the categories endpoint without filters and package shaped category metadata. |
 
-Filter NASA EONET v3 events by date or geographic extent. Convert events and categories into rows for summary reports.
-
-[Skill guide](eo-net/SKILL.md) · [Tool reference](eo-net/references/REFERENCE.md) · [Dependencies](eo-net/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
