@@ -104,7 +104,7 @@ summary = summarize_features( rows )
 print( summary[ 'strongest_place' ], summary[ 'max_magnitude' ] )
 ```
 
-- The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
+
 
 ### Skill index
 
