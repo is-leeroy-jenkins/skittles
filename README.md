@@ -8,7 +8,7 @@
 # skittles
 
 
-#### 📝 AI Skill Inventory
+#### 🐙 Agent Skills
 
 ___
 
