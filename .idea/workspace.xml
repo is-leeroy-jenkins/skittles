@@ -30,18 +30,18 @@
       <entry key="S2" value="1.0" />
       <entry key="S5" value="1.0" />
       <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0000000000120213" />
-      <entry key="M2" value="1.0000070549324496" />
-      <entry key="M5" value="1.027836313852262" />
-      <entry key="M10" value="1.4868341767066358" />
-      <entry key="M15" value="2.279565114391459" />
-      <entry key="M30" value="4.383608243788019" />
-      <entry key="H1" value="6.5144216255338145" />
-      <entry key="H2" value="8.043594365374354" />
-      <entry key="H4" value="8.961581018118896" />
-      <entry key="D1" value="9.8179168939261" />
-      <entry key="W1" value="9.973758387817089" />
+      <entry key="S30" value="1.0000000006718073" />
+      <entry key="S60" value="1.0000259192470324" />
+      <entry key="M2" value="1.0050911307928987" />
+      <entry key="M5" value="1.1243507570449818" />
+      <entry key="M10" value="1.5171598173742211" />
+      <entry key="M15" value="2.1274401433322576" />
+      <entry key="M30" value="4.082850617098581" />
+      <entry key="H1" value="6.463063348182938" />
+      <entry key="H2" value="8.365976817991822" />
+      <entry key="H4" value="9.575801670329785" />
+      <entry key="D1" value="10.746178633933733" />
+      <entry key="W1" value="10.963314641108804" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -63,23 +63,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.13030822010514018" />
-      <entry key="MS500" value="0.665264520540343" />
-      <entry key="S2" value="0.9031265101518223" />
-      <entry key="S5" value="0.9600623447155175" />
-      <entry key="S10" value="0.9798277117511617" />
-      <entry key="S30" value="0.993230176832812" />
-      <entry key="S60" value="0.9966093401412366" />
-      <entry key="M2" value="0.9983102822834156" />
-      <entry key="M5" value="1.0271523909303582" />
-      <entry key="M10" value="1.486452729335008" />
-      <entry key="M15" value="2.2792657714275912" />
-      <entry key="M30" value="4.383399125049684" />
-      <entry key="H1" value="6.514287073246611" />
-      <entry key="H2" value="8.043516346627927" />
-      <entry key="H4" value="8.961538787203732" />
-      <entry key="D1" value="9.817909354856006" />
-      <entry key="W1" value="9.973757297796674" />
+      <entry key="MS100" value="0.04181023608706601" />
+      <entry key="MS500" value="0.5299763916986409" />
+      <entry key="S2" value="0.8532260981120674" />
+      <entry key="S5" value="0.9384813627165387" />
+      <entry key="S10" value="0.9687524775279487" />
+      <entry key="S30" value="0.9894737465952078" />
+      <entry key="S60" value="0.99474878069578" />
+      <entry key="M2" value="1.0024404769055724" />
+      <entry key="M5" value="1.123210368979467" />
+      <entry key="M10" value="1.5164981776030904" />
+      <entry key="M15" value="2.1269394199096188" />
+      <entry key="M30" value="4.082527198721721" />
+      <entry key="H1" value="6.4628623313654545" />
+      <entry key="H2" value="8.365861280898326" />
+      <entry key="H4" value="9.575739211688601" />
+      <entry key="D1" value="10.746167475635547" />
+      <entry key="W1" value="10.96331302732679" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -123,7 +123,7 @@
       <option name="presentableId" value="Default" />
       <updated>1797377397023</updated>
       <workItem from="1797377398372" duration="679000" />
-      <workItem from="1797378091225" duration="3442000" />
+      <workItem from="1797378091225" duration="3557000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />
@@ -237,7 +237,23 @@
       <option name="project" value="LOCAL" />
       <updated>1797381687392</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="initial">
+      <option name="closed" value="true" />
+      <created>1797381750544</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1797381750544</updated>
+    </task>
+    <task id="LOCAL-00016" summary="initial">
+      <option name="closed" value="true" />
+      <created>1797381811652</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1797381811652</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

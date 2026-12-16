@@ -108,25 +108,6 @@ The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 
 ### Skill index
 
-| A–G | G–S | S–W |
-| --- | --- | --- |
-| [air-now](#air-now) | [grokipedia](#grokipedia) | [star-chart](#star-chart) |
-| [arxiv](#arxiv) | [health-data](#health-data) | [star-map](#star-map) |
-| [astro-catalog](#astro-catalog) | [historical-weather](#historical-weather) | [the-news](#the-news) |
-| [astro-query](#astro-query) | [internet-archive](#internet-archive) | [tides-and-currents](#tides-and-currents) |
-| [climate-data](#climate-data) | [nasa-firms](#nasa-firms) | [united-nations](#united-nations) |
-| [earth-observatory](#earth-observatory) | [national-map](#national-map) | [us-census](#us-census) |
-| [eo-net](#eo-net) | [naval-observatory](#naval-observatory) | [us-congress](#us-congress) |
-| [epa-envirofacts](#epa-envirofacts) | [nearby-objects](#nearby-objects) | [usgs-earthquakes](#usgs-earthquakes) |
-| [global-health](#global-health) | [open-aq](#open-aq) | [usgs-science-base](#usgs-science-base) |
-| [global-imagery](#global-imagery) | [open-science](#open-science) | [usgs-water-data](#usgs-water-data) |
-| [google-drive](#google-drive) | [open-sky](#open-sky) | [uv-index](#uv-index) |
-| [google-geocoding](#google-geocoding) | [open-weather](#open-weather) | [web-crawler](#web-crawler) |
-| [google-maps](#google-maps) | [purple-air](#purple-air) | [web-fetcher](#web-fetcher) |
-| [google-search](#google-search) | [satellite-center](#satellite-center) | [wikipedia](#wikipedia) |
-| [google-weather](#google-weather) | [socrata-data](#socrata-data) | [wonder](#wonder) |
-| [gov-data](#gov-data) | [space-weather](#space-weather) | [world-population](#world-population) |
-
 <a id=air-now></a>
 
 <details>
@@ -155,6 +136,7 @@ ___
 
 <details>
 <summary><strong>arxiv</strong></summary>
+___
 
 - Search arXiv for scholarly papers. Choose how many documents to return, whether to retrieve full text, and how much metadata to include.
 
