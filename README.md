@@ -38,11 +38,6 @@ Start a fresh Python session when switching bundles because several use the same
 
 Start each example in a fresh terminal at the repository root with your virtual environment active. Run the PowerShell commands first, then paste the Python block into the interpreter.
 
-![Census rows become named records and a count](resources/image/census-data-flow.svg)
-
-### Turn a Census table into named records
-
-[US Census](#us-census) uses the first row as column names. This small sample runs offline and shows how to access a value by name.
 
 ```powershell
 Set-Location .\us-census
