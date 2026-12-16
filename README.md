@@ -2,9 +2,11 @@
 
 ![Skittles](resources/images/skittles.png)
 
-Skittles is a collection of 48 standalone [Agent Skills](https://agentskills.io/specification) for finding, retrieving, and analyzing data. Each bundle lives in its own directory and includes a `SKILL.md` guide, Python tools in `scripts/`, a function reference, and a list of dependencies.
+___
 
 [Quick start](#quick-start) · [Usage examples](#usage-examples) · [Skill index](#skill-index)
+
+Skittles is a collection of 48 standalone [Agent Skills](https://agentskills.io/specification) for finding, retrieving, and analyzing data. Each bundle lives in its own directory and includes a `SKILL.md` guide, Python tools in `scripts/`, a function reference, and a list of dependencies.
 
 ![Bundle architecture showing agent discovery and direct Python calls](resources/image/architecture.svg)
 
