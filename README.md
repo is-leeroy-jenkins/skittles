@@ -136,6 +136,7 @@ ___
 
 <details>
 <summary><strong>arxiv</strong></summary>
+
 ___
 
 - Search arXiv for scholarly papers. Choose how many documents to return, whether to retrieve full text, and how much metadata to include.
@@ -154,6 +155,7 @@ ___
 
 <details>
 <summary><strong>astro-catalog</strong></summary>
+___
 
  - Look up an object by name or search a circular region around sky coordinates. Convert catalog tables into records for analysis.
 
