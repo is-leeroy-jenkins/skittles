@@ -1106,4 +1106,10 @@ ___
 
 ### ⚖️ License
 
-Skittles is available under the [MIT License](LICENSE.txt).
+Skittles is available under the MIT License.
+
+
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE.txt)
+
+Copyright © 2026 [Terry D. Eppler](mailto:terryeppler@gmail.com).
