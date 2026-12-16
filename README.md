@@ -181,6 +181,8 @@ ___
 <details>
 <summary><strong>astro-query</strong></summary>
 
+___
+
 - Query SIMBAD for an astronomical object, list its alternate identifiers, or find objects in a region of the sky.
 
 [Skill guide](astro-query/SKILL.md) · [Tool reference](astro-query/references/REFERENCE.md) · [Dependencies](astro-query/requirements.txt) · [Back to index](#skill-index)
@@ -200,6 +202,8 @@ ___
 
 <details>
 <summary><strong>climate-data</strong></summary>
+
+___
 
 - Find NCEI climate datasets and retrieve observations for a date range. Combine result pages and summarize the records.
 
@@ -224,6 +228,8 @@ ___
 <details>
 <summary><strong>earth-observatory</strong></summary>
 
+___
+
 - Explore natural events alongside their categories, reporting sources, and available imagery layers.
 
 [Skill guide](earth-observatory/SKILL.md) · [Tool reference](earth-observatory/references/REFERENCE.md) · [Dependencies](earth-observatory/requirements.txt) · [Back to index](#skill-index)
@@ -243,6 +249,8 @@ ___
 
 <details>
 <summary><strong>eo-net</strong></summary>
+
+___
 
 - Filter NASA EONET v3 events by date or geographic extent. Convert events and categories into rows for summary reports.
 
@@ -266,6 +274,12 @@ ___
 <details>
 <summary><strong>epa-envirofacts</strong></summary>
 
+___
+
+- Query EPA Envirofacts tables and turn the returned environmental records into rows and summaries.
+
+[Skill guide](epa-envirofacts/SKILL.md) · [Tool reference](epa-envirofacts/references/REFERENCE.md) · [Dependencies](epa-envirofacts/requirements.txt) · [Back to index](#skill-index)
+
 
 | Component | What it does | How it works |
 | --- | --- | --- |
@@ -275,9 +289,6 @@ ___
 | [summarize_rows.py](epa-envirofacts/scripts/summarize_rows.py) | Summarize shaped table records. | Count rows and extract the first row's facility and state using alternative display field names. |
 | [fetch_table.py](epa-envirofacts/scripts/fetch_table.py) | Retrieve a supported Envirofacts table. | Build the encoded table path, retain descriptive filter parameters, retrieve records, and shape and summarize the result. |
 
-Query EPA Envirofacts tables and turn the returned environmental records into rows and summaries.
-
-[Skill guide](epa-envirofacts/SKILL.md) · [Tool reference](epa-envirofacts/references/REFERENCE.md) · [Dependencies](epa-envirofacts/requirements.txt) · [Back to index](#skill-index)
 
 </details>
 
