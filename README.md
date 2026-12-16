@@ -1,13 +1,14 @@
-# skittles
+###### skittles
 
 ![Skittles](resources/images/skittles.png)
 
 
 
 
+# skittles
 
 
-### Agent Skills
+#### AI Skill Inventory
 
 ___
 
@@ -1103,6 +1104,6 @@ ___
 
 </details>
 
-## License
+### License
 
 Skittles is available under the [MIT License](LICENSE.txt).
