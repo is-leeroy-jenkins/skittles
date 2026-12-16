@@ -73,7 +73,9 @@ def throw_if( name: str, value: object ) -> None:
 	if isinstance( value, (list, tuple, dict, set) ) and len( value ) == 0:
 		raise ValueError( f'Argument "{name}" cannot be empty!' )
 
-def fetch_coordinate_chart( ra: float, dec: float, zoom: int=5, box_color: str='yellow', show_box: bool=True, show_grid: bool=True, show_lines: bool=True, show_boundaries: bool=True, image_source: str='' ) -> Dict[ str, Any ] | None:
+def fetch_coordinate_chart( ra: float, dec: float, zoom: int=5, box_color: str='yellow',
+	show_box: bool=True, show_grid: bool=True, show_lines: bool=True, show_boundaries: bool=True,
+	image_source: str='' ) -> Dict[ str, Any ] | None:
 	"""Construct an interactive coordinate chart URL.
 
 	Purpose:
