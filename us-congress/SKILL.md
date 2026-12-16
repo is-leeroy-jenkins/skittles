@@ -1,6 +1,6 @@
 ---
 name: us-congress
-description: "Retrieve Congress records, bills, laws, and committee reports through the Congress.gov v3 API, with pagination, type filters, and individual record identifiers."
+description: "Use when asked to look up a US bill by Congress, type and number. Retrieve Congress records, bills, laws, and committee reports through the Congress.gov v3 API, with pagination, type filters, and individual record identifiers."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: CONGRESS_API_KEY."
 metadata:
@@ -34,17 +34,23 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `CONGRESS_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `fetch_bills` for discovery and `fetch_bill` for the selected measure. Choose report or law operations only when those identifiers are available.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Cite Congress, bill type, number, title and latest action date. Verify enactment separately before describing a bill as law.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_bill import fetch_bill
 
 result = fetch_bill( congress=119, bill_type='hr', bill_number=1 )
+data = ( result or { } ).get( 'data' )
+print( data.get( 'bill', { } ).get( 'title' ) )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

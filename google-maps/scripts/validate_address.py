@@ -129,9 +129,17 @@ def validate_address( address: List[ str ] ) -> Dict[ Any, Any ] | None:
 		state.url = 'https://addressvalidation.googleapis.com/v1:validateAddress'
 		state.params = { 'key': state.api_key }
 		state.payload = { 'address': { 'addressLines': state.address_lines } }
-		state.response = requests.post( url=state.url, params=state.params, json=state.payload,
-			headers=state.headers, timeout=state.timeout )
-		state.response.raise_for_status( )
+		throw_if( 'GOOGLE_API_KEY', state.api_key )
+		try:
+			state.response = requests.post( url=state.url, params=state.params, json=state.payload,
+				headers=state.headers, timeout=state.timeout )
+			state.response.raise_for_status( )
+		except requests.exceptions.HTTPError as exc:
+			raise requests.exceptions.HTTPError( f'google-maps returned HTTP {exc.response.status_code}.' ) from None
+		except requests.exceptions.Timeout:
+			raise requests.exceptions.Timeout( 'google-maps request timed out.' ) from None
+		except requests.exceptions.RequestException:
+			raise requests.exceptions.RequestException( 'google-maps request failed.' ) from None
 		state.result = state.response.json( )
 		return state.result
 

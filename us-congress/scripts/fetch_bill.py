@@ -189,9 +189,17 @@ def fetch_bill( congress: int, bill_type: str, bill_number: int, time: int=20 ) 
 			state.timeout = time
 			state.params = params
 
-			state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
-				timeout=state.timeout )
-			state.response.raise_for_status( )
+			throw_if( 'CONGRESS_API_KEY', state.api_key )
+			try:
+				state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
+					timeout=state.timeout )
+				state.response.raise_for_status( )
+			except requests.exceptions.HTTPError as exc:
+				raise requests.exceptions.HTTPError( f'us-congress returned HTTP {exc.response.status_code}.' ) from None
+			except requests.exceptions.Timeout:
+				raise requests.exceptions.Timeout( 'us-congress request timed out.' ) from None
+			except requests.exceptions.RequestException:
+				raise requests.exceptions.RequestException( 'us-congress request failed.' ) from None
 			state.payload = state.response.json( )
 			state.result = { 'mode': state.mode, 'url': state.url, 'params': { key: value for key, value in state.params.items( ) if key != 'api_key' },
 					'data': state.payload }

@@ -1,6 +1,6 @@
 ---
 name: star-map
-description: "Request interactive sky-map pages by object or coordinates and retrieve snapshot pages containing links to available image formats."
+description: "Use when asked to obtain a Sky-Map link or locate available snapshot formats. Request interactive sky-map pages by object or coordinates and retrieve snapshot pages containing links to available image formats."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -26,15 +26,22 @@ Request interactive sky-map pages by object or coordinates and retrieve snapshot
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `fetch_object_link` for a known name or `fetch_coordinate_link` for a position. Use `fetch_snapshot` and `extract_links` to locate available image formats.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Return the interactive URL and zoom or the requested snapshot link. An HTML preview does not confirm that an image was downloaded.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_object_link import fetch_object_link
+
+result = fetch_object_link( name='M31' )
+print( ( result or { } ).get( 'interactive_url' ) )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

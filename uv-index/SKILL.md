@@ -1,6 +1,6 @@
 ---
 name: uv-index
-description: "Retrieve EPA UV Index forecasts by ZIP code or city and state using encoded location paths, shape records and summarize the maximum finite UV value."
+description: "Use when asked to retrieve EPA daily or hourly UV forecasts for a US location. Retrieve EPA UV Index forecasts by ZIP code or city and state using encoded location paths, shape records and summarize the maximum finite UV value."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -28,15 +28,23 @@ Retrieve EPA UV Index forecasts by ZIP code or city and state using encoded loca
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Choose daily or hourly first. Use a five-digit ZIP string or the city_state variant with a city and two-letter state abbreviation.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report the forecast location, date and peak UV index. Identify the peak hour only when hourly records are available.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_daily_zip import fetch_daily_zip
+
+result = fetch_daily_zip( zip_code='20001' )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

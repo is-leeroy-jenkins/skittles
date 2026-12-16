@@ -1,6 +1,6 @@
 ---
 name: tides-and-currents
-description: "Retrieve station metadata, water-level observations, or tide predictions using NOAA metadata and data endpoints, validated station and date arguments, and selectable datum, units and time zone."
+description: "Use when asked to compare NOAA tide predictions with observed station water levels. Retrieve station metadata, water-level observations, or tide predictions using NOAA metadata and data endpoints, validated station and date arguments, and selectable datum, units and time zone."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -32,15 +32,23 @@ Retrieve station metadata, water-level observations, or tide predictions using N
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Confirm the station first. Use `fetch_tide_predictions` for modeled tides or `fetch_water_level` for observations. Align dates, datum, interval and timezone before comparing.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report station, units and vertical datum with each level. Keep station metadata, predictions and observations distinct.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_station import fetch_station
+
+result = fetch_station( station_id='8638610' )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

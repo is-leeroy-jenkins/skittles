@@ -1,6 +1,6 @@
 ---
 name: climate-data
-description: "Search NCEI datasets and retrieve climate data through separate search and data endpoints, validate time intervals and pagination, and shape decoded records."
+description: "Use when asked to locate NOAA climate datasets before requesting observations. Search NCEI datasets and retrieve climate data through separate search and data endpoints, validate time intervals and pagination, and shape decoded records."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -29,15 +29,23 @@ Search NCEI datasets and retrieve climate data through separate search and data 
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Select a dataset from `fetch_datasets` and pass its identifier to `fetch_data` with the desired dates. Advance the offset only while more matches are needed.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Separate catalog titles from measured values. Include dataset, time range, station and supplied units when reporting observations.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_datasets import fetch_datasets
+
+result = fetch_datasets( keyword='temperature', limit=5 )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

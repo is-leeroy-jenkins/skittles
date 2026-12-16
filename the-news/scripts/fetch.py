@@ -272,10 +272,18 @@ def fetch( endpoint: str='all', query: str='', language: str='en', categories: s
 			state.params[ 'page' ] = state.page
 
 		state.request_url = f'{state.url}/{state.endpoint}'
-		state.response = requests.get( url=state.request_url, params=state.params,
-			headers=state.headers, timeout=state.timeout )
+		throw_if( 'THENEWSAPI_API_KEY', state.api_key )
+		try:
+			state.response = requests.get( url=state.request_url, params=state.params,
+				headers=state.headers, timeout=state.timeout )
 
-		state.response.raise_for_status( )
+			state.response.raise_for_status( )
+		except requests.exceptions.HTTPError as exc:
+			raise requests.exceptions.HTTPError( f'the-news returned HTTP {exc.response.status_code}.' ) from None
+		except requests.exceptions.Timeout:
+			raise requests.exceptions.Timeout( 'the-news request timed out.' ) from None
+		except requests.exceptions.RequestException:
+			raise requests.exceptions.RequestException( 'the-news request failed.' ) from None
 		return state.response.json( )
 
 	except Exception as exc:

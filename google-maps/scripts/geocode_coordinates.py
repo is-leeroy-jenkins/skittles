@@ -132,9 +132,17 @@ def geocode_coordinates( lat: float, long: float ) -> str | None:
 		state.coordinates = (state.latitude, state.longitude)
 		state.url = 'https://maps.googleapis.com/maps/api/geocode/json'
 		state.params = { 'latlng': f'{state.latitude},{state.longitude}', 'key': state.api_key }
-		state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
-			timeout=state.timeout )
-		state.response.raise_for_status( )
+		throw_if( 'GOOGLE_API_KEY', state.api_key )
+		try:
+			state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
+				timeout=state.timeout )
+			state.response.raise_for_status( )
+		except requests.exceptions.HTTPError as exc:
+			raise requests.exceptions.HTTPError( f'google-maps returned HTTP {exc.response.status_code}.' ) from None
+		except requests.exceptions.Timeout:
+			raise requests.exceptions.Timeout( 'google-maps request timed out.' ) from None
+		except requests.exceptions.RequestException:
+			raise requests.exceptions.RequestException( 'google-maps request failed.' ) from None
 		state.payload = state.response.json( )
 		results = state.payload.get( 'results', [ ] ) if isinstance( state.payload, dict ) else\
 			[ ]

@@ -1,6 +1,6 @@
 ---
 name: web-crawler
-description: "Extends WebFetcher with optional Playwright rendering, per-page extraction, and breadth-first link traversal governed by page and depth limits."
+description: "Use when asked to collect text from several linked pages with bounded traversal. Extends WebFetcher with optional Playwright rendering, per-page extraction, and breadth-first link traversal governed by page and depth limits."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -26,17 +26,23 @@ Extends WebFetcher with optional Playwright rendering, per-page extraction, and 
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`. For browser rendering, install Chromium with `python -m playwright install chromium`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `scrape_page` for one page or `crawl` for linked pages. Set page and depth limits, retain same-domain traversal and enable Playwright only for rendered content.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Read summary and inspect each page’s errors and truncation flag. Attribute extracts to the page URL and disclose incomplete coverage.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.crawl import crawl
 
-result = crawl( seed_url='https://example.com', max_pages=1 )
+result = crawl( seed_url='https://example.com', recursive=True, max_depth=1, max_pages=3 )
+for page in result[ 'pages' ]:
+    print( page[ 'title' ], page[ 'errors' ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

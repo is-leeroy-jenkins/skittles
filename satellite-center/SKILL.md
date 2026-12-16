@@ -1,6 +1,6 @@
 ---
 name: satellite-center
-description: "Retrieve observatory and ground-station inventories through SscWs and spacecraft location data through the SSC REST service, retaining the returned dictionaries and checking reported provider status."
+description: "Use when asked to identify SSCWeb observatories before requesting spacecraft positions. Retrieve observatory and ground-station inventories through SscWs and spacecraft location data through the SSC REST service, retaining the returned dictionaries and checking reported provider status."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -25,15 +25,22 @@ Retrieve observatory and ground-station inventories through SscWs and spacecraft
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `fetch_observatories` to find spacecraft IDs and coverage. Choose `fetch_ground_stations` for terrestrial sites or `fetch_locations` for an orbit interval.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Retain the observatory identifier and availability window. Label positions with time and coordinate system when retrieved.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_observatories import fetch_observatories
+
+result = fetch_observatories( )
+print( ( result or { } ).get( 'Observatory', [ ] )[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

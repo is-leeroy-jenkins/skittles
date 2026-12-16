@@ -67,7 +67,7 @@ from scripts.fetch import fetch
 ```
 
 ```python
-fetch( question: str, folder_id: str='root', results: int=10, template: str='gdrive-query', mime_type: str=None, mode: str='documents' ) -> List[ Document ] | None:
+fetch( question: str, folder_id: Optional[ str ]=None, results: int=10, template: str='gdrive-query', mime_type: str=None, mode: str='documents' ) -> List[ Document ] | None:
 ```
 
 Retrieve matching Google Drive documents.
@@ -79,7 +79,7 @@ Purpose:
 
 Args:
    question (str): Search text; may be empty for all-in-folder or MIME-only templates.
-   folder_id (str): Nonblank target folder identifier. Defaults to root.
+   folder_id (Optional[str]): Override GOOGLE_DRIVE_FOLDER_ID. Defaults to the configured folder or root.
    results (int): Requested result count from 1 through 100. Defaults to 10.
    template (str): Supported query template identifier. Defaults to gdrive-query.
    mime_type (str | None): Optional supported MIME filter. Defaults to None.

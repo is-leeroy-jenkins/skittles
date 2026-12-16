@@ -1,6 +1,6 @@
 ---
 name: usgs-earthquakes
-description: "Retrieve predefined earthquake summary feeds or filtered FDSN event searches, shape GeoJSON features into rows, and package raw data and summary statistics."
+description: "Use when asked to summarize a recent USGS earthquake feed or search a historical radius. Retrieve predefined earthquake summary feeds or filtered FDSN event searches, shape GeoJSON features into rows, and package raw data and summary statistics."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -29,15 +29,23 @@ Retrieve predefined earthquake summary feeds or filtered FDSN event searches, sh
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Choose `fetch_feed` for a rolling period. Use `fetch_search` for dates, magnitude bounds or a radius with center coordinates. Deduplicate overlapping results by event ID.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report magnitude, depth, place and time. Keep the feed generation time separate from individual event times.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_feed import fetch_feed
+
+result = fetch_feed( feed='all_day.geojson' )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

@@ -217,9 +217,17 @@ def fetch_parameters( limit: int=100, page: int=1, time: int=20 ) -> (Dict[ str,
 				state.params[ key ] = value
 
 			state.headers[ 'X-API-Key' ] = state.api_key
-			state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
-				timeout=state.timeout )
-			state.response.raise_for_status( )
+			throw_if( 'OPENAQ_API_KEY', state.api_key )
+			try:
+				state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
+					timeout=state.timeout )
+				state.response.raise_for_status( )
+			except requests.exceptions.HTTPError as exc:
+				raise requests.exceptions.HTTPError( f'open-aq returned HTTP {exc.response.status_code}.' ) from None
+			except requests.exceptions.Timeout:
+				raise requests.exceptions.Timeout( 'open-aq request timed out.' ) from None
+			except requests.exceptions.RequestException:
+				raise requests.exceptions.RequestException( 'open-aq request failed.' ) from None
 			state.payload = state.response.json( )
 			if not isinstance( state.payload, dict ) or state.payload.get( 'error' ) or state.payload.get( 'errors' ):
 				raise ValueError( 'OpenAQ returned an invalid or error response.' )

@@ -1,6 +1,6 @@
 ---
 name: historical-weather
-description: "Resolve a named location and retrieve daily and hourly historical weather variables for one calendar date through the Open-Meteo archive endpoint."
+description: "Use when asked to retrieve archived Open-Meteo weather for a specific past day. Resolve a named location and retrieve daily and hourly historical weather variables for one calendar date through the Open-Meteo archive endpoint."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -25,18 +25,27 @@ Resolve a named location and retrieve daily and hourly historical weather variab
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Pass a calendar date to `fetch`. Verify the selected location and timezone. Use `fetch_historical` directly when coordinates are already known.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Align hourly arrays with their timestamps. Keep daily aggregates separate and use the units from the archive response.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from datetime import date
 from scripts.fetch import fetch
 
-result = fetch( location='Washington, DC', date=date.fromisoformat( '2025-01-01' ) )
+result = fetch( location='Berlin', date=date( 2024, 1, 15 ) )
+data = ( result or { } ).get( 'data' )
+if data:
+    print( result.get( 'timezone' ), data.get( 'daily' ), data.get( 'daily_units' ) )
+else:
+    print( 'No data returned' )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

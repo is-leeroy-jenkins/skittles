@@ -177,9 +177,17 @@ def fetch_data_availability( sensor: str='ALL', time: int=20 ) -> Dict[ str, Any
 				raise ValueError( 'time must be a positive integer.' )
 			state.timeout = time
 
-			state.response = requests.get( url=state.url, headers=state.headers,
-				timeout=state.timeout )
-			state.response.raise_for_status( )
+			throw_if( 'FIRMS_MAP_KEY', state.map_key )
+			try:
+				state.response = requests.get( url=state.url, headers=state.headers,
+					timeout=state.timeout )
+				state.response.raise_for_status( )
+			except requests.exceptions.HTTPError as exc:
+				raise requests.exceptions.HTTPError( f'nasa-firms returned HTTP {exc.response.status_code}.' ) from None
+			except requests.exceptions.Timeout:
+				raise requests.exceptions.Timeout( 'nasa-firms request timed out.' ) from None
+			except requests.exceptions.RequestException:
+				raise requests.exceptions.RequestException( 'nasa-firms request failed.' ) from None
 			state.payload = state.response.text or ''
 			state.result = { 'url': state.url.replace( f'/{state.map_key}/', '/[REDACTED]/' ), 'params': state.params, 'raw': state.payload }
 

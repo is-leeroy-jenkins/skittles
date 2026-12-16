@@ -1,6 +1,6 @@
 ---
 name: google-maps
-description: "Perform forward and reverse geocoding, validate postal address lines, and retrieve the first available route using configured Google credentials."
+description: "Use when asked to obtain coordinates for routing or directions between two places. Perform forward and reverse geocoding, validate postal address lines, and retrieve the first available route using configured Google credentials."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: GOOGLE_API_KEY."
 metadata:
@@ -28,15 +28,24 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `GOOGLE_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `geocode_location` for an address and `geocode_coordinates` for the reverse lookup. Confirm both endpoints and travel mode before `request_directions`.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. The forward lookup returns latitude first. For directions, summarize the returned route legs, distances and durations with their units.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.geocode_location import geocode_location
+
+result = geocode_location( address='Arlington, Virginia, USA' )
+if result:
+    latitude, longitude = result
+    print( latitude, longitude )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

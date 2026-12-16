@@ -1,6 +1,6 @@
 ---
 name: google-search
-description: "Submit web or image search requests to the configured programmable search engine and retain the decoded provider payload without transforming search records."
+description: "Use when asked to search the web or images through a configured Google programmable search engine. Submit web or image search requests to the configured programmable search engine and retain the decoded provider payload without transforming search records."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: GOOGLE_API_KEY, GOOGLE_CSE_ID."
 metadata:
@@ -25,15 +25,22 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `GOOGLE_API_KEY`, `GOOGLE_CSE_ID`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Check GOOGLE_API_KEY and GOOGLE_CSE_ID or supply a cse_id override. Choose image search only for image results. Use start to request another page.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Use item titles and links as leads. Label snippets as excerpts and verify claims against the linked pages.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch import fetch
+
+result = fetch( keywords='site:usgs.gov earthquake data', results=3 )
+print( ( result or { } ).get( 'items', [ ] )[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

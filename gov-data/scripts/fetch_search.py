@@ -228,9 +228,17 @@ def fetch_search( query: str, page_size: int=10, offset_mark: str='*', sort_fiel
 				'offsetMark': state.offset_mark,
 				'sorts': [ { 'field': state.sort_field, 'sortOrder': state.sort_order } ] }
 
-		state.response = requests.post( url=state.url, params=state.params, json=state.payload,
-			headers=state.headers, timeout=state.timeout )
-		state.response.raise_for_status( )
+		throw_if( 'GOVINFO_API_KEY', state.api_key )
+		try:
+			state.response = requests.post( url=state.url, params=state.params, json=state.payload,
+				headers=state.headers, timeout=state.timeout )
+			state.response.raise_for_status( )
+		except requests.exceptions.HTTPError as exc:
+			raise requests.exceptions.HTTPError( f'gov-data returned HTTP {exc.response.status_code}.' ) from None
+		except requests.exceptions.Timeout:
+			raise requests.exceptions.Timeout( 'gov-data request timed out.' ) from None
+		except requests.exceptions.RequestException:
+			raise requests.exceptions.RequestException( 'gov-data request failed.' ) from None
 
 		state.result = { 'mode': state.mode, 'url': state.url, 'params': { key: value for key, value in state.params.items( ) if key != 'api_key' },
 				'payload': state.payload, 'data': state.response.json( ) }

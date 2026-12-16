@@ -1,6 +1,6 @@
 ---
 name: air-now
-description: "Retrieve current air-quality observations or forecasts by ZIP code or geographic coordinates, shape AQI records, and summarize maximum AQI while excluding the API key from returned parameters."
+description: "Use when asked to compare a US ZIP code’s current AQI with a forecast. Retrieve current air-quality observations or forecasts by ZIP code or geographic coordinates, shape AQI records, and summarize maximum AQI while excluding the API key from returned parameters."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: AIRNOW_API_KEY."
 metadata:
@@ -30,17 +30,23 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `AIRNOW_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Choose current or forecast first. Use the latlon variant for coordinates and supply the requested date for forecasts. Keep five-digit ZIP codes as strings.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Group rows by reporting area and observation or forecast date. Report the pollutant behind the maximum AQI and distinguish forecasts from measured values.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_current_zip import fetch_current_zip
 
 result = fetch_current_zip( zip_code='20001' )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

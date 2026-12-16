@@ -1,6 +1,6 @@
 ---
 name: astro-catalog
-description: "Query named objects or ICRS coordinate regions through Astroquery, serialize Astropy tables into row dictionaries, and optionally retain CSV or TSV representations."
+description: "Use when asked to compare VizieR catalog entries for a named object. Query named objects or ICRS coordinate regions through Astroquery, serialize Astropy tables into row dictionaries, and optionally retain CSV or TSV representations."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -27,15 +27,23 @@ Query named objects or ICRS coordinate regions through Astroquery, serialize Ast
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Supply a catalog ID for VizieR or omit it for SIMBAD. Resolve a name with `fetch_object`. Use `cone_search` for a sky position and radius. Select the catalog with the required measurements before serializing it.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Count tables separately from rows. Keep catalog identifiers, coordinate frames and column units with the measurements.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_object import fetch_object
+
+result = fetch_object( name='M31', arguments='provider=vizier,catalog=VII/237' )
+for table in result[ 'tables' ]:
+    print( table[ 'catalog' ], table[ 'count' ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

@@ -1,6 +1,6 @@
 ---
 name: purple-air
-description: "Retrieve sensor lists within a geographic bounding box or individual sensor details, validate filters and field selection, and package shaped air-quality records and PM2.5 summaries."
+description: "Use when asked to inspect PurpleAir sensor readings within a neighborhood. Retrieve sensor lists within a geographic bounding box or individual sensor details, validate filters and field selection, and package shaped air-quality records and PM2.5 summaries."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: PURPLEAIR_API_KEY."
 metadata:
@@ -31,15 +31,23 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `PURPLEAIR_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use northwest and southeast corners for `fetch_sensors`. Choose `fetch_sensor` for one index and request the fields needed for the averaging period.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report sensor name, last update and PM2.5 units. Keep indoor and outdoor sensors separate and avoid treating a raw concentration as AQI.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_sensors import fetch_sensors
+
+result = fetch_sensors( nwlng=-77.2, nwlat=39.0, selng=-77.0, selat=38.8 )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

@@ -1,6 +1,6 @@
 ---
 name: internet-archive
-description: "Construct search expressions with optional media-type and collection filters, request selected metadata fields, and return decoded advanced-search results."
+description: "Use when asked to search Internet Archive holdings by media type or collection. Construct search expressions with optional media-type and collection filters, request selected metadata fields, and return decoded advanced-search results."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -24,15 +24,24 @@ Construct search expressions with optional media-type and collection filters, re
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `build_query` to inspect a complex filter, then `fetch` with fields, collection and page as needed. Retain item identifiers for follow-up.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Read response.docs and compare the page size with numFound. Cite the item identifier and distinguish catalog metadata from file contents.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch import fetch
+
+result = fetch( keywords='lunar landing', rows=5 )
+data = ( result or { } ).get( 'data' )
+for item in data.get( 'response', { } ).get( 'docs', [ ] ):
+    print( item.get( 'identifier' ), item.get( 'title' ) )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

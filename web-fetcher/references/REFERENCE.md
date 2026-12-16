@@ -1,6 +1,6 @@
 # web-fetcher — Tool reference
 
-Fetches web pages over HTTP and exposes text conversion, URL resolution, link discovery, structured extraction, and function-schema construction.
+Fetches web pages over HTTP and exposes text conversion, URL resolution, link discovery and structured extraction.
 
 Install [requirements.txt](../requirements.txt) and execute from this skill directory. 
 

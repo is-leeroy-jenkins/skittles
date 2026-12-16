@@ -1,6 +1,6 @@
 ---
 name: national-map
-description: "Retrieve dataset metadata and product search results through TNMAccess v1, apply geographic and paging filters, and shape records with download and metadata URLs."
+description: "Use when asked to find USGS National Map datasets and downloadable products. Retrieve dataset metadata and product search results through TNMAccess v1, apply geographic and paging filters, and shape records with download and metadata URLs."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -29,15 +29,23 @@ Retrieve dataset metadata and product search results through TNMAccess v1, apply
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `fetch_datasets` to select the dataset, then `fetch_products` for a validated bounding box. Inspect product rows for coverage and download links.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Separate product counts from dataset counts. Report title, format, extent and resolution when available.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_datasets import fetch_datasets
+
+result = fetch_datasets( )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

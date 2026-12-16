@@ -1,6 +1,6 @@
 ---
 name: health-data
-description: "Retrieve dataset metadata or rows through Socrata-style portal endpoints, applying optional SoQL clauses and pagination and sending the configured application token when present."
+description: "Use when asked to inspect a HealthData.gov dataset and query its rows. Retrieve dataset metadata or rows through Socrata-style portal endpoints, applying optional SoQL clauses and pagination and sending the configured application token when present."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: HEALTHDATA_API_KEY."
 metadata:
@@ -28,15 +28,28 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `HEALTHDATA_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Confirm the portal and dataset identifier. Read `fetch_metadata` before choosing column names and filters for `fetch_rows`.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report the dataset title, update date and row grain. Check suppression and missing values before aggregating health statistics.
+
+## Example
+
+To inspect a HealthData.gov dataset and query its rows, run this example from the bundle directory. Replace sample inputs with the requested values.
 
 ```python
 from scripts.fetch_metadata import fetch_metadata
+
+result = fetch_metadata( domain='healthdata.gov', dataset_id='g62h-syeh' )
+data = ( result or { } ).get( 'data' )
+if data:
+    print( data.get( 'name' ), data.get( 'rowsUpdatedAt' ) )
+    for column in data.get( 'columns', [ ] )[ :5 ]:
+        print( column.get( 'fieldName' ), column.get( 'dataTypeName' ) )
+else:
+    print( 'No data returned' )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 
