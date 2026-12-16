@@ -1106,7 +1106,7 @@ ___
 
 ### ⚖️ License
 
-Skittles is available under the MIT License.
+Skittles is open source and available under the MIT License.
 
 
 
