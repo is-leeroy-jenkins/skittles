@@ -162,21 +162,6 @@ py -3.11 -m venv .venv
 
 ## Skill index
 
-| A–G | G–N | O–T | U–W |
-| --- | --- | --- | --- |
-| [air-now](#air-now) | [google-maps](#google-maps) | [open-aq](#open-aq) | [united-nations](#united-nations) |
-| [arxiv](#arxiv) | [google-search](#google-search) | [open-science](#open-science) | [us-census](#us-census) |
-| [astro-catalog](#astro-catalog) | [google-weather](#google-weather) | [open-sky](#open-sky) | [us-congress](#us-congress) |
-| [astro-query](#astro-query) | [gov-data](#gov-data) | [open-weather](#open-weather) | [usgs-earthquakes](#usgs-earthquakes) |
-| [climate-data](#climate-data) | [grokipedia](#grokipedia) | [purple-air](#purple-air) | [usgs-science-base](#usgs-science-base) |
-| [earth-observatory](#earth-observatory) | [health-data](#health-data) | [satellite-center](#satellite-center) | [usgs-water-data](#usgs-water-data) |
-| [eo-net](#eo-net) | [historical-weather](#historical-weather) | [socrata-data](#socrata-data) | [uv-index](#uv-index) |
-| [epa-envirofacts](#epa-envirofacts) | [internet-archive](#internet-archive) | [space-weather](#space-weather) | [web-crawler](#web-crawler) |
-| [global-health](#global-health) | [nasa-firms](#nasa-firms) | [star-chart](#star-chart) | [web-fetcher](#web-fetcher) |
-| [global-imagery](#global-imagery) | [national-map](#national-map) | [star-map](#star-map) | [wikipedia](#wikipedia) |
-| [google-drive](#google-drive) | [naval-observatory](#naval-observatory) | [the-news](#the-news) | [wonder](#wonder) |
-| [google-geocoding](#google-geocoding) | [nearby-objects](#nearby-objects) | [tides-and-currents](#tides-and-currents) | [world-population](#world-population) |
-
 #### 🐙 Agent Skills
 
 ___
