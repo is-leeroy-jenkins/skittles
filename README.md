@@ -1,4 +1,4 @@
-###### skittles
+# skittles
 
 ![Skittles](resources/images/skittles.png)
 
@@ -7,7 +7,7 @@
 
 
 
-### Skill index
+### Agent Skills
 
 ___
 
