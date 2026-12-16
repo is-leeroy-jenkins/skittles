@@ -1258,6 +1258,8 @@ ___
 
 </details>
 
+___
+
 ### ⚖️ License
 
 Skittles is open source and available under the MIT License.
