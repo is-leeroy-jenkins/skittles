@@ -132,7 +132,7 @@ The sample prints `Site B 3.6`. Use `rows` to inspect individual events.
 <details>
 <summary><strong>air-now</strong></summary>
 
-Compare current AirNow observations with air quality forecasts for a ZIP code or coordinates. Convert results to rows and summarize them.
+- Compare current AirNow observations with air quality forecasts for a ZIP code or coordinates. Convert results to rows and summarize them.
 
 [Skill guide](air-now/SKILL.md) · [Tool reference](air-now/references/REFERENCE.md) · [Dependencies](air-now/requirements.txt) · [Back to index](#skill-index)
 
@@ -154,7 +154,7 @@ Compare current AirNow observations with air quality forecasts for a ZIP code or
 <details>
 <summary><strong>arxiv</strong></summary>
 
- Search arXiv for scholarly papers. Choose how many documents to return, whether to retrieve full text, and how much metadata to include.
+- Search arXiv for scholarly papers. Choose how many documents to return, whether to retrieve full text, and how much metadata to include.
 
 [Skill guide](arxiv/SKILL.md) · [Tool reference](arxiv/references/REFERENCE.md) · [Dependencies](arxiv/requirements.txt) · [Back to index](#skill-index)
 
@@ -171,7 +171,7 @@ Compare current AirNow observations with air quality forecasts for a ZIP code or
 <details>
 <summary><strong>astro-catalog</strong></summary>
 
- Look up an object by name or search a circular region around sky coordinates. Convert catalog tables into records for analysis.
+ - Look up an object by name or search a circular region around sky coordinates. Convert catalog tables into records for analysis.
 
 [Skill guide](astro-catalog/SKILL.md) · [Tool reference](astro-catalog/references/REFERENCE.md) · [Dependencies](astro-catalog/requirements.txt) · [Back to index](#skill-index)
 
@@ -192,7 +192,7 @@ Compare current AirNow observations with air quality forecasts for a ZIP code or
 <details>
 <summary><strong>astro-query</strong></summary>
 
-Query SIMBAD for an astronomical object, list its alternate identifiers, or find objects in a region of the sky.
+- Query SIMBAD for an astronomical object, list its alternate identifiers, or find objects in a region of the sky.
 
 [Skill guide](astro-query/SKILL.md) · [Tool reference](astro-query/references/REFERENCE.md) · [Dependencies](astro-query/requirements.txt) · [Back to index](#skill-index)
 
@@ -212,7 +212,7 @@ Query SIMBAD for an astronomical object, list its alternate identifiers, or find
 <details>
 <summary><strong>climate-data</strong></summary>
 
-Find NCEI climate datasets and retrieve observations for a date range. Combine result pages and summarize the records.
+- Find NCEI climate datasets and retrieve observations for a date range. Combine result pages and summarize the records.
 
 [Skill guide](climate-data/SKILL.md) · [Tool reference](climate-data/references/REFERENCE.md) · [Dependencies](climate-data/requirements.txt) · [Back to index](#skill-index)
 
@@ -234,7 +234,8 @@ Find NCEI climate datasets and retrieve observations for a date range. Combine r
 
 <details>
 <summary><strong>earth-observatory</strong></summary>
-Explore natural events alongside their categories, reporting sources, and available imagery layers.
+
+- Explore natural events alongside their categories, reporting sources, and available imagery layers.
 
 [Skill guide](earth-observatory/SKILL.md) · [Tool reference](earth-observatory/references/REFERENCE.md) · [Dependencies](earth-observatory/requirements.txt) · [Back to index](#skill-index)
 
@@ -254,7 +255,7 @@ Explore natural events alongside their categories, reporting sources, and availa
 <details>
 <summary><strong>eo-net</strong></summary>
 
-Filter NASA EONET v3 events by date or geographic extent. Convert events and categories into rows for summary reports.
+- Filter NASA EONET v3 events by date or geographic extent. Convert events and categories into rows for summary reports.
 
 [Skill guide](eo-net/SKILL.md) · [Tool reference](eo-net/references/REFERENCE.md) · [Dependencies](eo-net/requirements.txt) · [Back to index](#skill-index)
 
