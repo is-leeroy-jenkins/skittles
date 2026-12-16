@@ -1,6 +1,6 @@
 ---
 name: google-drive
-description: "Construct and invoke LangChain GoogleDriveRetriever using configured credential paths, query templates, folder and MIME filters, and document or snippet mode."
+description: "Use when asked to find documents within an authorized Google Drive folder. Construct and invoke LangChain GoogleDriveRetriever using configured credential paths, query templates, folder and MIME filters, and document or snippet mode."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: GOOGLE_DRIVE_FOLDER_ID, GOOGLE_ACCOUNT_CREDENTIALS, GOOGLE_DRIVE_TOKEN_PATH."
 metadata:
@@ -26,17 +26,25 @@ Construct and invoke LangChain GoogleDriveRetriever using configured credential 
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Set the applicable environment variables before invoking retrieval tools: `GOOGLE_DRIVE_FOLDER_ID`, `GOOGLE_ACCOUNT_CREDENTIALS`, `GOOGLE_DRIVE_TOKEN_PATH`.
-
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
-
-```python
-from scripts.fetch import fetch
-```
+Configure credentials with `GOOGLE_ACCOUNT_CREDENTIALS` and `GOOGLE_DRIVE_TOKEN_PATH` as applicable. The default folder can be set with `GOOGLE_DRIVE_FOLDER_ID`.
 
 ## Workflow
 
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
+1. Inspect `template_options` and `mime_options` before filtering. An explicit folder_id overrides GOOGLE_DRIVE_FOLDER_ID, which otherwise falls back to root. Choose `snippets` mode for discovery and documents for reading.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Use document metadata to identify the source. Distinguish a snippet from complete content and report only the relevant passages.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
+
+```python
+from scripts.fetch import fetch
+
+result = fetch( question='annual report', results=3 )
+for document in result or [ ]:
+    print( document.metadata.get( 'title', '' ), document.page_content[ :300 ] )
+```
 
 ## Constraints
 

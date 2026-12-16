@@ -1,6 +1,6 @@
 ---
 name: usgs-water-data
-description: "Retrieve monitoring locations, time-series metadata, and latest continuous or daily observations through collection items endpoints, shape records, and package summaries and raw responses."
+description: "Use when asked to discover USGS monitoring sites and retrieve recent stream measurements. Retrieve monitoring locations, time-series metadata, and latest continuous or daily observations through collection items endpoints, shape records, and package summaries and raw responses."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: USGS_WATERDATA_API_KEY, USGS_API_KEY."
 metadata:
@@ -35,15 +35,23 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `USGS_WATERDATA_API_KEY`, `USGS_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Find a monitoring location, then inspect `fetch_time_series_metadata` for parameter codes. Choose `fetch_latest_continuous` for instantaneous readings or `fetch_latest_daily` for daily values.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report site ID, timestamp, parameter, units and qualifiers. Keep provisional values and daily statistics clearly labeled.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_monitoring_locations import fetch_monitoring_locations
+
+result = fetch_monitoring_locations( limit=5 )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

@@ -97,6 +97,7 @@ def fetch_hourly_city_state( city: str, state: str, time: int=20 ) -> Dict[ str,
 	Raises:
 	    Exception: Raised when validation, retrieval, or response processing fails.
 	"""
+	state_code = state
 	state = SimpleNamespace( )
 	state.timeout = None
 	state.headers = None
@@ -339,12 +340,9 @@ def fetch_hourly_city_state( city: str, state: str, time: int=20 ) -> Dict[ str,
 
 	try:
 		throw_if( 'city', city )
-		throw_if( 'state', state )
-
-
 		state.mode = 'hourly-city-state'
 		state.city = validate_city( city )
-		state.state = validate_state( state )
+		state.state = validate_state( state_code )
 		state.endpoint = 'getEnvirofactsUVHOURLY'
 		throw_if( 'time', time )
 		state.timeout = time

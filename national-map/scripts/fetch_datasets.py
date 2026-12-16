@@ -137,7 +137,6 @@ def fetch_datasets( time: int=20 ) -> Dict[ str, Any ] | None:
 		"""
 		try:
 			throw_if( 'endpoint', endpoint )
-			throw_if( 'params', params )
 
 			if not isinstance( params, dict ):
 				raise ValueError( 'params must be a dictionary.' )

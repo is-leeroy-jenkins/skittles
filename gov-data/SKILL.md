@@ -1,6 +1,6 @@
 ---
 name: gov-data
-description: "Search GovInfo publications, retrieve package summaries, and list collection packages using the configured API key and provider pagination controls."
+description: "Use when asked to search GovInfo publications and inspect a package summary. Search GovInfo publications, retrieve package summaries, and list collection packages using the configured API key and provider pagination controls."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: GOVINFO_API_KEY."
 metadata:
@@ -29,15 +29,27 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `GOVINFO_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `fetch_search` for keywords or `fetch_collection` for a known collection. Follow returned offset marks and use the selected package ID for `fetch_package_summary`.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Cite the package identifier, issuing body, publication date and source link. Distinguish a publication from a bill’s legislative status.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_search import fetch_search
+
+result = fetch_search( query='appropriations', page_size=5 )
+data = ( result or { } ).get( 'data' )
+if data:
+    for package in data.get( 'results', [ ] ):
+        print( package.get( 'packageId' ), package.get( 'title' ) )
+else:
+    print( 'No data returned' )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

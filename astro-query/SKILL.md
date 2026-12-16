@@ -1,6 +1,6 @@
 ---
 name: astro-query
-description: "Use Astroquery Simbad to retrieve object records, alternate identifiers, and sky regions, converting returned Astropy table cells to strings."
+description: "Use when asked to resolve an astronomical name or aliases with SIMBAD. Use Astroquery Simbad to retrieve object records, alternate identifiers, and sky regions, converting returned Astropy table cells to strings."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -26,15 +26,23 @@ Use Astroquery Simbad to retrieve object records, alternate identifiers, and sky
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `object_search` for a name, `object_ids` for alternate identifiers and `region_search` for a position. Check the row limit before interpreting a crowded field.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Match each row to the returned columns. Report the principal identifier and coordinate frame and flag ambiguous matches.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.object_search import object_search
+
+result = object_search( name='M31' )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( len( rows ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

@@ -168,15 +168,23 @@ def fetch_reverse( latitude: float, longitude: float, language: str='en', result
 
 			state.params[ 'key' ] = state.api_key
 
-			state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
-				timeout=state.timeout )
+			throw_if( 'GOOGLE_API_KEY', state.api_key )
+			try:
+				state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
+					timeout=state.timeout )
 
-			state.response.raise_for_status( )
+				state.response.raise_for_status( )
+			except requests.exceptions.HTTPError as exc:
+				raise requests.exceptions.HTTPError( f'google-geocoding returned HTTP {exc.response.status_code}.' ) from None
+			except requests.exceptions.Timeout:
+				raise requests.exceptions.Timeout( 'google-geocoding request timed out.' ) from None
+			except requests.exceptions.RequestException:
+				raise requests.exceptions.RequestException( 'google-geocoding request failed.' ) from None
 			state.payload = state.response.json( )
 			if not isinstance( state.payload, dict ):
 				raise ValueError( 'Google Geocoding returned an invalid response payload.' )
 			status = str( state.payload.get( 'status', '' ) or '' ).strip( )
-			error_message = str( state.payload.get( 'error_message', '' ) or '' ).strip( )
+			error_message = str( state.payload.get( 'error_message', '' ) or '' ).replace( state.api_key, '[REDACTED]' ).strip( )
 			if status and status != 'OK':
 				detail = f' — {error_message}' if error_message else ''
 				raise ValueError( f'Google Geocoding failed: {status}{detail}' )

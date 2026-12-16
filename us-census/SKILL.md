@@ -1,6 +1,6 @@
 ---
 name: us-census
-description: "Retrieve dataset variable metadata and geographic data tables, applying variable selection and optional predicates and converting tabular JSON to column names and row dictionaries."
+description: "Use when asked to identify Census variables or retrieve estimates for a geography. Retrieve dataset variable metadata and geographic data tables, applying variable selection and optional predicates and converting tabular JSON to column names and row dictionaries."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: CENSUS_API_KEY."
 metadata:
@@ -29,15 +29,23 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `CENSUS_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Check `fetch_variables` for the survey vintage. Choose estimate and margin-of-error fields, then use `fetch_data` with geographic predicates and CENSUS_API_KEY.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Use variable labels and preserve geographic codes as strings. Identify the survey period and distinguish estimates from margins of error.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_variables import fetch_variables
+
+result = fetch_variables( year='2023', dataset='acs/acs5' )
+data = ( result or { } ).get( 'data' )
+print( data[ 'variables' ][ 'B01003_001E' ][ 'label' ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

@@ -168,10 +168,18 @@ def fetch_current_zip( zip_code: str, distance: int=25, time: int=20 ) -> (Dict[
 			state.params[ 'format' ] = 'application/json'
 			state.params[ 'API_KEY' ] = state.api_key
 
-			state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
-				timeout=state.timeout )
+			throw_if( 'AIRNOW_API_KEY', state.api_key )
+			try:
+				state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
+					timeout=state.timeout )
 
-			state.response.raise_for_status( )
+				state.response.raise_for_status( )
+			except requests.exceptions.HTTPError as exc:
+				raise requests.exceptions.HTTPError( f'air-now returned HTTP {exc.response.status_code}.' ) from None
+			except requests.exceptions.Timeout:
+				raise requests.exceptions.Timeout( 'air-now request timed out.' ) from None
+			except requests.exceptions.RequestException:
+				raise requests.exceptions.RequestException( 'air-now request failed.' ) from None
 			state.payload = state.response.json( )
 			if not isinstance( state.payload, list ) or any( not isinstance( item, dict ) for item in state.payload ):
 				raise ValueError( 'AirNow returned an invalid observation or forecast payload.' )

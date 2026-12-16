@@ -1,6 +1,6 @@
 ---
 name: world-population
-description: "Request the configured WorldPop REST catalog, catalog search, or relative asset endpoint and retain JSON or textual content with response metadata."
+description: "Use when asked to discover WorldPop population rasters by area and vintage. Request the configured WorldPop REST catalog, catalog search, or relative asset endpoint and retain JSON or textual content with response metadata."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -26,15 +26,23 @@ Request the configured WorldPop REST catalog, catalog search, or relative asset 
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Browse `fetch_catalog`, narrow results with `search_catalog` and use `fetch_raster_metadata` for a verified relative asset path.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report coverage, year, spatial resolution and whether the product represents counts or density. Metadata alone cannot supply a population total.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_catalog import fetch_catalog
+
+result = fetch_catalog( )
+data = ( result or { } ).get( 'data' )
+print( str( data )[ :500 ] if data else 'No data returned' )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

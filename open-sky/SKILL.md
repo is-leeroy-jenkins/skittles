@@ -1,6 +1,6 @@
 ---
 name: open-sky
-description: "Retrieve aircraft state vectors, historical aircraft flights, airport arrivals and departures, and aircraft tracks through OpenSky API endpoints, using OAuth2 client credentials when configured and shaping provider responses into dictionaries."
+description: "Use when asked to retrieve a regional snapshot of OpenSky aircraft states. Retrieve aircraft state vectors, historical aircraft flights, airport arrivals and departures, and aircraft tracks through OpenSky API endpoints, using OAuth2 client credentials when configured and shaping provider responses into dictionaries."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: OPENSKY_API_CLIENT_ID, OPENSKY_API_CLIENT_SECRET, OPENSKY_API_CREDENTIALS."
 metadata:
@@ -36,15 +36,22 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `OPENSKY_API_CLIENT_ID`, `OPENSKY_API_CLIENT_SECRET`, `OPENSKY_API_CREDENTIALS`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Supply all four bounds together. For a historical flight list choose arrivals or departures by airport. Use a validated ICAO24 identifier for aircraft-specific queries.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report the snapshot time and count. Treat missing position or altitude as unknown and distinguish snapshots from complete tracks.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_states import fetch_states
+
+result = fetch_states( lamin=38.0, lomin=-78.0, lamax=39.0, lomax=-76.0 )
+print( ( result or { } ).get( 'items', [ ] )[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

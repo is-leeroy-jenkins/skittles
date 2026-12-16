@@ -1,6 +1,6 @@
 ---
 name: the-news
-description: "Construct endpoint-specific news queries using configured credentials and return decoded JSON for article searches, top news, grouped headlines, and source listings."
+description: "Use when asked to find dated news articles or headlines by topic and language. Construct endpoint-specific news queries using configured credentials and return decoded JSON for article searches, top news, grouped headlines, and source listings."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: THENEWSAPI_API_KEY."
 metadata:
@@ -25,15 +25,27 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `THENEWSAPI_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Select all for article search, headlines for grouped news or sources for publisher discovery. Apply the requested publication window and page through matching results.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Cite article title, publisher, publication time and link. Group duplicate coverage and distinguish snippets from full reporting.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch import fetch
+
+result = fetch( query='renewable energy', language='en', limit=3 )
+data = ( result or { } ).get( 'data' )
+if data:
+    for article in data[ :3 ]:
+        print( article.get( 'title' ), article.get( 'published_at' ), article.get( 'url' ) )
+else:
+    print( 'No data returned' )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

@@ -1,6 +1,6 @@
 ---
 name: star-chart
-description: "Resolve named astronomical objects through the XML search endpoint and construct interactive or static chart URLs with configurable imagery and overlays."
+description: "Use when asked to resolve a celestial object and construct an interactive or static chart URL. Resolve named astronomical objects through the XML search endpoint and construct interactive or static chart URLs with configurable imagery and overlays."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -26,15 +26,26 @@ Resolve named astronomical objects through the XML search endpoint and construct
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Check `search_object` for a resolved position. Use `fetch_object_chart` for a name, `fetch_coordinate_chart` for coordinates or `fetch_static_chart` for a fixed view.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Check status and verbiage before using right ascension and declination. Label the resulting URL as a chart link.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.search_object import search_object
+
+result = search_object( name='M31' )
+data = ( result or { } ).get( 'data' )
+if data:
+    print( result[ 'status' ], data.get( 'ra' ), data.get( 'dec' ) )
+else:
+    print( 'No data returned' )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

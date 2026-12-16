@@ -1,6 +1,6 @@
 ---
 name: web-fetcher
-description: "Fetches web pages over HTTP and exposes text conversion, URL resolution, link discovery, structured extraction, and function-schema construction."
+description: "Use when asked to extract text, tables or links from one web page. Fetches web pages over HTTP and exposes text conversion, URL resolution, link discovery and structured extraction."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -13,7 +13,7 @@ metadata:
 
 ## Purpose
 
-Fetches web pages over HTTP and exposes text conversion, URL resolution, link discovery, structured extraction, and function-schema construction.
+Fetches web pages over HTTP and exposes text conversion, URL resolution, link discovery and structured extraction.
 
 ## Tools
 
@@ -41,17 +41,24 @@ Fetches web pages over HTTP and exposes text conversion, URL resolution, link di
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Call `fetch` once and reuse the response text. Choose `html_to_text` for prose, `scrape_tables` for tables or `extract_links` for navigation. Use web-crawler for multiple pages.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report the final page URL and status with the requested content. Check for an empty page or a JavaScript shell before drawing conclusions.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch import fetch
+from scripts.html_to_text import html_to_text
 
 result = fetch( url='https://example.com' )
+if result and result.text:
+    print( html_to_text( result.text )[ :500 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

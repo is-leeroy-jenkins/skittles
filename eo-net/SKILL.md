@@ -1,6 +1,6 @@
 ---
 name: eo-net
-description: "Retrieve NASA EONET v3 event and category records using optional source, category, status, date and bounding-box filters, then shape and summarize records."
+description: "Use when asked to filter EONET incidents by bounding box and summarize their status. Retrieve NASA EONET v3 event and category records using optional source, category, status, date and bounding-box filters, then shape and summarize records."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -29,15 +29,23 @@ Retrieve NASA EONET v3 event and category records using optional source, categor
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Resolve the category first, then validate the bounding box and paired dates when supplied. Use the event rows for incident counts and category rows for taxonomy.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Count unique event IDs within the requested extent. Multiple geometry timestamps may belong to a single event.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_events import fetch_events
+
+result = fetch_events( status='open', limit=5 )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

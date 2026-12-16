@@ -228,9 +228,16 @@ def fetch( mode: str='cme', start_date: str='', end_date: str='', time: int=20, 
 					state.params[ 'keyword' ] = state.keyword
 			if state.endpoint == 'notifications' and state.notification_type:
 				state.params[ 'type' ] = state.notification_type
-			state.response = requests.get( url=state.url, params=state.params,
-				headers=state.headers, timeout=state.timeout )
-			state.response.raise_for_status( )
+			try:
+				state.response = requests.get( url=state.url, params=state.params,
+					headers=state.headers, timeout=state.timeout )
+				state.response.raise_for_status( )
+			except requests.exceptions.HTTPError as exc:
+				raise requests.exceptions.HTTPError( f'space-weather returned HTTP {exc.response.status_code}.' ) from None
+			except requests.exceptions.Timeout:
+				raise requests.exceptions.Timeout( 'space-weather request timed out.' ) from None
+			except requests.exceptions.RequestException:
+				raise requests.exceptions.RequestException( 'space-weather request failed.' ) from None
 			state.payload = state.response.json( )
 			if not isinstance( state.payload, (list, dict) ):
 				raise ValueError( 'NASA DONKI response must be JSON array or object.' )

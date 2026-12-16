@@ -76,7 +76,7 @@ def throw_if( name: str, value: object ) -> None:
 	if isinstance( value, (list, tuple, dict, set) ) and len( value ) == 0:
 		raise ValueError( f'Argument "{name}" cannot be empty!' )
 
-def fetch( question: str, folder_id: str='root', results: int=10, template: str='gdrive-query', mime_type: str=None, mode: str='documents' ) -> List[ Document ] | None:
+def fetch( question: str, folder_id: Optional[ str ]=None, results: int=10, template: str='gdrive-query', mime_type: str=None, mode: str='documents' ) -> List[ Document ] | None:
 	"""Retrieve matching Google Drive documents.
 
 	Purpose:
@@ -86,7 +86,7 @@ def fetch( question: str, folder_id: str='root', results: int=10, template: str=
 
 	Args:
 	    question (str): Search text; may be empty for all-in-folder or MIME-only templates.
-	    folder_id (str): Nonblank target folder identifier. Defaults to root.
+	    folder_id (Optional[str]): Override GOOGLE_DRIVE_FOLDER_ID. Defaults to the configured folder or root.
 	    results (int): Requested result count from 1 through 100. Defaults to 10.
 	    template (str): Supported query template identifier. Defaults to gdrive-query.
 	    mime_type (str | None): Optional supported MIME filter. Defaults to None.
@@ -161,11 +161,12 @@ def fetch( question: str, folder_id: str='root', results: int=10, template: str=
 
 	try:
 		throw_if( 'template', template )
-		throw_if( 'folder_id', folder_id )
+		if folder_id is not None:
+			throw_if( 'folder_id', folder_id )
+			state.folder_id = folder_id
 		throw_if( 'results', results )
 		throw_if( 'mode', mode )
 		state.query = question
-		state.folder_id = folder_id
 		state.num_results = results
 		state.template = template
 		state.mime_type = mime_type

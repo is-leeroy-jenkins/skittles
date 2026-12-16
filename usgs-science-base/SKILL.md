@@ -1,6 +1,6 @@
 ---
 name: usgs-science-base
-description: "Search ScienceBase items or retrieve a single item, validate catalog paths and pagination, and package shaped metadata and raw records."
+description: "Use when asked to find ScienceBase catalog items and inspect one record. Search ScienceBase items or retrieve a single item, validate catalog paths and pagination, and package shaped metadata and raw records."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -28,15 +28,23 @@ Search ScienceBase items or retrieve a single item, validate catalog paths and p
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Start with `fetch_items` and advance offset for more records. Select a matching identifier for `fetch_item` before reporting files or distribution links.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Cite item ID, title, type and source link. Distinguish metadata records from downloadable datasets.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_items import fetch_items
+
+result = fetch_items( q='groundwater', max_items=5 )
+rows = ( result or { } ).get( 'rows', [ ] )
+print( ( result or { } ).get( 'summary' ), rows[ :3 ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

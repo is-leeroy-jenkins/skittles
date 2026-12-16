@@ -1,6 +1,6 @@
 ---
 name: wonder
-description: "Build local XML request templates for CDC WONDER datasets and submit caller-supplied XML as form data to the configured datarequest endpoint."
+description: "Use when asked to prepare a CDC WONDER request template for a dataset. Build local XML request templates for CDC WONDER datasets and submit caller-supplied XML as form data to the configured datarequest endpoint."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -26,15 +26,23 @@ Build local XML request templates for CDC WONDER datasets and submit caller-supp
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `fetch_template` to inspect the generated XML. Check dataset-specific groupings and filters before using `submit_query`. Generating a template does not submit it.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Identify the dataset and requested dimensions. Only report counts from a submitted response and preserve suppression indicators.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_template import fetch_template
+
+result = fetch_template( dataset_id='D76' )
+data = ( result or { } ).get( 'data' )
+print( data[ 'request_xml' ] )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

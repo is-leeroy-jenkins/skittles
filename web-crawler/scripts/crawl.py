@@ -702,6 +702,8 @@ def crawl( seed_url: str, include_title: bool=True, include_basic_text: bool=Tru
 			if current_url in visited:
 				continue
 			visited.add( current_url )
+			if pages and delay_seconds > 0:
+				time.sleep( delay_seconds )
 			page_result = scrape_page( url=current_url, include_title=include_title,
 				include_basic_text=include_basic_text, include_raw_html=include_raw_html,
 				selected_methods=methods, request_timeout=request_timeout,
@@ -709,8 +711,6 @@ def crawl( seed_url: str, include_title: bool=True, include_basic_text: bool=Tru
 
 			page_result[ 'depth' ] = depth
 			pages.append( page_result )
-			if delay_seconds > 0 and index < len( queue ):
-				time.sleep( delay_seconds )
 
 			if not recursive:
 				continue

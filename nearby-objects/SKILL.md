@@ -1,6 +1,6 @@
 ---
 name: nearby-objects
-description: "Retrieve close approaches, small-body object details, human-accessible target summaries and individual objects, and fireball observations through JPL SSD endpoints."
+description: "Use when asked to list JPL close approaches within a date and distance window. Retrieve close approaches, small-body object details, human-accessible target summaries and individual objects, and fireball observations through JPL SSD endpoints."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -28,15 +28,24 @@ Retrieve close approaches, small-body object details, human-accessible target su
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Use `fetch_close_approaches` for encounters, `fetch_object_lookup` for identifiers and `fetch_fireballs` for atmospheric events. Use NHATS operations for mission accessibility.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Pair each data row with fields in order. State the distance unit, reference body and encounter date. A close approach alone does not imply impact.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_close_approaches import fetch_close_approaches
+
+result = fetch_close_approaches( start_date='2025-01-01', end_date='2025-01-07' )
+data = ( result or { } ).get( 'data' )
+for row in data[ :3 ]:
+    print( dict( zip( result[ 'fields' ], row ) ) )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

@@ -269,12 +269,19 @@ def fetch_data( year: str, dataset: str, fields: str, geography_for: str='', geo
 		if state.predicates:
 			state.params.update( state.predicates )
 
-		if state.api_key:
-			state.params[ 'key' ] = state.api_key
+		state.params[ 'key' ] = state.api_key
 
-		state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
-			timeout=state.timeout )
-		state.response.raise_for_status( )
+		throw_if( 'CENSUS_API_KEY', state.api_key )
+		try:
+			state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
+				timeout=state.timeout )
+			state.response.raise_for_status( )
+		except requests.exceptions.HTTPError as exc:
+			raise requests.exceptions.HTTPError( f'us-census returned HTTP {exc.response.status_code}.' ) from None
+		except requests.exceptions.Timeout:
+			raise requests.exceptions.Timeout( 'us-census request timed out.' ) from None
+		except requests.exceptions.RequestException:
+			raise requests.exceptions.RequestException( 'us-census request failed.' ) from None
 		state.payload = state.response.json( )
 		if not isinstance( state.payload, list ) or not state.payload or not isinstance( state.payload[ 0 ], list ):
 			raise ValueError( 'Census data response must be a table with a header row.' )

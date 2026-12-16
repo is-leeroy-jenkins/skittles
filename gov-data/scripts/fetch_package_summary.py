@@ -132,9 +132,17 @@ def fetch_package_summary( package_id: str, time: int=20 ) -> Dict[ str, Any ] |
 		state.params = { 'api_key': state.api_key }
 		state.payload = { }
 
-		state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
-			timeout=state.timeout )
-		state.response.raise_for_status( )
+		throw_if( 'GOVINFO_API_KEY', state.api_key )
+		try:
+			state.response = requests.get( url=state.url, params=state.params, headers=state.headers,
+				timeout=state.timeout )
+			state.response.raise_for_status( )
+		except requests.exceptions.HTTPError as exc:
+			raise requests.exceptions.HTTPError( f'gov-data returned HTTP {exc.response.status_code}.' ) from None
+		except requests.exceptions.Timeout:
+			raise requests.exceptions.Timeout( 'gov-data request timed out.' ) from None
+		except requests.exceptions.RequestException:
+			raise requests.exceptions.RequestException( 'gov-data request failed.' ) from None
 
 		state.result = { 'mode': state.mode, 'url': state.url, 'params': { key: value for key, value in state.params.items( ) if key != 'api_key' },
 				'payload': state.payload, 'data': state.response.json( ) }

@@ -1,6 +1,6 @@
 ---
 name: global-imagery
-description: "Construct WMS GetCapabilities and GetMap URLs, account for WMS version and projection axis ordering, and retrieve image files with request and output metadata."
+description: "Use when asked to download a dated NASA GIBS satellite image for a geographic extent. Construct WMS GetCapabilities and GetMap URLs, account for WMS version and projection axis ordering, and retrieve image files with request and output metadata."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations. Configure applicable environment variables: NASA_API_KEY."
 metadata:
@@ -29,15 +29,22 @@ Run Python from this skill directory. Install dependencies with `python -m pip i
 
 Set the applicable environment variables before invoking retrieval tools: `NASA_API_KEY`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Check the layer in WMS capabilities. Supply west, south, east and north in that order. Use `build_wms_url` for a link only, or `fetch_wms_map` to write a local image in a writable directory.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Report image_path, content_type, byte count, layer, date and extent. Check the image for cloud cover or missing tiles before interpreting it.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_wms_map import fetch_wms_map
+
+result = fetch_wms_map( layer='MODIS_Terra_CorrectedReflectance_TrueColor', image_date='2024-06-01', bbox=(-78.0, 38.0, -76.0, 40.0) )
+print( ( result or { } ).get( 'image_path' ) )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 

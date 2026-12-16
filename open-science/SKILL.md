@@ -1,6 +1,6 @@
 ---
 name: open-science
-description: "Retrieve dataset accession records and metadata, assay, or data queries from the OSDR biodata API. Package JSON or textual responses with their endpoint and query parameters."
+description: "Use when asked to inspect a NASA Open Science Data Repository accession. Retrieve dataset accession records and metadata, assay, or data queries from the OSDR biodata API. Package JSON or textual responses with their endpoint and query parameters."
 license: MIT
 compatibility: "Python 3.11 or compatible; install requirements.txt. Network access for retrieval operations."
 metadata:
@@ -28,15 +28,23 @@ Retrieve dataset accession records and metadata, assay, or data queries from the
 
 Run Python from this skill directory. Install dependencies with `python -m pip install -r requirements.txt`.
 
-Import only the tool required for the task and invoke its function directly. Refer to [REFERENCE.md](references/REFERENCE.md) for arguments and return types.
+## Workflow
+
+1. Confirm the accession with `fetch_dataset`. Choose `fetch_metadata` for annotations, `fetch_assays` for experiment descriptions or `fetch_data` for the selected data format.
+2. Check the selected operation in [REFERENCE.md](references/REFERENCE.md) for required inputs and defaults. Ask for any missing identifiers before retrieval.
+3. Identify accession, study title and assay identifiers. Distinguish study metadata from the underlying measurements.
+
+## Example
+
+Run from the bundle directory with inputs for the requested task.
 
 ```python
 from scripts.fetch_dataset import fetch_dataset
+
+result = fetch_dataset( accession='OSD-1' )
+data = ( result or { } ).get( 'data' )
+print( str( data )[ :500 ] if data else 'No data returned' )
 ```
-
-## Workflow
-
-Select a tool from the list, review its signature and call it with the required inputs. Processing and analytical tools can operate on existing records without repeating retrieval. Inspect results and handle errors before downstream use.
 
 ## Constraints
 
