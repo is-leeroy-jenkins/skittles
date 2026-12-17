@@ -46,3 +46,4 @@ web-fetcher	Extract tables from one web page.
 wikipedia	Find a Wikipedia article in German.
 wonder	Prepare a CDC WONDER XML request template.
 world-population	Find WorldPop population rasters for Kenya.
+on-board	Equip my agent application with customized shell execution and provider tool adapters.

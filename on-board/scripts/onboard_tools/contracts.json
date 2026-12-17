@@ -1,0 +1,407 @@
+{
+  "search_web": {
+    "name": "search_web",
+    "description": "Search the web through the configured OpenAI backend; return text, URL citations, and consulted sources.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Search question."
+        },
+        "model": {
+          "type": "string",
+          "description": "OpenAI Responses model supporting web_search."
+        },
+        "domains": {
+          "type": "array",
+          "description": "Optional allowed domain names without schemes.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "city": {
+          "type": "string",
+          "description": "Approximate city.",
+          "default": ""
+        },
+        "country": {
+          "type": "string",
+          "description": "Uppercase two-letter country code.",
+          "default": ""
+        },
+        "context_size": {
+          "type": "string",
+          "description": "Search context size.",
+          "default": "medium",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "required": [
+        "query",
+        "model"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "create_store": {
+    "name": "create_store",
+    "description": "Create an OpenAI file-search vector store. This creates a billable remote resource; retain its ID.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Vector-store display name."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "index_file": {
+    "name": "index_file",
+    "description": "Upload an authorized workspace file and index it in an existing OpenAI vector store; retain returned resource IDs.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Existing file inside the configured workspace."
+        },
+        "vector_store_id": {
+          "type": "string",
+          "description": "Existing OpenAI vector-store ID."
+        }
+      },
+      "required": [
+        "path",
+        "vector_store_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "search_files": {
+    "name": "search_files",
+    "description": "Search existing OpenAI vector-store chunks; return matching text, scores, and file IDs.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Search text."
+        },
+        "vector_store_id": {
+          "type": "string",
+          "description": "Existing OpenAI vector-store ID."
+        },
+        "max_results": {
+          "type": "integer",
+          "description": "Maximum matches.",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 50
+        }
+      },
+      "required": [
+        "query",
+        "vector_store_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "interpret": {
+    "name": "interpret",
+    "description": "Use OpenAI-hosted Code Interpreter for a task; return text, code outputs, and container-file citations.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "description": "Task to execute in the hosted interpreter."
+        },
+        "model": {
+          "type": "string",
+          "description": "OpenAI Responses model supporting Code Interpreter."
+        }
+      },
+      "required": [
+        "task",
+        "model"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "download_file": {
+    "name": "download_file",
+    "description": "Download an explicitly selected Code Interpreter container file to a new workspace file.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "container_id": {
+          "type": "string",
+          "description": "Container ID from the interpreter response."
+        },
+        "file_id": {
+          "type": "string",
+          "description": "Container file ID from a citation."
+        },
+        "path": {
+          "type": "string",
+          "description": "New workspace output path."
+        }
+      },
+      "required": [
+        "container_id",
+        "file_id",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "generate_image": {
+    "name": "generate_image",
+    "description": "Generate one PNG through the OpenAI GPT Image backend and save it to a new workspace file.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "description": "Image-generation instruction."
+        },
+        "model": {
+          "type": "string",
+          "description": "OpenAI GPT Image model identifier."
+        },
+        "path": {
+          "type": "string",
+          "description": "New PNG output path inside the workspace."
+        },
+        "size": {
+          "type": "string",
+          "description": "Image dimensions.",
+          "default": "1024x1024",
+          "enum": [
+            "auto",
+            "1024x1024",
+            "1536x1024",
+            "1024x1536"
+          ]
+        },
+        "background": {
+          "type": "string",
+          "description": "Background choice.",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "opaque",
+            "transparent"
+          ]
+        }
+      },
+      "required": [
+        "prompt",
+        "model",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "execute_shell": {
+    "name": "execute_shell",
+    "description": "Run an explicitly authorized local executable and literal arguments. This is not a sandbox and inherits host permissions.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "array",
+          "description": "Executable followed by literal arguments.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "directory": {
+          "type": "string",
+          "description": "Workspace-relative working directory.",
+          "default": "."
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Maximum execution seconds.",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 300
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "execute_python": {
+    "name": "execute_python",
+    "description": "Run Python source locally in a fresh application-interpreter process. This is not a sandbox.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Python source to execute."
+        },
+        "directory": {
+          "type": "string",
+          "description": "Workspace-relative working directory.",
+          "default": "."
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Maximum execution seconds.",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 300
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "browser_open": {
+    "name": "browser_open",
+    "description": "Open or navigate the persistent local Chromium browser. Only HTTP(S) URLs without embedded credentials are accepted.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "Absolute HTTP(S) URL."
+        },
+        "headless": {
+          "type": "boolean",
+          "description": "Launch without a visible window. Close before changing mode.",
+          "default": true
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Navigation timeout in seconds.",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "browser_action": {
+    "name": "browser_action",
+    "description": "Operate the current browser page. Screenshot returns a viewport PNG; keypress uses Playwright key names.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "Browser action.",
+          "enum": [
+            "click",
+            "double_click",
+            "move",
+            "scroll",
+            "type",
+            "keypress",
+            "drag",
+            "wait",
+            "screenshot"
+          ]
+        },
+        "x": {
+          "type": "integer",
+          "description": "Viewport X.",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1023
+        },
+        "y": {
+          "type": "integer",
+          "description": "Viewport Y.",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 767
+        },
+        "text": {
+          "type": "string",
+          "description": "Text for typing.",
+          "default": ""
+        },
+        "button": {
+          "type": "string",
+          "description": "Mouse button.",
+          "default": "left",
+          "enum": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        "scroll_x": {
+          "type": "integer",
+          "description": "Horizontal wheel distance.",
+          "default": 0
+        },
+        "scroll_y": {
+          "type": "integer",
+          "description": "Vertical wheel distance.",
+          "default": 0
+        },
+        "keys": {
+          "type": "array",
+          "description": "Playwright keys pressed as a chord.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "path": {
+          "type": "array",
+          "description": "Drag path containing [x,y] points.",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "description": "Wait duration.",
+          "default": 1.0,
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "browser_close": {
+    "name": "browser_close",
+    "description": "Close the current browser and release Playwright resources.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}
