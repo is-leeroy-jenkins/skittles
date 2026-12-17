@@ -1,10 +1,51 @@
-"""Bounded OpenAI workflow using the shared On-board tool implementations.
+"""
+  ******************************************************************************************
+      Assembly:                skittles
+      Filename:                workflow.py
+      Author:                  Terry D. Eppler
+      Created:                 12-16-2026
 
-Purpose:
-    Provide a complete callable integration while preserving application control of tools.
+      Last Modified By:        Terry D. Eppler
+      Last Modified On:        12-17-2026
+  ******************************************************************************************
+  <copyright file='workflow.py' company='Terry D. Eppler'>
 
-Copyright:
-    Copyright © 2026 Terry Eppler. Distributed under the MIT License.
+         On-board provides reusable tools for application and agent workflows.
+         Copyright ©  2026  Terry Eppler
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the “Software”),
+     to deal in the Software without restriction,
+     including without limitation the rights to use,
+     copy, modify, merge, publish, distribute, sublicense,
+     and/or sell copies of the Software,
+     and to permit persons to whom the Software is furnished to do so,
+     subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in all
+     copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+     ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+     DEALINGS IN THE SOFTWARE.
+
+     You can contact me at:  terryeppler@gmail.com or eppler.terry@epa.gov
+
+  </copyright>
+  <summary>
+    workflow.py — On-board bounded OpenAI workflow.
+
+    Purpose:
+        Run a caller-defined task with selected tools and a bounded request count; preserve
+        complete response history, execute correlated calls, report completion or turn limits,
+        and close owned browser and SDK resources.
+  </summary>
+  ******************************************************************************************
+
 """
 from typing import Any, Dict, List
 from .adapters import ProviderAdapter
@@ -74,17 +115,16 @@ class OpenAIWorkflow( ):
 		    max_turns (int): Maximum model requests from 1 through 32; defaults to 8.
 
 		Returns:
-		    Dict[str, Any]: text, status, response, and model request count.
+		    Dict[str, Any]: text, status, complete response, and turns. Return status=turn_limit
+		        and empty text if the model requests further calls after max_turns requests.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If required arguments, turn limits, model requests, dispatch, or resource cleanup fail.
 		"""
 		try:
 			throw_if( 'task', task )
 			throw_if( 'model', model )
 			throw_if( 'names', names )
-			if not isinstance( task, str ) or not isinstance( model, str ):
-				raise TypeError( 'task and model must be strings.' )
 			if type( max_turns ) is not int or not 1 <= max_turns <= 32:
 				raise ValueError( 'max_turns must be an integer from 1 through 32.' )
 			self.task = task

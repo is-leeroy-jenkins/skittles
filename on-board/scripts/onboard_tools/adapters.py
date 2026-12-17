@@ -1,10 +1,51 @@
-"""Provider declaration and result adapters for On-board tools.
+"""
+  ******************************************************************************************
+      Assembly:                skittles
+      Filename:                adapters.py
+      Author:                  Terry D. Eppler
+      Created:                 12-16-2026
 
-Purpose:
-    Map OpenAI/Grok Responses, Claude Messages, and Gemini Interactions to shared tools.
+      Last Modified By:        Terry D. Eppler
+      Last Modified On:        12-17-2026
+  ******************************************************************************************
+  <copyright file='adapters.py' company='Terry D. Eppler'>
 
-Copyright:
-    Copyright © 2026 Terry Eppler. Distributed under the MIT License.
+         On-board provides reusable tools for application and agent workflows.
+         Copyright ©  2026  Terry Eppler
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the “Software”),
+     to deal in the Software without restriction,
+     including without limitation the rights to use,
+     copy, modify, merge, publish, distribute, sublicense,
+     and/or sell copies of the Software,
+     and to permit persons to whom the Software is furnished to do so,
+     subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in all
+     copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+     ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+     DEALINGS IN THE SOFTWARE.
+
+     You can contact me at:  terryeppler@gmail.com or eppler.terry@epa.gov
+
+  </copyright>
+  <summary>
+    adapters.py — On-board provider function-call adapters.
+
+    Purpose:
+        Declare selected tools for OpenAI/Grok Responses, Claude Messages, and Gemini
+        Interactions; decode complete calls, preserve call IDs, prevent replayed execution,
+        and return correlated text, image, and error results in the selected API format.
+  </summary>
+  ******************************************************************************************
+
 """
 import copy
 import json
@@ -76,7 +117,7 @@ class ProviderAdapter( ):
 		    List[Dict[str, Any]]: Native function declarations for the selected provider API.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If declarations, call structure, correlation IDs, JSON decoding, or result formatting fail.
 		"""
 		try:
 			throw_if( 'names', names )
@@ -84,7 +125,7 @@ class ProviderAdapter( ):
 				raise ValueError( 'names must contain registered tool names.' )
 			if self.provider not in ('openai', 'grok', 'claude', 'gemini'):
 				raise ValueError( 'Unsupported provider API.' )
-			self.names = list( names )
+			self.names = names
 			declarations = [ ]
 			for name in self.names:
 				contract = copy.deepcopy( self.tools.contracts[ name ] )
@@ -117,12 +158,10 @@ class ProviderAdapter( ):
 		    List[Dict[str, Any]]: Provider result items; append all items to the appropriate follow-up input.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If declarations, call structure, correlation IDs, JSON decoding, or result formatting fail.
 		"""
 		try:
 			throw_if( 'call', call )
-			if not isinstance( call, dict ):
-				raise TypeError( 'call must be a dictionary.' )
 			self.call = call
 			expected = 'tool_use' if self.provider == 'claude' else 'function_call'
 			if self.call.get( 'type' ) != expected:
@@ -131,8 +170,8 @@ class ProviderAdapter( ):
 			self.call_id = self.call.get( 'call_id' ) if self.provider in ('openai', 'grok') else self.call.get( 'id' )
 			throw_if( 'name', self.name )
 			throw_if( 'call_id', self.call_id )
-			if not isinstance( self.name, str ) or self.name not in self.names or not isinstance( self.call_id, str ):
-				raise ValueError( 'Call must identify an explicitly exposed tool and a string call ID.' )
+			if self.name not in self.names:
+				raise ValueError( 'Call must identify an explicitly exposed tool.' )
 			raw = self.call.get( 'input' ) if self.provider == 'claude' else self.call.get( 'arguments' )
 			self.arguments = json.loads( raw ) if isinstance( raw, str ) else raw
 			if not isinstance( self.arguments, dict ):
