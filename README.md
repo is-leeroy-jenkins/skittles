@@ -2,7 +2,7 @@
 
 ![Skittles](resources/image/skittles.png)
 
-Skittles provides 48 independent agent skills with 256 Python tools for finding, retrieving and interpreting public data and authorized documents. Install only the directories you need. Each bundle includes its own instructions, callable scripts, reference and dependencies.
+Skittles provides 49 independent agent skills for finding, retrieving and interpreting public data and authorized documents, and equipping applications with customized agent tools. Install only the directories you need. Each bundle includes its own instructions, callable scripts, reference and dependencies.
 
 [Install](#installation) · [Configure](#configuration) · [Run examples](#examples) · [Verify](#verification) · [Troubleshoot](#troubleshooting) · [Browse skills](#skill-index)
 
@@ -163,6 +163,8 @@ py -3.11 -m venv .venv
 ## Skill index
 
 #### 🐙 Agent Skills
+
+[air-now](#air-now) · [arxiv](#arxiv) · [astro-catalog](#astro-catalog) · [astro-query](#astro-query) · [climate-data](#climate-data) · [earth-observatory](#earth-observatory) · [eo-net](#eo-net) · [epa-envirofacts](#epa-envirofacts) · [global-health](#global-health) · [global-imagery](#global-imagery) · [google-drive](#google-drive) · [google-geocoding](#google-geocoding) · [google-maps](#google-maps) · [google-search](#google-search) · [google-weather](#google-weather) · [gov-data](#gov-data) · [grokipedia](#grokipedia) · [health-data](#health-data) · [historical-weather](#historical-weather) · [internet-archive](#internet-archive) · [nasa-firms](#nasa-firms) · [national-map](#national-map) · [naval-observatory](#naval-observatory) · [nearby-objects](#nearby-objects) · [on-board](#on-board) · [open-aq](#open-aq) · [open-science](#open-science) · [open-sky](#open-sky) · [open-weather](#open-weather) · [purple-air](#purple-air) · [satellite-center](#satellite-center) · [socrata-data](#socrata-data) · [space-weather](#space-weather) · [star-chart](#star-chart) · [star-map](#star-map) · [the-news](#the-news) · [tides-and-currents](#tides-and-currents) · [united-nations](#united-nations) · [us-census](#us-census) · [us-congress](#us-congress) · [usgs-earthquakes](#usgs-earthquakes) · [usgs-science-base](#usgs-science-base) · [usgs-water-data](#usgs-water-data) · [uv-index](#uv-index) · [web-crawler](#web-crawler) · [web-fetcher](#web-fetcher) · [wikipedia](#wikipedia) · [wonder](#wonder) · [world-population](#world-population)
 
 ___
 
@@ -691,6 +693,24 @@ ___
 | [fetch_nhats_object.py](nearby-objects/scripts/fetch_nhats_object.py) | Retrieve accessibility data for a designated object. | Validate the object designation and mission filters and request individual NHATS data. |
 | [fetch_fireballs.py](nearby-objects/scripts/fetch_fireballs.py) | Retrieve fireball observations. | Validate the record limit and optional minimum date, then query fireball.api and package its tabular response. |
 
+
+</details>
+
+<a id=on-board></a>
+
+<details>
+<summary><strong>on-board</strong></summary>
+
+___
+
+- Equip applications with customized web search, file search, image generation, code execution, browser control, and shell tools. Import the shared implementations or expose selected tools through OpenAI, Grok, Claude, and Gemini adapters. Hosted backends use OpenAI; browser and subprocess operations run locally.
+
+[Skill guide](on-board/SKILL.md) · [Tool reference](on-board/references/REFERENCE.md) · [Dependencies](on-board/requirements.txt) · [Back to index](#skill-index)
+
+| Component | What it does | How it works |
+| --- | --- | --- |
+| [onboard.py](on-board/scripts/onboard.py) | Expose callable entry points. | Import reusable tools without executing demonstrations or requiring main guards. |
+| [onboard_tools](on-board/scripts/onboard_tools/__init__.py) | Share execution across agent providers. | Use explicit tool contracts, selected capabilities, provider call/result adapters, and a bounded OpenAI workflow. |
 
 </details>
 
@@ -1269,3 +1289,4 @@ Skittles is open source and available under the MIT License.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE.txt)
 
 Copyright © 2026 [Terry D. Eppler](mailto:terryeppler@gmail.com).
+
