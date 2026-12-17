@@ -144,7 +144,6 @@ py -3.11 -m venv .venv
 & .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
 ```
 
-[GitHub Actions](.github/workflows/validate-skills.yml) runs offline checks on Python 3.11 and 3.13. The suite checks inventory, links, syntax, example signatures, credential handling, tool contracts, provider results, resource cleanup, and import isolation. On-board tests enforce 100% statement coverage on Linux and Windows with Python 3.11 and 3.13; a separate Chromium job verifies real browser operations. The [activation prompts](tests/activation.tsv) test whether the intended description ranks first by weighted word overlap. They also serve as manual host prompts. For a live evaluation, run each in a fresh session and record the selected bundle, operation and any missing inputs. Include ambiguous requests such as “What is the air quality?” and check that the agent asks for location and scope.
 
 ## 🩺 Troubleshooting
 
