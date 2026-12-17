@@ -164,8 +164,6 @@ py -3.11 -m venv .venv
 
 #### 🐙 Agent Skills
 
-[air-now](#air-now) · [arxiv](#arxiv) · [astro-catalog](#astro-catalog) · [astro-query](#astro-query) · [climate-data](#climate-data) · [earth-observatory](#earth-observatory) · [eo-net](#eo-net) · [epa-envirofacts](#epa-envirofacts) · [global-health](#global-health) · [global-imagery](#global-imagery) · [google-drive](#google-drive) · [google-geocoding](#google-geocoding) · [google-maps](#google-maps) · [google-search](#google-search) · [google-weather](#google-weather) · [gov-data](#gov-data) · [grokipedia](#grokipedia) · [health-data](#health-data) · [historical-weather](#historical-weather) · [internet-archive](#internet-archive) · [nasa-firms](#nasa-firms) · [national-map](#national-map) · [naval-observatory](#naval-observatory) · [nearby-objects](#nearby-objects) · [on-board](#on-board) · [open-aq](#open-aq) · [open-science](#open-science) · [open-sky](#open-sky) · [open-weather](#open-weather) · [purple-air](#purple-air) · [satellite-center](#satellite-center) · [socrata-data](#socrata-data) · [space-weather](#space-weather) · [star-chart](#star-chart) · [star-map](#star-map) · [the-news](#the-news) · [tides-and-currents](#tides-and-currents) · [united-nations](#united-nations) · [us-census](#us-census) · [us-congress](#us-congress) · [usgs-earthquakes](#usgs-earthquakes) · [usgs-science-base](#usgs-science-base) · [usgs-water-data](#usgs-water-data) · [uv-index](#uv-index) · [web-crawler](#web-crawler) · [web-fetcher](#web-fetcher) · [wikipedia](#wikipedia) · [wonder](#wonder) · [world-population](#world-population)
-
 ___
 
 <a id=air-now></a>
