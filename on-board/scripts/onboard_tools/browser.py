@@ -1,10 +1,51 @@
-"""Persistent local browser operations using Playwright.
+"""
+  ******************************************************************************************
+      Assembly:                skittles
+      Filename:                browser.py
+      Author:                  Terry D. Eppler
+      Created:                 12-16-2026
 
-Purpose:
-    Expose browser actions directly to a calling agent without a nested model loop.
+      Last Modified By:        Terry D. Eppler
+      Last Modified On:        12-17-2026
+  ******************************************************************************************
+  <copyright file='browser.py' company='Terry D. Eppler'>
 
-Copyright:
-    Copyright © 2026 Terry Eppler. Distributed under the MIT License.
+         On-board provides reusable tools for application and agent workflows.
+         Copyright ©  2026  Terry Eppler
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the “Software”),
+     to deal in the Software without restriction,
+     including without limitation the rights to use,
+     copy, modify, merge, publish, distribute, sublicense,
+     and/or sell copies of the Software,
+     and to permit persons to whom the Software is furnished to do so,
+     subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in all
+     copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+     ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+     DEALINGS IN THE SOFTWARE.
+
+     You can contact me at:  terryeppler@gmail.com or eppler.terry@epa.gov
+
+  </copyright>
+  <summary>
+    browser.py — On-board persistent browser tools.
+
+    Purpose:
+        Open and navigate a local Chromium page; click, double-click, move, scroll, type, press
+        keyboard chords, drag, wait, capture viewport PNG screenshots, and release resources
+        during normal cleanup or partial startup failure.
+  </summary>
+  ******************************************************************************************
+
 """
 import base64
 import math
@@ -96,12 +137,10 @@ class BrowserTools( ):
 		    Dict[str, Any]: Final URL, title, and viewport dimensions.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If navigation, action constraints, browser startup, or resource cleanup fail.
 		"""
 		try:
 			throw_if( 'url', url )
-			if not isinstance( url, str ):
-				raise TypeError( 'url must be a string.' )
 			parsed = urlsplit( url )
 			if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
 				raise ValueError( 'url must be an absolute HTTP(S) URL without credentials.' )
@@ -153,7 +192,7 @@ class BrowserTools( ):
 		    Dict[str, Any]: Action and URL; screenshots additionally contain mime_type and image_base64.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If navigation, action constraints, browser startup, or resource cleanup fail.
 		"""
 		try:
 			throw_if( 'action', action )
@@ -189,8 +228,6 @@ class BrowserTools( ):
 				self.page.mouse.wheel( self.scroll_x, self.scroll_y )
 			elif self.action == 'type':
 				throw_if( 'text', self.text )
-				if not isinstance( self.text, str ):
-					raise TypeError( 'text must be a string.' )
 				self.page.keyboard.type( self.text )
 			elif self.action == 'keypress':
 				throw_if( 'keys', self.keys )
@@ -240,7 +277,7 @@ class BrowserTools( ):
 		    Dict[str, Any]: Confirmation that browser resources were released.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If navigation, action constraints, browser startup, or resource cleanup fail.
 		"""
 		try:
 			try:

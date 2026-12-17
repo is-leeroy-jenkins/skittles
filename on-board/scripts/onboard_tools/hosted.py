@@ -1,10 +1,51 @@
-"""OpenAI hosted backends for reusable On-board tools.
+"""
+  ******************************************************************************************
+      Assembly:                skittles
+      Filename:                hosted.py
+      Author:                  Terry D. Eppler
+      Created:                 12-16-2026
 
-Purpose:
-    Provide search, file indexing, code interpretation, downloads, and image generation.
+      Last Modified By:        Terry D. Eppler
+      Last Modified On:        12-17-2026
+  ******************************************************************************************
+  <copyright file='hosted.py' company='Terry D. Eppler'>
 
-Copyright:
-    Copyright © 2026 Terry Eppler. Distributed under the MIT License.
+         On-board provides reusable tools for application and agent workflows.
+         Copyright ©  2026  Terry Eppler
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the “Software”),
+     to deal in the Software without restriction,
+     including without limitation the rights to use,
+     copy, modify, merge, publish, distribute, sublicense,
+     and/or sell copies of the Software,
+     and to permit persons to whom the Software is furnished to do so,
+     subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in all
+     copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+     ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+     DEALINGS IN THE SOFTWARE.
+
+     You can contact me at:  terryeppler@gmail.com or eppler.terry@epa.gov
+
+  </copyright>
+  <summary>
+    hosted.py — On-board OpenAI hosted tools.
+
+    Purpose:
+        Create a reusable OpenAI client; perform web search with domain and location options;
+        create vector stores, upload and index files, retrieve matching chunks, interpret code,
+        download container artifacts, and generate PNG files within the workspace boundary.
+  </summary>
+  ******************************************************************************************
+
 """
 from __future__ import annotations
 import base64
@@ -155,8 +196,6 @@ class HostedTools( ):
 		try:
 			throw_if( 'query', query )
 			throw_if( 'model', model )
-			if not isinstance( query, str ) or not isinstance( model, str ):
-				raise TypeError( 'query and model must be strings.' )
 			if domains is not None and (not isinstance( domains, list ) or len( domains ) > 100):
 				raise ValueError( 'domains must be a list containing at most 100 domain names.' )
 			self.query = query
@@ -211,8 +250,6 @@ class HostedTools( ):
 		"""
 		try:
 			throw_if( 'name', name )
-			if not isinstance( name, str ):
-				raise TypeError( 'name must be a string.' )
 			self.store_name = name
 			self.response = self.create_client( ).vector_stores.create( name=self.store_name )
 			return self.response.model_dump( mode='json' )
@@ -235,7 +272,9 @@ class HostedTools( ):
 		    vector_store_id (str): Required existing OpenAI vector-store ID.
 
 		Returns:
-		    Dict[str, Any]: Uploaded file ID and indexing status; retain IDs for cleanup or retry.
+		    Dict[str, Any]: file_id, vector_store_id, completed, and index metadata on success.
+		        If indexing fails after upload, return completed=False and a safe error message
+		        while retaining resource IDs for inspection and retry.
 
 		Raises:
 		    Error: If validation, provider execution, or local file handling fails.
@@ -243,8 +282,6 @@ class HostedTools( ):
 		try:
 			throw_if( 'path', path )
 			throw_if( 'vector_store_id', vector_store_id )
-			if not isinstance( path, str ) or not isinstance( vector_store_id, str ):
-				raise TypeError( 'path and vector_store_id must be strings.' )
 			self.file_path = (self.workspace / path).resolve( )
 			self.vector_store_id = vector_store_id
 			if not self.file_path.is_relative_to( self.workspace ) or not self.file_path.is_file( ):
@@ -285,8 +322,6 @@ class HostedTools( ):
 		try:
 			throw_if( 'query', query )
 			throw_if( 'vector_store_id', vector_store_id )
-			if not isinstance( query, str ) or not isinstance( vector_store_id, str ):
-				raise TypeError( 'query and vector_store_id must be strings.' )
 			if type( max_results ) is not int or not 1 <= max_results <= 50:
 				raise ValueError( 'max_results must be an integer from 1 through 50.' )
 			self.query = query
@@ -321,8 +356,6 @@ class HostedTools( ):
 		try:
 			throw_if( 'task', task )
 			throw_if( 'model', model )
-			if not isinstance( task, str ) or not isinstance( model, str ):
-				raise TypeError( 'task and model must be strings.' )
 			self.query = task
 			self.model = model
 			self.tool = { 'type': 'code_interpreter', 'container': { 'type': 'auto' } }
@@ -358,8 +391,6 @@ class HostedTools( ):
 			throw_if( 'container_id', container_id )
 			throw_if( 'file_id', file_id )
 			throw_if( 'path', path )
-			if not all( isinstance( value, str ) for value in (container_id, file_id, path) ):
-				raise TypeError( 'container_id, file_id, and path must be strings.' )
 			self.container_id = container_id
 			self.file_id = file_id
 			self.file_path = (self.workspace / path).resolve( )
@@ -401,8 +432,6 @@ class HostedTools( ):
 			throw_if( 'prompt', prompt )
 			throw_if( 'model', model )
 			throw_if( 'path', path )
-			if not all( isinstance( value, str ) for value in (prompt, model, path) ):
-				raise TypeError( 'prompt, model, and path must be strings.' )
 			if size not in ('auto', '1024x1024', '1536x1024', '1024x1536') or background not in ('auto', 'opaque', 'transparent'):
 				raise ValueError( 'Unsupported image size or background.' )
 			self.prompt = prompt

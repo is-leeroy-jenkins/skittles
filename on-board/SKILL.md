@@ -57,6 +57,14 @@ result = execute_shell( workspace='.', command=[ sys.executable, '-c', 'print(2 
 print( result[ 'exit_code' ], result[ 'stdout' ] )
 ```
 
+## Verification
+
+Read the reference's [file functionality](references/REFERENCE.md#file-functionality) and
+[verification](references/REFERENCE.md#validation-and-verification) sections for complete
+module behavior and test commands. Required-value guards use throw_if without repeated
+primitive type checks. The offline suite enforces 100% statement coverage for all ten
+Python modules; real Chromium checks and live-provider validation are distinct.
+
 ## Recovery
 
 - For invalid arguments, inspect contracts.json and the method documentation. Correct
