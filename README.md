@@ -1266,6 +1266,6 @@ Skittles is open source and available under the MIT License.
 
 
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE.txt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 Copyright © 2026 [Terry D. Eppler](mailto:terryeppler@gmail.com).

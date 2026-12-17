@@ -5,6 +5,53 @@
       <sourceFolder url="file://$MODULE_DIR$/historical-weather" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/us-census" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/usgs-earthquakes" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/air-now" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/arxiv" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/astro-catalog" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/astro-query" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/climate-data" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/earth-observatory" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/eo-net" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/epa-envirofacts" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/global-health" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/global-imagery" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/google-drive" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/google-geocoding" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/google-maps" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/google-search" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/google-weather" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/gov-data" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/grokipedia" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/health-data" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/internet-archive" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/nasa-firms" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/national-map" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/naval-observatory" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/nearby-objects" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/open-aq" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/open-science" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/open-sky" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/open-weather" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/purple-air" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/satellite-center" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/socrata-data" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/space-weather" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/star-chart" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/star-map" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/the-news" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/tides-and-currents" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/united-nations" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/us-congress" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/usgs-science-base" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/usgs-water-data" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/uv-index" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/web-crawler" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/web-fetcher" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/wikipedia" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/wonder" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/world-population" isTestSource="false" />
+      <excludeFolder url="file://$MODULE_DIR$/.idea" />
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
     </content>
     <orderEntry type="jdk" jdkName="~\source\repos\skittles\.venv" jdkType="Python SDK" />
