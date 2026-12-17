@@ -453,7 +453,7 @@ class OnBoardTests( unittest.TestCase ):
                 header = ast.get_docstring( tree )
                 for field in ( 'Assembly:                skittles', 'Filename:                ' + path.name, 'Author:                  Terry D. Eppler', 'Created:', 'Last Modified By:', 'Last Modified On:', '<copyright', '<summary>', 'Permission is hereby granted' ):
                     self.assertIn( field, header )
-                self.assertIn( str( path.relative_to( ROOT / 'on-board' ) ), reference )
+                self.assertIn( path.relative_to( ROOT / 'on-board' ).as_posix( ), reference )
                 for node in tree.body:
                     if isinstance( node, ast.ClassDef ):
                         self.assertIn( node.name, reference )
