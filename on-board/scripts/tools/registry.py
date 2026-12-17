@@ -1,10 +1,50 @@
-"""Explicit dispatch for On-board callable tools.
+"""
+  ******************************************************************************************
+      Assembly:                skittles
+      Filename:                registry.py
+      Author:                  Terry D. Eppler
+      Created:                 12-16-2026
 
-Purpose:
-    Share one tool implementation across application imports and provider adapters.
+      Last Modified By:        Terry D. Eppler
+      Last Modified On:        12-17-2026
+  ******************************************************************************************
+  <copyright file='registry.py' company='Terry D. Eppler'>
 
-Copyright:
-    Copyright © 2026 Terry Eppler. Distributed under the MIT License.
+         On-board provides reusable tools for application and agent workflows.
+         Copyright ©  2026  Terry Eppler
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the “Software”),
+     to deal in the Software without restriction,
+     including without limitation the rights to use,
+     copy, modify, merge, publish, distribute, sublicense,
+     and/or sell copies of the Software,
+     and to permit persons to whom the Software is furnished to do so,
+     subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in all
+     copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+     ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+     DEALINGS IN THE SOFTWARE.
+
+     You can contact me at:  terryeppler@gmail.com or eppler.terry@epa.gov
+
+  </copyright>
+  <summary>
+    registry.py — On-board callable tool registry.
+
+    Purpose:
+        Load the twelve tool contracts, bind explicitly named operations to their shared
+        implementations, dispatch argument dictionaries, and close browser and SDK resources.
+  </summary>
+  ******************************************************************************************
+
 """
 import json
 from pathlib import Path
@@ -77,11 +117,11 @@ class ToolSet( ):
 		    Dict[str, Any]: Operation result.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If operation lookup, dispatch arguments, tool execution, or resource cleanup fail.
 		"""
 		try:
 			throw_if( 'name', name )
-			if not isinstance( name, str ) or name not in self.operations:
+			if name not in self.operations:
 				raise ValueError( 'Unknown tool name.' )
 			if not isinstance( arguments, dict ):
 				raise TypeError( 'arguments must be a dictionary.' )
@@ -106,7 +146,7 @@ class ToolSet( ):
 		    Dict[str, Any]: Confirmation of cleanup.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If operation lookup, dispatch arguments, tool execution, or resource cleanup fail.
 		"""
 		try:
 			try:

@@ -1,11 +1,51 @@
-"""Local shell and Python execution for trusted application workspaces.
+"""
+  ******************************************************************************************
+      Assembly:                skittles
+      Filename:                local.py
+      Author:                  Terry D. Eppler
+      Created:                 12-16-2026
 
-Purpose:
-    Execute explicit argument vectors and return exit status, output, and timeout state.
-    These operations inherit the process permissions and are not a security sandbox.
+      Last Modified By:        Terry D. Eppler
+      Last Modified On:        12-17-2026
+  ******************************************************************************************
+  <copyright file='local.py' company='Terry D. Eppler'>
 
-Copyright:
-    Copyright © 2026 Terry Eppler. Distributed under the MIT License.
+         On-board provides reusable tools for application and agent workflows.
+         Copyright ©  2026  Terry Eppler
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the “Software”),
+     to deal in the Software without restriction,
+     including without limitation the rights to use,
+     copy, modify, merge, publish, distribute, sublicense,
+     and/or sell copies of the Software,
+     and to permit persons to whom the Software is furnished to do so,
+     subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in all
+     copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+     ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+     DEALINGS IN THE SOFTWARE.
+
+     You can contact me at:  terryeppler@gmail.com or eppler.terry@epa.gov
+
+  </copyright>
+  <summary>
+    local.py — On-board local command and Python tools.
+
+    Purpose:
+        Execute literal command argument lists and isolated Python processes; select workspace
+        working directories, capture stdout/stderr and exit codes, and terminate timed-out
+        process groups using the supported operating-system execution path.
+  </summary>
+  ******************************************************************************************
+
 """
 import os
 import signal
@@ -77,15 +117,13 @@ class ShellTools( ):
 		    Dict[str, Any]: exit_code, stdout, stderr, timed_out, and working_directory.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If argument constraints, process startup, execution, or timeout cleanup fail.
 		"""
 		try:
 			throw_if( 'command', command )
 			throw_if( 'directory', directory )
 			if not isinstance( command, list ) or any( not isinstance( item, str ) for item in command ) or not command[ 0 ].strip( ):
 				raise TypeError( 'command must contain an executable and string arguments.' )
-			if not isinstance( directory, str ):
-				raise TypeError( 'directory must be a string.' )
 			if type( timeout ) is not int or not 1 <= timeout <= 300:
 				raise ValueError( 'timeout must be an integer from 1 through 300.' )
 			self.command = command
@@ -131,12 +169,10 @@ class ShellTools( ):
 		    Dict[str, Any]: The command execution result.
 
 		Raises:
-		    Error: If validation, provider execution, or local file handling fails.
+		    Error: If argument constraints, process startup, execution, or timeout cleanup fail.
 		"""
 		try:
 			throw_if( 'code', code )
-			if not isinstance( code, str ):
-				raise TypeError( 'code must be a string.' )
 			self.code = code
 			self.command = [ sys.executable, '-I', '-c', self.code ]
 			return self.execute( self.command, directory=directory, timeout=timeout )

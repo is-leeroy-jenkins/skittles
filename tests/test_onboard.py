@@ -1,10 +1,51 @@
-"""On-board regression tests.
+"""
+  ******************************************************************************************
+      Assembly:                skittles
+      Filename:                test_onboard.py
+      Author:                  Terry D. Eppler
+      Created:                 12-16-2026
 
-Purpose:
-    Verify provider wire formats with the real SDK and exercise local execution.
+      Last Modified By:        Terry D. Eppler
+      Last Modified On:        12-17-2026
+  ******************************************************************************************
+  <copyright file='test_onboard.py' company='Terry D. Eppler'>
 
-Copyright:
-    Copyright © 2026 Terry Eppler. Distributed under the MIT License.
+         On-board provides reusable tools for application and agent workflows.
+         Copyright ©  2026  Terry Eppler
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the “Software”),
+     to deal in the Software without restriction,
+     including without limitation the rights to use,
+     copy, modify, merge, publish, distribute, sublicense,
+     and/or sell copies of the Software,
+     and to permit persons to whom the Software is furnished to do so,
+     subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in all
+     copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+     INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+     ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+     DEALINGS IN THE SOFTWARE.
+
+     You can contact me at:  terryeppler@gmail.com or eppler.terry@epa.gov
+
+  </copyright>
+  <summary>
+    test_onboard.py — On-board callable-tool regression tests.
+
+    Purpose:
+        Verify imports, contracts, provider mapping, replay handling, redaction, hosted SDK
+        request serialization, artifact handling, command execution, workflow cleanup, required
+        guards, platform timeout paths, repository headers, and public documentation.
+  </summary>
+  ******************************************************************************************
+
 """
 import base64
 import inspect
@@ -221,3 +262,216 @@ class OnBoardTests( unittest.TestCase ):
         self.assertEqual( output[ 'call_id' ], 'call-1' )
         self.assertEqual( json.loads( output[ 'output' ] )[ 'stdout' ].strip( ), '6' )
         self.assertTrue( client.is_closed( ) )
+
+    def test_bundle_entry_point_and_required_guard( self ) -> None:
+        """Purpose: Exercise the standalone import interface and required-workspace guard."""
+        sys.path.insert( 0, str( ROOT / 'on-board' ) )
+        from scripts.onboard import Error as BundleError, execute_shell
+        result = execute_shell( '.', [ sys.executable, '-c', 'print(42)' ] )
+        self.assertEqual( result[ 'stdout' ].strip( ), '42' )
+        with self.assertRaises( BundleError ):
+            execute_shell( '', [ sys.executable ] )
+
+    def test_guards_and_logging_failure( self ) -> None:
+        """Purpose: Reject missing and empty required values and preserve logger failure context."""
+        from onboard_tools.errors import Logger, throw_if
+        for value in ( None, '', ' ', [ ], { }, set( ), ( ) ):
+            with self.subTest( value=value ), self.assertRaises( ValueError ):
+                throw_if( 'required', value )
+        for value in ( 0, False, 'present' ):
+            self.assertIsNone( throw_if( 'present', value ) )
+        logger = Logger( )
+        with patch.object( logger.logger, 'error', side_effect=OSError( 'logging unavailable' ) ), self.assertRaises( Error ) as failure:
+            logger.write( Error( ValueError( 'invalid' ) ) )
+        self.assertEqual( failure.exception.category, 'OSError' )
+        self.assertEqual( failure.exception.cause, 'Logger' )
+
+    def test_browser_navigation_and_startup_cleanup( self ) -> None:
+        """Purpose: Exercise navigation, browser reuse, invalid targets, and partial-launch cleanup."""
+        runtime = Mock( )
+        page = runtime.chromium.launch.return_value.new_page.return_value
+        page.url = 'https://example.com/'
+        page.title.return_value = 'Example'
+        page.viewport_size = { 'width': 1024, 'height': 768 }
+        modules = { 'playwright': Mock( ), 'playwright.sync_api': Mock( ) }
+        modules[ 'playwright.sync_api' ].sync_playwright.return_value.start.return_value = runtime
+        with patch.dict( sys.modules, modules ):
+            browser = BrowserTools( )
+            self.assertEqual( browser.open( 'https://example.com/' )[ 'title' ], 'Example' )
+            browser.open( 'https://example.com/next' )
+            runtime.chromium.launch.assert_called_once_with( headless=True )
+            for options in ( { 'url': 'file:///tmp/private' }, { 'url': 'https://user:password@example.com' }, { 'url': 'https://example.com', 'headless': 'yes' }, { 'url': 'https://example.com', 'timeout': 0 }, { 'url': 'https://example.com', 'headless': False } ):
+                with self.subTest( options=options ), self.assertRaises( Error ):
+                    browser.open( **options )
+            browser.close( )
+            failed = BrowserTools( )
+            runtime.chromium.launch.side_effect = RuntimeError( 'launch failed' )
+            with self.assertRaises( Error ):
+                failed.open( 'https://example.com' )
+            self.assertIsNone( failed.playwright )
+            runtime.stop.assert_called( )
+
+    def test_browser_actions_and_input_constraints( self ) -> None:
+        """Purpose: Exercise every browser action and reject unsupported values before execution."""
+        browser = BrowserTools( )
+        with self.assertRaises( Error ):
+            browser.act( 'screenshot' )
+        browser.page = Mock( )
+        browser.page.url = 'https://example.com'
+        browser.page.screenshot.return_value = b'viewport PNG'
+        with patch( 'onboard_tools.browser.time.sleep' ) as wait:
+            for action, arguments in ( ('click', { 'x': 1, 'y': 2, 'button': 'right' }), ('double_click', { 'x': 3, 'y': 4 }), ('move', { 'x': 5, 'y': 6 }), ('scroll', { 'scroll_x': -10, 'scroll_y': 30 }), ('type', { 'text': 'Terry' }), ('keypress', { 'keys': [ 'Control', 'A' ] }), ('drag', { 'path': [ [ 1, 2 ], [ 3, 4 ] ] }), ('wait', { 'seconds': 0.5 }), ('screenshot', { }) ):
+                result = browser.act( action, **arguments )
+                self.assertEqual( result[ 'action' ], action )
+            browser.page.mouse.click.assert_called_with( 1, 2, button='right' )
+            browser.page.mouse.dblclick.assert_called_with( 3, 4, button='left' )
+            browser.page.mouse.wheel.assert_called_with( -10, 30 )
+            browser.page.keyboard.type.assert_called_with( 'Terry' )
+            browser.page.keyboard.up.assert_any_call( 'Control' )
+            browser.page.mouse.up.assert_called_once( )
+            wait.assert_called_once_with( 0.5 )
+        for action, arguments in ( ('unknown', { }), ('click', { 'button': 'extra' }), ('move', { 'x': -1 }), ('scroll', { 'scroll_y': 1.5 }), ('keypress', { 'keys': [ ' ' ] }), ('drag', { 'path': [ [ 1 ] ] }), ('wait', { 'seconds': float( 'nan' ) }), ('type', { 'text': '' }) ):
+            with self.subTest( action=action, arguments=arguments ), self.assertRaises( Error ):
+                browser.act( action, **arguments )
+
+    def test_hosted_client_creation_and_store_lifecycle( self ) -> None:
+        """Purpose: Lazily create one SDK client and return successful store/index metadata."""
+        with tempfile.TemporaryDirectory( ) as workspace, patch.object( cfg, 'OPENAI_API_KEY', 'fixture' ), patch( 'onboard_tools.hosted.OpenAI' ) as factory:
+            tools = HostedTools( workspace )
+            client = tools.create_client( )
+            self.assertIs( tools.create_client( ), client )
+            factory.assert_called_once_with( api_key='fixture', timeout=120.0, max_retries=0 )
+            client.vector_stores.create.return_value.model_dump.return_value = { 'id': 'vs-1' }
+            self.assertEqual( tools.create_store( 'Application documents' ), { 'id': 'vs-1' } )
+            client.vector_stores.create.assert_called_once_with( name='Application documents' )
+            Path( workspace, 'source.txt' ).write_text( 'authorized document' )
+            client.files.create.return_value.id = 'file-1'
+            index = client.vector_stores.files.create_and_poll.return_value
+            index.status = 'completed'
+            index.model_dump.return_value = { 'status': 'completed' }
+            result = tools.index_file( 'source.txt', 'vs-1' )
+            self.assertTrue( result[ 'completed' ] )
+            self.assertEqual( result[ 'index' ][ 'status' ], 'completed' )
+            self.assertTrue( tools.upload.closed )
+            with self.assertRaises( Error ):
+                tools.create_store( '' )
+
+    def test_hosted_constraints_and_artifact_failures( self ) -> None:
+        """Purpose: Enforce search limits, preserve location hints, and protect artifact outputs."""
+        with tempfile.TemporaryDirectory( ) as workspace:
+            tools = HostedTools( workspace )
+            tools.client = Mock( )
+            tools.client.responses.create.return_value.output_text = 'answer'
+            tools.client.responses.create.return_value.model_dump.return_value = { 'output': [ ] }
+            tools.search_web( 'query', 'model', city='Arlington' )
+            self.assertEqual( tools.tool[ 'user_location' ][ 'city' ], 'Arlington' )
+            tools.search_web( 'query', 'model', country='US' )
+            self.assertEqual( tools.tool[ 'user_location' ][ 'country' ], 'US' )
+            for options in ( { 'domains': 'example.com' }, { 'domains': [ 'https://example.com' ] }, { 'city': 1 }, { 'country': 'usa' }, { 'context_size': 'enormous' } ):
+                with self.subTest( options=options ), self.assertRaises( Error ):
+                    tools.search_web( 'query', 'model', **options )
+            with self.assertRaises( Error ):
+                tools.search_files( 'query', 'vs-1', max_results=0 )
+            with self.assertRaises( Error ):
+                tools.interpret( '', 'model' )
+            with self.assertRaises( Error ):
+                tools.download_file( 'container', 'file', '../outside.txt' )
+            with self.assertRaises( Error ):
+                tools.generate_image( 'prompt', 'model', 'file.png', size='invalid' )
+            tools.client.images.generate.return_value.data = [ ]
+            with self.assertRaises( Error ):
+                tools.generate_image( 'prompt', 'model', 'empty.png' )
+            self.assertFalse( Path( workspace, 'empty.png' ).exists( ) )
+
+    def test_adapter_registry_and_workflow_failures( self ) -> None:
+        """Purpose: Exercise malformed calls, unknown tools, cleanup failures, and bounded model execution."""
+        tools = ToolSet( )
+        for name, arguments in ( ('missing', { }), ('browser_close', [ ]) ):
+            with self.assertRaises( Error ):
+                tools.execute( name, arguments )
+        adapter = ProviderAdapter( tools, 'openai' )
+        for names in ( [ 'missing' ], 'execute_python' ):
+            with self.assertRaises( Error ):
+                adapter.declarations( names )
+        with self.assertRaises( Error ):
+            ProviderAdapter( tools, 'unsupported' ).declarations( [ 'execute_python' ] )
+        adapter.declarations( [ 'execute_python' ] )
+        for call in ( { 'type': 'message' }, { 'type': 'function_call', 'name': 'execute_python', 'call_id': 'c', 'arguments': '[]' }, { 'type': 'function_call', 'name': 'execute_python', 'arguments': '{}' } ):
+            with self.assertRaises( Error ):
+                adapter.execute( call )
+        tools.hosted.client = Mock( )
+        with patch.object( tools.browser, 'close', side_effect=RuntimeError( 'close failed' ) ), self.assertRaises( Error ):
+            tools.close( )
+        self.assertIsNone( tools.hosted.client )
+        for max_turns in ( 0, 1 ):
+            workflow = OpenAIWorkflow( )
+            workflow.tools.hosted.client = Mock( )
+            workflow.tools.hosted.client.responses.create.return_value.model_dump.return_value = { 'output': [ { 'type': 'function_call', 'name': 'execute_python', 'call_id': 'c', 'arguments': '{"code":"print(1)"}' } ] }
+            if max_turns == 0:
+                with self.assertRaises( Error ):
+                    workflow.run( 'task', 'model', [ 'execute_python' ], max_turns=0 )
+                workflow.tools.close( )
+            else:
+                result = workflow.run( 'task', 'model', [ 'execute_python' ], max_turns=1 )
+                self.assertEqual( result[ 'status' ], 'turn_limit' )
+                self.assertIsNone( workflow.tools.hosted.client )
+
+    def test_process_failure_and_platform_timeout_cleanup( self ) -> None:
+        """Purpose: Exercise process-start failure and both operating-system timeout cleanup paths."""
+        import os
+        from onboard_tools import local
+        shell = ShellTools( )
+        with patch.object( local.subprocess, 'Popen', side_effect=OSError( 'start failed' ) ), self.assertRaises( Error ):
+            shell.execute( [ 'missing-executable' ] )
+        with self.assertRaises( Error ):
+            shell.execute_python( '' )
+        for platform in ('nt', 'posix'):
+            platform_os = Mock( wraps=os )
+            platform_os.name = platform
+            platform_os.killpg = Mock( side_effect=ProcessLookupError )
+            process = Mock( )
+            process.pid = 123
+            process.returncode = -9
+            process.communicate.side_effect = [ subprocess.TimeoutExpired( 'fixture', 1 ), ('partial', '') ]
+            with patch.object( local, 'os', platform_os ), patch.object( local.subprocess, 'CREATE_NEW_PROCESS_GROUP', 512, create=True ), patch.object( local.signal, 'SIGKILL', 9, create=True ), patch.object( local.subprocess, 'Popen', return_value=process ), patch.object( local.subprocess, 'run' ) as taskkill:
+                result = shell.execute( [ 'fixture' ], timeout=1 )
+            self.assertTrue( result[ 'timed_out' ] )
+            process.kill.assert_called_once( )
+            if platform == 'nt':
+                self.assertEqual( taskkill.call_args.args[ 0 ], [ 'taskkill', '/PID', '123', '/T', '/F' ] )
+            else:
+                platform_os.killpg.assert_called_once_with( 123, 9 )
+
+    def test_headers_guards_and_documentation( self ) -> None:
+        """Purpose: Keep repository headers and full public API documentation aligned with source."""
+        import ast
+        reference = ( ROOT / 'on-board/references/REFERENCE.md' ).read_text( encoding='utf-8' )
+        for path in sorted( ( ROOT / 'on-board/scripts' ).rglob( '*.py' ) ):
+            with self.subTest( file=path.name ):
+                source = path.read_text( encoding='utf-8' )
+                tree = ast.parse( source )
+                header = ast.get_docstring( tree )
+                for field in ( 'Assembly:                skittles', 'Filename:                ' + path.name, 'Author:                  Terry D. Eppler', 'Created:', 'Last Modified By:', 'Last Modified On:', '<copyright', '<summary>', 'Permission is hereby granted' ):
+                    self.assertIn( field, header )
+                self.assertIn( path.relative_to( ROOT / 'on-board' ).as_posix( ), reference )
+                for node in tree.body:
+                    if isinstance( node, ast.ClassDef ):
+                        self.assertIn( node.name, reference )
+                        methods = [ item for item in node.body if isinstance( item, ast.FunctionDef ) ]
+                    elif isinstance( node, ast.FunctionDef ):
+                        methods = [ node ]
+                    else:
+                        continue
+                    for method in methods:
+                        doc = ast.get_docstring( method )
+                        self.assertIn( 'Purpose:', doc )
+                        self.assertIn( 'Returns:', doc )
+                        self.assertIn( 'def ' + method.name + '(', reference )
+                        if method.name == 'throw_if':
+                            continue
+                        guarded = { item.args[ 1 ].id for item in ast.walk( method ) if isinstance( item, ast.Call ) and isinstance( item.func, ast.Name ) and item.func.id == 'throw_if' and len( item.args ) == 2 and isinstance( item.args[ 1 ], ast.Name ) }
+                        for item in ast.walk( method ):
+                            if isinstance( item, ast.If ) and isinstance( item.test, ast.UnaryOp ) and isinstance( item.test.op, ast.Not ) and isinstance( item.test.operand, ast.Call ):
+                                call = item.test.operand
+                                if isinstance( call.func, ast.Name ) and call.func.id == 'isinstance' and len( call.args ) == 2 and isinstance( call.args[ 0 ], ast.Name ) and isinstance( call.args[ 1 ], ast.Name ) and call.args[ 1 ].id == 'str':
+                                    self.assertNotIn( call.args[ 0 ].id, guarded )

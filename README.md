@@ -144,7 +144,7 @@ py -3.11 -m venv .venv
 & .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
 ```
 
-[GitHub Actions](.github/workflows/validate-skills.yml) runs offline checks on Python 3.11 and 3.13. The suite checks the inventory, links, syntax, example signatures, credential handling, selected workflows and import isolation. The [activation prompts](tests/activation.tsv) test whether the intended description ranks first by weighted word overlap. They also serve as manual host prompts. For a live evaluation, run each in a fresh session and record the selected bundle, operation and any missing inputs. Include ambiguous requests such as “What is the air quality?” and check that the agent asks for location and scope.
+[GitHub Actions](.github/workflows/validate-skills.yml) runs offline checks on Python 3.11 and 3.13. The suite checks inventory, links, syntax, example signatures, credential handling, tool contracts, provider results, resource cleanup, and import isolation. On-board tests enforce 100% statement coverage on Linux and Windows with Python 3.11 and 3.13; a separate Chromium job verifies real browser operations. The [activation prompts](tests/activation.tsv) test whether the intended description ranks first by weighted word overlap. They also serve as manual host prompts. For a live evaluation, run each in a fresh session and record the selected bundle, operation and any missing inputs. Include ambiguous requests such as “What is the air quality?” and check that the agent asks for location and scope.
 
 ## 🩺 Troubleshooting
 
@@ -707,10 +707,28 @@ ___
 
 [Skill guide](on-board/SKILL.md) · [Tool reference](on-board/references/REFERENCE.md) · [Dependencies](on-board/requirements.txt) · [Back to index](#skill-index)
 
-| Component | What it does | How it works |
+| Component | What it does | Functionality |
 | --- | --- | --- |
-| [onboard.py](on-board/scripts/onboard.py) | Expose callable entry points. | Import reusable tools without executing demonstrations or requiring main guards. |
-| [onboard_tools](on-board/scripts/tools/__init__.py) | Share execution across agent providers. | Use explicit tool contracts, selected capabilities, provider call/result adapters, and a bounded OpenAI workflow. |
+| [scripts/onboard.py](on-board/scripts/onboard.py) | Bundle-directory entry point and public exports. | execute_shell validates the required workspace with throw_if and delegates command execution; exports all application-facing classes. |
+| [scripts/onboard_tools/__init__.py](on-board/scripts/onboard_tools/__init__.py) | Unique application import namespace. | Exports OpenAIWorkflow, ToolSet, ProviderAdapter, HostedTools, ShellTools, BrowserTools, and Error without executing tools. |
+| [scripts/onboard_tools/config.py](on-board/scripts/onboard_tools/config.py) | Environment configuration. | Exposes OPENAI_API_KEY from the OS environment; HostedTools assigns it in its constructor. No credential arguments are added. |
+| [scripts/onboard_tools/errors.py](on-board/scripts/onboard_tools/errors.py) | Required-argument guards and contextual logging. | throw_if rejects missing/blank/empty required values; Error retains the original category across wrapping; Logger records module/class/method context without raw provider messages. |
+| [scripts/onboard_tools/hosted.py](on-board/scripts/onboard_tools/hosted.py) | Hosted search, indexing, interpretation, and artifacts. | Provides lazy client creation, web search with domain/location/context options, store creation, file upload/indexing, chunk search, hosted code interpretation, container-file downloads, and PNG generation. |
+| [scripts/onboard_tools/local.py](on-board/scripts/onboard_tools/local.py) | Local command and Python execution. | Runs executable argument lists without implicit shell expansion, selects workspace working directories, returns stdout/stderr/exit status, and handles Windows/POSIX timeout termination. |
+| [scripts/onboard_tools/browser.py](on-board/scripts/onboard_tools/browser.py) | Persistent browser control. | Opens/reuses Chromium; supports click, double-click, move, scroll, type, keypress, drag, wait, and viewport screenshots; releases resources after normal use or partial startup. |
+| [scripts/onboard_tools/registry.py](on-board/scripts/onboard_tools/registry.py) | Shared dispatch and cleanup. | Loads packaged contracts, binds all twelve tool operations, dispatches argument dictionaries, and closes browser/SDK resources even when browser cleanup fails. |
+| [scripts/onboard_tools/adapters.py](on-board/scripts/onboard_tools/adapters.py) | Four provider declaration/result adapters. | Formats OpenAI/Grok Responses, Claude Messages, and Gemini Interactions declarations; handles call IDs, JSON arguments, declared-tool restrictions, cached replay, native screenshot payloads, and correlated errors. |
+| [scripts/onboard_tools/workflow.py](on-board/scripts/onboard_tools/workflow.py) | Complete bounded OpenAI workflow. | Retains complete response history, dispatches requested calls, reports provider status or turn_limit, and closes owned resources in finally. |
+| [scripts/onboard_tools/contracts.json](on-board/scripts/onboard_tools/contracts.json) | Tool declaration contracts. | Defines the twelve tool names, descriptions, required fields, optional defaults, supported values, and parameter shapes used by adapters. |
+| [agents/openai.yaml](on-board/agents/openai.yaml) | Discovery metadata. | Provides the skill display name, short description, and example activation prompt. |
+| [requirements.txt](on-board/requirements.txt) | Runtime dependencies. | Installs the OpenAI SDK and Playwright; Chromium installation is separate. |
+| [SKILL.md](on-board/SKILL.md) | Agent workflow instructions. | Documents discovery, tool selection, execution, recovery, and application/runtime constraints. |
+| [references/REFERENCE.md](on-board/references/REFERENCE.md) | Complete application reference. | Documents installation, backend/provider differences, examples, every module and public interface, testing, and API sources. |
+| [LICENSE](on-board/LICENSE) | Standalone bundle licensing. | Includes the MIT license so the bundle remains independently distributable. |
+
+Required arguments use the established `throw_if()` guard. Numeric limits, supported actions, file boundaries, and provider protocol checks remain operation-specific. Python headers follow the repository's Assembly/Filename/Author/date, copyright, license, and summary format.
+
+All ten Python modules have **100% statement coverage** in the offline regression suite. Separate Chromium integration checks exercise a real browser. Coverage measures executed statements; live paid-provider requests require configured credentials and are not implied by this result.
 
 </details>
 

@@ -7,6 +7,8 @@
 - [Application examples](#application-examples)
 - [Provider continuation](#provider-continuation)
 - [Tool contracts](#tool-contracts)
+- [File functionality](#file-functionality)
+- [Validation and verification](#validation-and-verification)
 - [Public API](#public-api)
 - [Official API references](#official-api-references)
 
@@ -167,11 +169,84 @@ operations, required fields, and defaults. Optional fields are omitted to use Py
 defaults; do not send null where a schema expects a string, number, or boolean.
 OpenAI/Grok strict mode is explicitly disabled to preserve optional fields.
 
+## File functionality
+
+| File | Purpose | Complete functionality |
+| --- | --- | --- |
+| [scripts/onboard.py](../scripts/onboard.py) | Bundle-directory entry point and public exports. | execute_shell validates the required workspace with throw_if and delegates command execution; exports all application-facing classes. |
+| [scripts/onboard_tools/__init__.py](../scripts/onboard_tools/__init__.py) | Unique application import namespace. | Exports OpenAIWorkflow, ToolSet, ProviderAdapter, HostedTools, ShellTools, BrowserTools, and Error without executing tools. |
+| [scripts/onboard_tools/config.py](../scripts/onboard_tools/config.py) | Environment configuration. | Exposes OPENAI_API_KEY from the OS environment; HostedTools assigns it in its constructor. No credential arguments are added. |
+| [scripts/onboard_tools/errors.py](../scripts/onboard_tools/errors.py) | Required-argument guards and contextual logging. | throw_if rejects missing/blank/empty required values; Error retains the original category across wrapping; Logger records module/class/method context without raw provider messages. |
+| [scripts/onboard_tools/hosted.py](../scripts/onboard_tools/hosted.py) | Hosted search, indexing, interpretation, and artifacts. | Provides lazy client creation, web search with domain/location/context options, store creation, file upload/indexing, chunk search, hosted code interpretation, container-file downloads, and PNG generation. |
+| [scripts/onboard_tools/local.py](../scripts/onboard_tools/local.py) | Local command and Python execution. | Runs executable argument lists without implicit shell expansion, selects workspace working directories, returns stdout/stderr/exit status, and handles Windows/POSIX timeout termination. |
+| [scripts/onboard_tools/browser.py](../scripts/onboard_tools/browser.py) | Persistent browser control. | Opens/reuses Chromium; supports click, double-click, move, scroll, type, keypress, drag, wait, and viewport screenshots; releases resources after normal use or partial startup. |
+| [scripts/onboard_tools/registry.py](../scripts/onboard_tools/registry.py) | Shared dispatch and cleanup. | Loads packaged contracts, binds all twelve tool operations, dispatches argument dictionaries, and closes browser/SDK resources even when browser cleanup fails. |
+| [scripts/onboard_tools/adapters.py](../scripts/onboard_tools/adapters.py) | Four provider declaration/result adapters. | Formats OpenAI/Grok Responses, Claude Messages, and Gemini Interactions declarations; handles call IDs, JSON arguments, declared-tool restrictions, cached replay, native screenshot payloads, and correlated errors. |
+| [scripts/onboard_tools/workflow.py](../scripts/onboard_tools/workflow.py) | Complete bounded OpenAI workflow. | Retains complete response history, dispatches requested calls, reports provider status or turn_limit, and closes owned resources in finally. |
+| [scripts/onboard_tools/contracts.json](../scripts/onboard_tools/contracts.json) | Tool declaration contracts. | Defines the twelve tool names, descriptions, required fields, optional defaults, supported values, and parameter shapes used by adapters. |
+| [agents/openai.yaml](../agents/openai.yaml) | Discovery metadata. | Provides the skill display name, short description, and example activation prompt. |
+| [requirements.txt](../requirements.txt) | Runtime dependencies. | Installs the OpenAI SDK and Playwright; Chromium installation is separate. |
+| [SKILL.md](../SKILL.md) | Agent workflow instructions. | Documents discovery, tool selection, execution, recovery, and application/runtime constraints. |
+| [references/REFERENCE.md](../references/REFERENCE.md) | Complete application reference. | Documents installation, backend/provider differences, examples, every module and public interface, testing, and API sources. |
+| [LICENSE](../LICENSE) | Standalone bundle licensing. | Includes the MIT license so the bundle remains independently distributable. |
+
+## Validation and verification
+
+Use `throw_if` alone for required-value guards. It rejects None, whitespace-only strings,
+and empty lists, tuples, dictionaries, or sets; it preserves zero and False. It does not
+perform general type validation or convert values. Required typed application arguments
+are stored directly. Operation-specific numeric bounds, domain/action choices, workspace
+file boundaries, collection shapes, and decoded provider protocol structures retain their
+separate constraints. Do not add a repeated primitive isinstance/TypeError block after a
+required-value guard. Constructors remain exempt from throw_if validation.
+
+Python modules use the repository banner with Assembly, actual Filename, Author,
+Created/Last Modified fields, full copyright/license text, contact information, and a
+summary covering that file's functionality. Class and method docstrings document their
+actual attributes, arguments, defaults, return values, and errors.
+
+From the repository root, run:
+
+```powershell
+python -m pip install -r tests/requirements.txt
+python -B -m coverage run --source=on-board/scripts -m unittest discover -s tests -v
+python -m coverage report --fail-under=100
+```
+
+All ten On-board Python modules have 100% statement coverage. Tests exercise the package
+exports and bundle entry point, lazy credential/client setup, hosted request serialization,
+resource creation/index success and partial failure, retrieval and artifact handling,
+required-value guards, contextual logging failures, every browser action, navigation and
+startup failure, normal/error cleanup, subprocess exit codes and both timeout branches,
+all four provider adapters, malformed calls, replay protection, and complete/bounded
+OpenAI model-tool loops. Test fixtures use real SDK serialization and offline responses;
+this does not establish live service acceptance or every possible input combination.
+
+For a real browser integration check, install the runtime/browser and opt in:
+
+```powershell
+python -m pip install -r on-board/requirements.txt
+python -m playwright install chromium
+$env:ONBOARD_BROWSER_TESTS = '1'
+python -B -m unittest discover -s tests -p test_onboard_browser.py -v
+Remove-Item Env:ONBOARD_BROWSER_TESTS
+```
+
+The main CI matrix runs tests and the coverage gate on Python 3.11/3.13 on Linux and
+Windows. The separate browser job installs Chromium and executes actual navigation,
+typing, clicking, screenshot capture, and cleanup. The real-browser check is skipped in
+an offline environment unless explicitly enabled. The coverage suite exercises those
+browser operations against controlled Playwright substitutes without downloading a browser.
+
 ## Public API
 
-The source modules contain complete Google-style docstrings, including argument types, defaults, constraints, return values, and class attributes. The signatures below identify the public application interfaces.
+The following documentation covers every function, constructor, method, and class in the
+Python bundle. Tool argument schemas are also available in contracts.json. Exception
+handlers add module, class, and method context and omit raw provider error messages.
 
 ### scripts/onboard.py
+
+execute_shell validates the required workspace with throw_if and delegates command execution; exports all application-facing classes.
 
 ```python
 def execute_shell( workspace: str, command: List[ str ], timeout: int = 30 ) -> Dict[ str, Any ]:
@@ -179,59 +254,154 @@ def execute_shell( workspace: str, command: List[ str ], timeout: int = 30 ) -> 
 
 Execute an authorized local command.
 
-### scripts/onboard_tools/adapters.py
+Purpose:
+    Supply an importable entry point when running from the bundle directory.
 
-**ProviderAdapter**: Wire-format adapter for a caller-owned agent loop.
+Args:
+    workspace (str): Required working-directory root.
+    command (List[str]): Required executable and literal arguments.
+    timeout (int): Maximum seconds from 1 through 300; defaults to 30.
+
+Returns:
+    Dict[str, Any]: Exit code, stdout, stderr, timeout state, and working directory.
+
+Raises:
+    Error: If validation or process execution fails.
+
+### scripts/onboard_tools/__init__.py
+
+Exports OpenAIWorkflow, ToolSet, ProviderAdapter, HostedTools, ShellTools, BrowserTools, and Error without executing tools.
+
+### scripts/onboard_tools/config.py
+
+Exposes OPENAI_API_KEY from the OS environment; HostedTools assigns it in its constructor. No credential arguments are added.
+
+### scripts/onboard_tools/errors.py
+
+throw_if rejects missing/blank/empty required values; Error retains the original category across wrapping; Logger records module/class/method context without raw provider messages.
 
 ```python
-def __init__( self, tools: ToolSet, provider: str ) -> None:
+def throw_if( name: str, value: object ) -> None:
 ```
 
-Initialize provider state.
+Validate that a required argument has a usable value.
+
+Purpose:
+    Reject missing values before execution.
+
+Args:
+    name (str): Argument name.
+    value (object): Candidate argument.
+
+Returns:
+    None: Complete validation without changing the value.
+
+Raises:
+    ValueError: If the value is missing, blank, or an empty collection.
+
+#### Error
+
+Contextual operation failure.
+
+Purpose:
+    Retain the error category without exposing provider messages or credentials.
+
+Attributes:
+    module (str): Originating module.
+    cause (str): Originating class.
+    method (str): Originating method signature.
+    category (str): Original exception class name.
 
 ```python
-def declarations( self, names: List[ str ] ) -> List[ Dict[ str, Any ] ]:
+def __init__( self, error: Exception ) -> None:
 ```
 
-Declare selected tools.
+Initialize an error.
 
-```python
-def execute( self, call: Dict[ str, Any ] ) -> List[ Dict[ str, Any ] ]:
-```
+Purpose:
+    Store exception classification without copying raw request details.
 
-Execute one complete provider call.
+Args:
+    error (Exception): Original failure.
 
-### scripts/onboard_tools/browser.py
+Returns:
+    None: Initialize exception state.
 
-**BrowserTools**: Persistent browser control.
+#### Logger
+
+Application-controlled error logger.
+
+Purpose:
+    Emit operation context without installing handlers or logging input data.
+
+Attributes:
+    logger (logging.Logger): Named application logger.
 
 ```python
 def __init__( self ) -> None:
 ```
 
-Initialize browser state.
+Initialize logging.
+
+Purpose:
+    Reuse the application's logging configuration.
+
+Returns:
+    None: Initialize the logger reference.
 
 ```python
-def open( self, url: str, headless: bool = True, timeout: int = 30 ) -> Dict[ str, Any ]:
+def write( self, exception: Error ) -> None:
 ```
 
-Open or navigate the browser.
+Log an operation failure.
 
-```python
-def act( self, action: str, x: int = 0, y: int = 0, text: str = '', button: str = 'left', scroll_x: int = 0, scroll_y: int = 0, keys: Optional[ List[ str ] ] = None, path: Optional[ List[ List[ int ] ] ] = None, seconds: float = 1.0 ) -> Dict[ str, Any ]:
-```
+Purpose:
+    Record only nonsecret exception context.
 
-Perform a browser action.
+Args:
+    exception (Error): Contextual failure.
 
-```python
-def close( self ) -> Dict[ str, Any ]:
-```
+Returns:
+    None: Emit a log record.
 
-Close the browser.
+Raises:
+    Error: If the logger cannot record the operation context.
 
 ### scripts/onboard_tools/hosted.py
 
-**HostedTools**: OpenAI-hosted tool backends.
+Provides lazy client creation, web search with domain/location/context options, store creation, file upload/indexing, chunk search, hosted code interpretation, container-file downloads, and PNG generation.
+
+#### HostedTools
+
+OpenAI-hosted tool backends.
+
+Purpose:
+    Execute hosted operations independently of the calling agent provider.
+
+Attributes:
+    workspace (Path): Local file boundary for uploads and generated artifacts.
+    api_key (str): OpenAI credential obtained through config.py.
+    client (Optional[OpenAI]): Lazily constructed SDK client.
+    request (Dict[str, Any]): Latest provider request.
+    response (Any): Latest typed SDK response.
+    query (str): Search question or interpreter task.
+    model (str): Explicitly selected model identifier.
+    domains (List[str]): Web-search domain restrictions.
+    city (str): Optional approximate search location.
+    country (str): Optional two-letter search country.
+    context_size (str): Web-search context size.
+    store_name (str): Vector-store display name.
+    vector_store_id (str): Existing vector store to query or index.
+    file_path (Path): Local upload or output path.
+    file_id (str): Uploaded or container file identifier.
+    container_id (str): Code-interpreter container identifier.
+    max_results (int): File-search result limit.
+    prompt (str): Image-generation instruction.
+    size (str): Image dimensions.
+    background (str): Image background choice.
+    tool (Dict[str, Any]): Hosted tool configuration.
+    upload (Optional[BinaryIO]): Open upload stream during indexing.
+    image_bytes (bytes): Decoded image data before writing a new file.
 
 ```python
 def __init__( self, workspace: str = '.' ) -> None:
@@ -239,11 +409,29 @@ def __init__( self, workspace: str = '.' ) -> None:
 
 Initialize hosted state.
 
+Purpose:
+    Read configuration without constructing a client or contacting a service.
+
+Args:
+    workspace (str): Root for local file operations; defaults to the current directory.
+
+Returns:
+    None: Initialize instance members.
+
 ```python
 def create_client( self ) -> OpenAI:
 ```
 
 Create the SDK client.
+
+Purpose:
+    Initialize the configured client once with bounded transport timeouts.
+
+Returns:
+    OpenAI: Reusable OpenAI client.
+
+Raises:
+    Error: If validation, provider execution, or local file handling fails.
 
 ```python
 def search_web( self, query: str, model: str, domains: Optional[ List[ str ] ] = None, city: str = '', country: str = '', context_size: str = 'medium' ) -> Dict[ str, Any ]:
@@ -251,11 +439,40 @@ def search_web( self, query: str, model: str, domains: Optional[ List[ str ] ] =
 
 Search the web.
 
+Purpose:
+    Return generated text and complete source/citation records from OpenAI web search.
+
+Args:
+    query (str): Required nonblank search question.
+    model (str): Required Responses model supporting web search.
+    domains (Optional[List[str]]): Up to 100 domain names; None omits filtering.
+    city (str): Optional approximate city; defaults to an empty string.
+    country (str): Optional uppercase two-letter country code.
+    context_size (str): low, medium, or high; defaults to medium.
+
+Returns:
+    Dict[str, Any]: text plus the full JSON-compatible response under response.
+
+Raises:
+    Error: If validation, provider execution, or local file handling fails.
+
 ```python
 def create_store( self, name: str ) -> Dict[ str, Any ]:
 ```
 
 Create a file-search store.
+
+Purpose:
+    Create one named vector store without uploading sample content.
+
+Args:
+    name (str): Required nonblank vector-store display name.
+
+Returns:
+    Dict[str, Any]: Created vector-store metadata.
+
+Raises:
+    Error: If validation, provider execution, or local file handling fails.
 
 ```python
 def index_file( self, path: str, vector_store_id: str ) -> Dict[ str, Any ]:
@@ -263,11 +480,40 @@ def index_file( self, path: str, vector_store_id: str ) -> Dict[ str, Any ]:
 
 Index an existing local file.
 
+Purpose:
+    Upload a file within the workspace and attach it to an existing vector store.
+
+Args:
+    path (str): Required workspace-relative file path.
+    vector_store_id (str): Required existing OpenAI vector-store ID.
+
+Returns:
+    Dict[str, Any]: file_id, vector_store_id, completed, and index metadata on success.
+        If indexing fails after upload, return completed=False and a safe error message
+        while retaining resource IDs for inspection and retry.
+
+Raises:
+    Error: If validation, provider execution, or local file handling fails.
+
 ```python
 def search_files( self, query: str, vector_store_id: str, max_results: int = 3 ) -> Dict[ str, Any ]:
 ```
 
 Search indexed files.
+
+Purpose:
+    Retrieve actual matching file chunks without starting a second agent.
+
+Args:
+    query (str): Required nonblank search text.
+    vector_store_id (str): Required existing vector-store ID.
+    max_results (int): Integer from 1 through 50; defaults to 3.
+
+Returns:
+    Dict[str, Any]: Search matches, scores, file IDs, and content.
+
+Raises:
+    Error: If validation, provider execution, or local file handling fails.
 
 ```python
 def interpret( self, task: str, model: str ) -> Dict[ str, Any ]:
@@ -275,11 +521,38 @@ def interpret( self, task: str, model: str ) -> Dict[ str, Any ]:
 
 Run hosted code interpretation.
 
+Purpose:
+    Execute a task through OpenAI Code Interpreter and retain code, logs, and file citations.
+
+Args:
+    task (str): Required task for the interpreter.
+    model (str): Required Responses model supporting Code Interpreter.
+
+Returns:
+    Dict[str, Any]: Generated text and full response including container/file identifiers.
+
+Raises:
+    Error: If validation, provider execution, or local file handling fails.
+
 ```python
 def download_file( self, container_id: str, file_id: str, path: str ) -> Dict[ str, Any ]:
 ```
 
 Download an interpreter artifact.
+
+Purpose:
+    Save an explicitly selected container file without replacing an existing local file.
+
+Args:
+    container_id (str): Required container ID returned by Code Interpreter.
+    file_id (str): Required container file ID.
+    path (str): Required output path within the workspace.
+
+Returns:
+    Dict[str, Any]: Absolute saved path and byte count.
+
+Raises:
+    Error: If validation, provider execution, or local file handling fails.
 
 ```python
 def generate_image( self, prompt: str, model: str, path: str, size: str = '1024x1024', background: str = 'auto' ) -> Dict[ str, Any ]:
@@ -287,9 +560,42 @@ def generate_image( self, prompt: str, model: str, path: str, size: str = '1024x
 
 Generate and save an image.
 
+Purpose:
+    Use an OpenAI GPT Image model and save one PNG inside the workspace.
+
+Args:
+    prompt (str): Required image-generation instruction.
+    model (str): Required GPT Image model supporting PNG output.
+    path (str): Required new PNG output path inside the workspace.
+    size (str): auto, 1024x1024, 1536x1024, or 1024x1536.
+    background (str): auto, opaque, or transparent.
+
+Returns:
+    Dict[str, Any]: Saved path, MIME type, byte count, and model.
+
+Raises:
+    Error: If validation, provider execution, or local file handling fails.
+
 ### scripts/onboard_tools/local.py
 
-**ShellTools**: Local command execution.
+Runs executable argument lists without implicit shell expansion, selects workspace working directories, returns stdout/stderr/exit status, and handles Windows/POSIX timeout termination.
+
+#### ShellTools
+
+Local command execution.
+
+Purpose:
+    Run authorized commands with bounded duration and an explicit working directory.
+
+Attributes:
+    workspace (Path): Root for selecting working directories.
+    command (List[str]): Program and literal arguments; shell expansion is disabled.
+    directory (Path): Resolved working directory.
+    timeout (int): Maximum execution duration in seconds.
+    code (str): Python source for the local Python interpreter.
+    process (Any): Most recent subprocess handle.
+    stdout (str): Captured standard output.
+    stderr (str): Captured standard error.
 
 ```python
 def __init__( self, workspace: str = '.' ) -> None:
@@ -297,11 +603,34 @@ def __init__( self, workspace: str = '.' ) -> None:
 
 Initialize local execution state.
 
+Purpose:
+    Store the workspace without executing commands.
+
+Args:
+    workspace (str): Root for working directories; defaults to the current directory.
+
+Returns:
+    None: Initialize instance state.
+
 ```python
 def execute( self, command: List[ str ], directory: str = '.', timeout: int = 30 ) -> Dict[ str, Any ]:
 ```
 
 Execute a local command.
+
+Purpose:
+    Capture stdout and stderr, preserve nonzero exit codes, and terminate the process tree after a timeout.
+
+Args:
+    command (List[str]): Required executable and arguments; no implicit shell.
+    directory (str): Working directory inside the workspace; defaults to its root.
+    timeout (int): Integer duration from 1 through 300 seconds; defaults to 30.
+
+Returns:
+    Dict[str, Any]: exit_code, stdout, stderr, timed_out, and working_directory.
+
+Raises:
+    Error: If argument constraints, process startup, execution, or timeout cleanup fail.
 
 ```python
 def execute_python( self, code: str, directory: str = '.', timeout: int = 30 ) -> Dict[ str, Any ]:
@@ -309,9 +638,142 @@ def execute_python( self, code: str, directory: str = '.', timeout: int = 30 ) -
 
 Execute Python locally.
 
+Purpose:
+    Use this application interpreter in a fresh isolated process, without invoking a hosted model.
+
+Args:
+    code (str): Required nonblank Python source.
+    directory (str): Workspace-relative working directory.
+    timeout (int): Integer duration from 1 through 300 seconds; defaults to 30.
+
+Returns:
+    Dict[str, Any]: The command execution result.
+
+Raises:
+    Error: If argument constraints, process startup, execution, or timeout cleanup fail.
+
+### scripts/onboard_tools/browser.py
+
+Opens/reuses Chromium; supports click, double-click, move, scroll, type, keypress, drag, wait, and viewport screenshots; releases resources after normal use or partial startup.
+
+#### BrowserTools
+
+Persistent browser control.
+
+Purpose:
+    Reuse a single Chromium page and close it explicitly after each workflow.
+
+Attributes:
+    playwright (Any): Playwright runtime or None before opening.
+    browser (Any): Chromium browser or None before opening.
+    page (Any): Current page or None before opening.
+    url (str): Requested navigation URL.
+    headless (bool): Whether Chromium runs without a visible window.
+    timeout (int): Navigation duration in seconds.
+    action (str): Selected browser action.
+    x (int): Horizontal viewport coordinate.
+    y (int): Vertical viewport coordinate.
+    scroll_x (int): Horizontal scroll distance.
+    scroll_y (int): Vertical scroll distance.
+    text (str): Text to type.
+    button (str): Selected mouse button.
+    keys (List[str]): Playwright keyboard key names.
+    path (List[List[int]]): Drag coordinates.
+    seconds (float): Bounded wait duration.
+
+```python
+def __init__( self ) -> None:
+```
+
+Initialize browser state.
+
+Purpose:
+    Defer starting Playwright and Chromium until open is called.
+
+Returns:
+    None: Initialize instance members.
+
+```python
+def open( self, url: str, headless: bool = True, timeout: int = 30 ) -> Dict[ str, Any ]:
+```
+
+Open or navigate the browser.
+
+Purpose:
+    Open Chromium on demand and navigate to an explicitly requested HTTP or HTTPS URL.
+
+Args:
+    url (str): Required absolute HTTP(S) URL without user information.
+    headless (bool): Whether the initial browser is headless; defaults to True.
+    timeout (int): Navigation duration from 1 through 120 seconds; defaults to 30.
+
+Returns:
+    Dict[str, Any]: Final URL, title, and viewport dimensions.
+
+Raises:
+    Error: If navigation, action constraints, browser startup, or resource cleanup fail.
+
+```python
+def act( self, action: str, x: int = 0, y: int = 0, text: str = '', button: str = 'left', scroll_x: int = 0, scroll_y: int = 0, keys: Optional[ List[ str ] ] = None, path: Optional[ List[ List[ int ] ] ] = None, seconds: float = 1.0 ) -> Dict[ str, Any ]:
+```
+
+Perform a browser action.
+
+Purpose:
+    Run a validated action and return metadata or a base64 PNG screenshot.
+
+Args:
+    action (str): click, double_click, move, scroll, type, keypress, drag, wait, or screenshot.
+    x (int): Nonnegative viewport X for pointer actions.
+    y (int): Nonnegative viewport Y for pointer actions.
+    text (str): Text for type; defaults to an empty string.
+    button (str): left, middle, or right; defaults to left.
+    scroll_x (int): Horizontal wheel distance; defaults to 0.
+    scroll_y (int): Vertical wheel distance; defaults to 0.
+    keys (Optional[List[str]]): Playwright key names for keypress.
+    path (Optional[List[List[int]]]): At least two [x,y] points for drag.
+    seconds (float): Finite wait duration from 0 through 10; defaults to 1.0.
+
+Returns:
+    Dict[str, Any]: Action and URL; screenshots additionally contain mime_type and image_base64.
+
+Raises:
+    Error: If navigation, action constraints, browser startup, or resource cleanup fail.
+
+```python
+def close( self ) -> Dict[ str, Any ]:
+```
+
+Close the browser.
+
+Purpose:
+    Release Chromium and Playwright even if closing the browser fails.
+
+Returns:
+    Dict[str, Any]: Confirmation that browser resources were released.
+
+Raises:
+    Error: If navigation, action constraints, browser startup, or resource cleanup fail.
+
 ### scripts/onboard_tools/registry.py
 
-**ToolSet**: Application-owned tool execution context.
+Loads packaged contracts, binds all twelve tool operations, dispatches argument dictionaries, and closes browser/SDK resources even when browser cleanup fails.
+
+#### ToolSet
+
+Application-owned tool execution context.
+
+Purpose:
+    Retain hosted, local, and browser state under one explicit dispatch table.
+
+Attributes:
+    hosted (HostedTools): OpenAI hosted backends.
+    shell (ShellTools): Local subprocess operations.
+    browser (BrowserTools): Persistent local browser.
+    contracts (Dict[str, Any]): Packaged function descriptions and JSON schemas.
+    operations (Dict[str, Callable]): Explicitly permitted callable implementations.
+    name (str): Current tool name.
+    arguments (Dict[str, Any]): Current tool arguments.
 
 ```python
 def __init__( self, workspace: str = '.' ) -> None:
@@ -319,11 +781,33 @@ def __init__( self, workspace: str = '.' ) -> None:
 
 Initialize a tool context.
 
+Purpose:
+    Load contracts and instantiate backends without executing tools or requests.
+
+Args:
+    workspace (str): Local file and working-directory root; defaults to current directory.
+
+Returns:
+    None: Initialize tool state.
+
 ```python
 def execute( self, name: str, arguments: Dict[ str, Any ] ) -> Dict[ str, Any ]:
 ```
 
 Execute a named tool.
+
+Purpose:
+    Dispatch only registered operations; each operation validates its public arguments.
+
+Args:
+    name (str): Required registered tool name.
+    arguments (Dict[str, Any]): Required keyword mapping; an empty mapping is valid for browser_close.
+
+Returns:
+    Dict[str, Any]: Operation result.
+
+Raises:
+    Error: If operation lookup, dispatch arguments, tool execution, or resource cleanup fail.
 
 ```python
 def close( self ) -> Dict[ str, Any ]:
@@ -331,9 +815,110 @@ def close( self ) -> Dict[ str, Any ]:
 
 Close tool resources.
 
+Purpose:
+    Release browser and SDK resources when the owning workflow ends.
+
+Returns:
+    Dict[str, Any]: Confirmation of cleanup.
+
+Raises:
+    Error: If operation lookup, dispatch arguments, tool execution, or resource cleanup fail.
+
+### scripts/onboard_tools/adapters.py
+
+Formats OpenAI/Grok Responses, Claude Messages, and Gemini Interactions declarations; handles call IDs, JSON arguments, declared-tool restrictions, cached replay, native screenshot payloads, and correlated errors.
+
+#### ProviderAdapter
+
+Wire-format adapter for a caller-owned agent loop.
+
+Purpose:
+    Expose selected tools, execute complete calls, and preserve provider call IDs.
+
+Attributes:
+    tools (ToolSet): Application-owned execution context.
+    provider (str): openai, grok, claude, or gemini.
+    names (List[str]): Tools explicitly exposed to this adapter.
+    call (Dict[str, Any]): Most recent complete wire-format call.
+    call_id (str): Provider call correlation identifier.
+    name (str): Requested function name.
+    arguments (Dict[str, Any]): Decoded function arguments.
+    result (Dict[str, Any]): Latest shared-tool result.
+    completed (Dict[str, Any]): Cached results and argument fingerprints by call ID.
+
+```python
+def __init__( self, tools: ToolSet, provider: str ) -> None:
+```
+
+Initialize provider state.
+
+Purpose:
+    Store the application context without constructing provider clients.
+
+Args:
+    tools (ToolSet): Existing shared execution context.
+    provider (str): openai, grok, claude, or gemini; selects documented API format.
+
+Returns:
+    None: Initialize adapter state.
+
+```python
+def declarations( self, names: List[ str ] ) -> List[ Dict[ str, Any ] ]:
+```
+
+Declare selected tools.
+
+Purpose:
+    Build the provider wire format and restrict dispatch to the explicitly selected names.
+
+Args:
+    names (List[str]): Required nonempty list of registered tool names; omit capabilities not authorized for the workflow.
+
+Returns:
+    List[Dict[str, Any]]: Native function declarations for the selected provider API.
+
+Raises:
+    Error: If declarations, call structure, correlation IDs, JSON decoding, or result formatting fail.
+
+```python
+def execute( self, call: Dict[ str, Any ] ) -> List[ Dict[ str, Any ] ]:
+```
+
+Execute one complete provider call.
+
+Purpose:
+    Decode arguments, enforce exposed tools, execute once per call ID, and format the result.
+
+Args:
+    call (Dict[str, Any]): Complete JSON-compatible function_call item, Claude tool_use block, or Gemini function_call step; convert typed SDK items with model_dump(mode="json").
+
+Returns:
+    List[Dict[str, Any]]: Provider result items; append all items to the appropriate follow-up input.
+
+Raises:
+    Error: If declarations, call structure, correlation IDs, JSON decoding, or result formatting fail.
+
 ### scripts/onboard_tools/workflow.py
 
-**OpenAIWorkflow**: Bounded OpenAI Responses tool loop.
+Retains complete response history, dispatches requested calls, reports provider status or turn_limit, and closes owned resources in finally.
+
+#### OpenAIWorkflow
+
+Bounded OpenAI Responses tool loop.
+
+Purpose:
+    Run explicitly selected tools and retain full model output between turns.
+
+Attributes:
+    tools (ToolSet): Owned tool execution context.
+    adapter (ProviderAdapter): OpenAI declaration and result adapter.
+    task (str): User task.
+    model (str): Caller-selected OpenAI model.
+    names (List[str]): Explicit tool exposure list.
+    max_turns (int): Maximum model requests.
+    history (List[Dict[str, Any]]): Full response output and correlated tool results.
+    request (Dict[str, Any]): Current Responses API request.
+    response (Any): Latest typed SDK response.
 
 ```python
 def __init__( self, workspace: str = '.' ) -> None:
@@ -341,11 +926,36 @@ def __init__( self, workspace: str = '.' ) -> None:
 
 Initialize a workflow.
 
+Purpose:
+    Create local state without executing a model request or tool.
+
+Args:
+    workspace (str): Local workspace; defaults to current directory.
+
+Returns:
+    None: Initialize workflow members.
+
 ```python
 def run( self, task: str, model: str, names: List[ str ], max_turns: int = 8 ) -> Dict[ str, Any ]:
 ```
 
 Run the tool workflow.
+
+Purpose:
+    Preserve complete response items, process every function call, and close owned resources.
+
+Args:
+    task (str): Required nonblank task.
+    model (str): Required Responses model supporting function calling.
+    names (List[str]): Required explicit list of tools available to this task.
+    max_turns (int): Maximum model requests from 1 through 32; defaults to 8.
+
+Returns:
+    Dict[str, Any]: text, status, complete response, and turns. Return status=turn_limit
+        and empty text if the model requests further calls after max_turns requests.
+
+Raises:
+    Error: If required arguments, turn limits, model requests, dispatch, or resource cleanup fail.
 
 ## Official API references
 
