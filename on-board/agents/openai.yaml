@@ -1,4 +1,4 @@
 interface:
   display_name: "On-board"
   short_description: "Custom application tools across agent providers"
-  default_prompt: "Use $on-board to equip my application with selected custom tools for its agent provider."
+  default_prompt: "Use $on-board to equip the application with selected custom tools for its agent provider."

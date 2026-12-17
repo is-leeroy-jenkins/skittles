@@ -126,13 +126,14 @@ class HostedTools( ):
 			return self.client
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.hosted'
+			exception.module = 'tools.hosted'
 			exception.cause = 'HostedTools'
 			exception.method = 'create_client( self ) -> OpenAI'
 			Logger( ).write( exception )
 			raise exception from None
 
-	def search_web( self, query: str, model: str, domains: Optional[ List[ str ] ] = None, city: str = '', country: str = '', context_size: str = 'medium' ) -> Dict[ str, Any ]:
+	def search_web( self, query: str, model: str, domains: Optional[ List[ str ] ]=None,
+		city: str='', country: str='', context_size: str='medium' ) -> Dict[ str, Any ]:
 		"""Search the web.
 
 		Purpose:
@@ -188,7 +189,7 @@ class HostedTools( ):
 			return { 'text': self.response.output_text, 'response': self.response.model_dump( mode='json' ) }
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.hosted'
+			exception.module = 'tools.hosted'
 			exception.cause = 'HostedTools'
 			exception.method = "search_web( self, query: str, model: str, domains: Optional[ List[ str ] ] = None, city: str = '', country: str = '', context_size: str = 'medium' ) -> Dict[ str, Any ]"
 			Logger( ).write( exception )
@@ -218,7 +219,7 @@ class HostedTools( ):
 			return self.response.model_dump( mode='json' )
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.hosted'
+			exception.module = 'tools.hosted'
 			exception.cause = 'HostedTools'
 			exception.method = 'create_store( self, name: str ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
@@ -259,7 +260,7 @@ class HostedTools( ):
 				return { 'file_id': self.file_id, 'vector_store_id': self.vector_store_id, 'completed': False, 'error': 'File uploaded; indexing failed or could not be confirmed. Inspect this file ID before retrying.' }
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.hosted'
+			exception.module = 'tools.hosted'
 			exception.cause = 'HostedTools'
 			exception.method = 'index_file( self, path: str, vector_store_id: str ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
@@ -296,7 +297,7 @@ class HostedTools( ):
 			return self.response.model_dump( mode='json' )
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.hosted'
+			exception.module = 'tools.hosted'
 			exception.cause = 'HostedTools'
 			exception.method = 'search_files( self, query: str, vector_store_id: str, max_results: int = 3 ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
@@ -331,7 +332,7 @@ class HostedTools( ):
 			return { 'text': self.response.output_text, 'response': self.response.model_dump( mode='json' ) }
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.hosted'
+			exception.module = 'tools.hosted'
 			exception.cause = 'HostedTools'
 			exception.method = 'interpret( self, task: str, model: str ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
@@ -372,7 +373,7 @@ class HostedTools( ):
 			return { 'path': str( self.file_path ), 'bytes': self.file_path.stat( ).st_size }
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.hosted'
+			exception.module = 'tools.hosted'
 			exception.cause = 'HostedTools'
 			exception.method = 'download_file( self, container_id: str, file_id: str, path: str ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
@@ -422,7 +423,7 @@ class HostedTools( ):
 			return { 'path': str( self.file_path ), 'mime_type': 'image/png', 'bytes': self.file_path.stat( ).st_size, 'model': self.model }
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.hosted'
+			exception.module = 'tools.hosted'
 			exception.cause = 'HostedTools'
 			exception.method = "generate_image( self, prompt: str, model: str, path: str, size: str = '1024x1024', background: str = 'auto' ) -> Dict[ str, Any ]"
 			Logger( ).write( exception )

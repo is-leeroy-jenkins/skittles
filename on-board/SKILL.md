@@ -11,13 +11,13 @@ Use reusable tools without starting a separate agent for each operation. Read
 ## Tools
 
 - [scripts/onboard.py](scripts/onboard.py): Bundle-directory entry point and public exports.
-- [onboard_tools](scripts/onboard_tools/__init__.py): Uniquely named importable package.
-- [contracts.json](scripts/onboard_tools/contracts.json): Names, arguments, descriptions, and defaults.
-- [hosted.py](scripts/onboard_tools/hosted.py): OpenAI web search, vector stores, indexing, retrieval, hosted interpretation, artifact downloads, and PNG generation.
-- [local.py](scripts/onboard_tools/local.py): Local executable and Python execution.
-- [browser.py](scripts/onboard_tools/browser.py): Persistent Chromium navigation, screenshots, clicking, typing, scrolling, keys, dragging, waiting, and cleanup.
-- [adapters.py](scripts/onboard_tools/adapters.py): OpenAI/Grok Responses, Claude Messages, and Gemini Interactions declarations and results.
-- [workflow.py](scripts/onboard_tools/workflow.py): Complete bounded OpenAI tool loop.
+- [onboard_tools](scripts/tools/__init__.py): Uniquely named importable package.
+- [contracts.json](scripts/tools/contracts.json): Names, arguments, descriptions, and defaults.
+- [hosted.py](scripts/tools/hosted.py): OpenAI web search, vector stores, indexing, retrieval, hosted interpretation, artifact downloads, and PNG generation.
+- [local.py](scripts/tools/local.py): Local executable and Python execution.
+- [browser.py](scripts/tools/browser.py): Persistent Chromium navigation, screenshots, clicking, typing, scrolling, keys, dragging, waiting, and cleanup.
+- [adapters.py](scripts/tools/providers.py): OpenAI/Grok Responses, Claude Messages, and Gemini Interactions declarations and results.
+- [workflow.py](scripts/tools/workflow.py): Complete bounded OpenAI tool loop.
 
 ## Execution
 

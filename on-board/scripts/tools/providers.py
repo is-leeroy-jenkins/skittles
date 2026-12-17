@@ -13,7 +13,7 @@ from .registry import ToolSet
 from .errors import Error, Logger, throw_if
 
 
-class ProviderAdapter( ):
+class Provider( ):
 	"""Wire-format adapter for a caller-owned agent loop.
 
 	Purpose:
@@ -80,7 +80,9 @@ class ProviderAdapter( ):
 		"""
 		try:
 			throw_if( 'names', names )
-			if not isinstance( names, list ) or any( not isinstance( name, str ) or name not in self.tools.contracts for name in names ):
+			if not isinstance( names, list ) or any(
+					not isinstance( name, str ) or name not in self.tools.contracts for name in
+					names ):
 				raise ValueError( 'names must contain registered tool names.' )
 			if self.provider not in ('openai', 'grok', 'claude', 'gemini'):
 				raise ValueError( 'Unsupported provider API.' )
@@ -89,7 +91,9 @@ class ProviderAdapter( ):
 			for name in self.names:
 				contract = copy.deepcopy( self.tools.contracts[ name ] )
 				if self.provider == 'claude':
-					declarations.append( { 'name': contract[ 'name' ], 'description': contract[ 'description' ], 'input_schema': contract[ 'parameters' ] } )
+					declarations.append(
+						{ 'name': contract[ 'name' ], 'description': contract[ 'description' ],
+							'input_schema': contract[ 'parameters' ] } )
 				else:
 					contract[ 'type' ] = 'function'
 					if self.provider in ('openai', 'grok'):
@@ -98,7 +102,7 @@ class ProviderAdapter( ):
 			return declarations
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.adapters'
+			exception.module = 'tools.adapters'
 			exception.cause = 'ProviderAdapter'
 			exception.method = 'declarations( self, names: List[ str ] ) -> List[ Dict[ str, Any ] ]'
 			Logger( ).write( exception )
@@ -111,10 +115,12 @@ class ProviderAdapter( ):
 		    Decode arguments, enforce exposed tools, execute once per call ID, and format the result.
 
 		Args:
-		    call (Dict[str, Any]): Complete JSON-compatible function_call item, Claude tool_use block, or Gemini function_call step; convert typed SDK items with model_dump(mode="json").
+		    call (Dict[str, Any]): Complete JSON-compatible function_call item,
+		        Claude tool_use block, or Gemini function_call step; convert typed SDK items
+		        with model_dump(mode="json").
 
 		Returns:
-		    List[Dict[str, Any]]: Provider result items; append all items to the appropriate follow-up input.
+		    List[Dict[str, Any]]: Provider result items; append all items to the appropriate \input.
 
 		Raises:
 		    Error: If validation, provider execution, or local file handling fails.
@@ -128,53 +134,75 @@ class ProviderAdapter( ):
 			if self.call.get( 'type' ) != expected:
 				raise ValueError( 'Expected a complete provider function call.' )
 			self.name = self.call.get( 'name' )
-			self.call_id = self.call.get( 'call_id' ) if self.provider in ('openai', 'grok') else self.call.get( 'id' )
+			self.call_id = self.call.get( 'call_id' ) if self.provider in ('openai',
+				'grok') else self.call.get( 'id' )
 			throw_if( 'name', self.name )
 			throw_if( 'call_id', self.call_id )
-			if not isinstance( self.name, str ) or self.name not in self.names or not isinstance( self.call_id, str ):
-				raise ValueError( 'Call must identify an explicitly exposed tool and a string call ID.' )
-			raw = self.call.get( 'input' ) if self.provider == 'claude' else self.call.get( 'arguments' )
+			if not isinstance( self.name, str ) or self.name not in self.names or not isinstance(
+					self.call_id, str ):
+				raise ValueError(
+					'Call must identify an explicitly exposed tool and a string call ID.' )
+			raw = self.call.get( 'input' ) if self.provider == 'claude' else self.call.get(
+				'arguments' )
 			self.arguments = json.loads( raw ) if isinstance( raw, str ) else raw
 			if not isinstance( self.arguments, dict ):
 				raise ValueError( 'Function arguments must decode to an object.' )
-			fingerprint = json.dumps( [ self.name, self.arguments ], sort_keys=True, allow_nan=False )
+			fingerprint = json.dumps( [ self.name, self.arguments ], sort_keys=True,
+				allow_nan=False )
 			if self.call_id in self.completed:
 				if self.completed[ self.call_id ][ 'fingerprint' ] != fingerprint:
-					raise ValueError( 'A completed call ID cannot be reused for different arguments.' )
+					raise ValueError(
+						'A completed call ID cannot be reused for different arguments.' )
 				return copy.deepcopy( self.completed[ self.call_id ][ 'items' ] )
 			try:
 				self.result = self.tools.execute( self.name, self.arguments )
 			except Error as failure:
-				self.result = { 'error': { 'category': failure.category, 'method': failure.method, 'message': 'Operation failed. Check the documented arguments, configured credentials, permissions, and backend availability before retrying.' } }
-			metadata = { key: value for key, value in self.result.items( ) if key != 'image_base64' }
+				self.result = { 'error': { 'category': failure.category, 'method': failure.method,
+					'message': 'Operation failed. Check the documented arguments, configured '
+					           'credentials, permissions, and backend availability before '
+					           'retrying.' } }
+			metadata = { key: value for key, value in self.result.items( ) if
+				key != 'image_base64' }
 			text = json.dumps( metadata, ensure_ascii=False, allow_nan=False )
 			image = self.result.get( 'image_base64', '' )
 			items = [ ]
 			if self.provider == 'claude':
 				content = [ { 'type': 'text', 'text': text } ]
 				if image:
-					content.append( { 'type': 'image', 'source': { 'type': 'base64', 'media_type': 'image/png', 'data': image } } )
-				items = [ { 'type': 'tool_result', 'tool_use_id': self.call_id, 'content': content, 'is_error': 'error' in self.result } ]
+					content.append( { 'type': 'image',
+						'source': { 'type': 'base64', 'media_type': 'image/png', 'data': image }
+					} )
+				items = [ { 'type': 'tool_result', 'tool_use_id': self.call_id, 'content': content,
+					'is_error': 'error' in self.result } ]
 			elif self.provider == 'gemini':
 				content = [ { 'type': 'text', 'text': text } ]
 				if image:
 					content.append( { 'type': 'image', 'mime_type': 'image/png', 'data': image } )
-				items = [ { 'type': 'function_result', 'name': self.name, 'call_id': self.call_id, 'result': content } ]
+				items = [ { 'type': 'function_result', 'name': self.name, 'call_id': self.call_id,
+					'result': content } ]
 			elif self.provider == 'openai':
 				output = text
 				if image:
-					output = [ { 'type': 'input_text', 'text': text }, { 'type': 'input_image', 'image_url': 'data:image/png;base64,' + image } ]
-				items = [ { 'type': 'function_call_output', 'call_id': self.call_id, 'output': output } ]
+					output = [ { 'type': 'input_text', 'text': text },
+						{ 'type': 'input_image', 'image_url': 'data:image/png;base64,' + image } ]
+				items = [
+					{ 'type': 'function_call_output', 'call_id': self.call_id, 'output': output } ]
 			else:
-				items = [ { 'type': 'function_call_output', 'call_id': self.call_id, 'output': text } ]
+				items = [
+					{ 'type': 'function_call_output', 'call_id': self.call_id, 'output': text } ]
 				if image:
-					items.append( { 'role': 'user', 'content': [ { 'type': 'input_text', 'text': 'Screenshot returned by tool call ' + self.call_id }, { 'type': 'input_image', 'image_url': 'data:image/png;base64,' + image } ] } )
-			self.completed[ self.call_id ] = { 'fingerprint': fingerprint, 'items': copy.deepcopy( items ) }
+					items.append( { 'role': 'user', 'content': [ { 'type': 'input_text',
+						'text': 'Screenshot returned by tool call ' + self.call_id },
+						{ 'type': 'input_image',
+							'image_url': 'data:image/png;base64,' + image } ] } )
+			self.completed[ self.call_id ] = { 'fingerprint': fingerprint,
+				'items': copy.deepcopy( items ) }
 			return items
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.adapters'
+			exception.module = 'tools.adapters'
 			exception.cause = 'ProviderAdapter'
-			exception.method = 'execute( self, call: Dict[ str, Any ] ) -> List[ Dict[ str, Any ] ]'
+			exception.method = ('execute( self, call: Dict[ str, Any ] ) -> List[ Dict[ str, '
+			                    'Any ] ]')
 			Logger( ).write( exception )
-			raise exception from None
+			raise exception

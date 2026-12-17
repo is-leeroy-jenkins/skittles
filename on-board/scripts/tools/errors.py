@@ -62,7 +62,7 @@ class Error( Exception ):
 		Returns:
 		    None: Initialize exception state.
 		"""
-		self.module = 'onboard_tools'
+		self.module = 'tools'
 		self.cause = ''
 		self.method = ''
 		self.category = error.category if isinstance( error, Error ) else type( error ).__name__
@@ -89,7 +89,7 @@ class Logger( ):
 		Returns:
 		    None: Initialize the logger reference.
 		"""
-		self.logger = logging.getLogger( 'onboard_tools' )
+		self.logger = logging.getLogger( 'tools' )
 
 	def write( self, exception: Error ) -> None:
 		"""Log an operation failure.
@@ -111,7 +111,7 @@ class Logger( ):
 			self.logger.error( '%s.%s %s: %s', exception.module, exception.cause, exception.method, exception.category )
 		except Exception as e:
 			failure = Error( e )
-			failure.module = 'onboard_tools.errors'
+			failure.module = 'tools.errors'
 			failure.cause = 'Logger'
 			failure.method = 'write( self, exception: Error ) -> None'
 			raise failure from None

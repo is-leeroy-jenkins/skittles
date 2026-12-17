@@ -7,8 +7,8 @@ Copyright:
     Copyright © 2026 Terry Eppler. Distributed under the MIT License.
 """
 from typing import Any, Dict, List
-from .onboard_tools import BrowserTools, Error, HostedTools, OpenAIWorkflow, ProviderAdapter, ShellTools, ToolSet
-from .onboard_tools.errors import Logger, throw_if
+from .tools import BrowserTools, Error, HostedTools, OpenAIWorkflow, Provider, ShellTools, ToolSet
+from .tools.errors import Logger, throw_if
 
 
 def execute_shell( workspace: str, command: List[ str ], timeout: int = 30 ) -> Dict[ str, Any ]:

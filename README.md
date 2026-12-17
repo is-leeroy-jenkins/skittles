@@ -710,7 +710,7 @@ ___
 | Component | What it does | How it works |
 | --- | --- | --- |
 | [onboard.py](on-board/scripts/onboard.py) | Expose callable entry points. | Import reusable tools without executing demonstrations or requiring main guards. |
-| [onboard_tools](on-board/scripts/onboard_tools/__init__.py) | Share execution across agent providers. | Use explicit tool contracts, selected capabilities, provider call/result adapters, and a bounded OpenAI workflow. |
+| [onboard_tools](on-board/scripts/tools/__init__.py) | Share execution across agent providers. | Use explicit tool contracts, selected capabilities, provider call/result adapters, and a bounded OpenAI workflow. |
 
 </details>
 

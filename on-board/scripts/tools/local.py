@@ -110,7 +110,7 @@ class ShellTools( ):
 				return { 'exit_code': self.process.returncode, 'stdout': self.stdout, 'stderr': self.stderr, 'timed_out': True, 'working_directory': str( self.directory ) }
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.local'
+			exception.module = 'tools.local'
 			exception.cause = 'ShellTools'
 			exception.method = "execute( self, command: List[ str ], directory: str = '.', timeout: int = 30 ) -> Dict[ str, Any ]"
 			Logger( ).write( exception )
@@ -142,7 +142,7 @@ class ShellTools( ):
 			return self.execute( self.command, directory=directory, timeout=timeout )
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.local'
+			exception.module = 'tools.local'
 			exception.cause = 'ShellTools'
 			exception.method = "execute_python( self, code: str, directory: str = '.', timeout: int = 30 ) -> Dict[ str, Any ]"
 			Logger( ).write( exception )

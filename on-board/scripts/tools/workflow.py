@@ -7,7 +7,7 @@ Copyright:
     Copyright © 2026 Terry Eppler. Distributed under the MIT License.
 """
 from typing import Any, Dict, List
-from .adapters import ProviderAdapter
+from .providers import Provider
 from .registry import ToolSet
 from .errors import Error, Logger, throw_if
 
@@ -20,7 +20,7 @@ class OpenAIWorkflow( ):
 
 	Attributes:
 	    tools (ToolSet): Owned tool execution context.
-	    adapter (ProviderAdapter): OpenAI declaration and result adapter.
+	    adapter (Provider): OpenAI declaration and result adapter.
 	    task (str): User task.
 	    model (str): Caller-selected OpenAI model.
 	    names (List[str]): Explicit tool exposure list.
@@ -30,7 +30,7 @@ class OpenAIWorkflow( ):
 	    response (Any): Latest typed SDK response.
 	"""
 	tools: ToolSet
-	adapter: ProviderAdapter
+	adapter: Provider
 	task: str
 	model: str
 	names: List[ str ]
@@ -52,7 +52,7 @@ class OpenAIWorkflow( ):
 		    None: Initialize workflow members.
 		"""
 		self.tools = ToolSet( workspace )
-		self.adapter = ProviderAdapter( self.tools, 'openai' )
+		self.adapter = Provider( self.tools, 'openai' )
 		self.task = ''
 		self.model = ''
 		self.names = [ ]
@@ -110,7 +110,7 @@ class OpenAIWorkflow( ):
 				self.tools.close( )
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.workflow'
+			exception.module = 'tools.workflow'
 			exception.cause = 'OpenAIWorkflow'
 			exception.method = 'run( self, task: str, model: str, names: List[ str ], max_turns: int = 8 ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )

@@ -30,7 +30,7 @@ class OnBoardTests( unittest.TestCase ):
 
     def test_import_without_execution( self ) -> None:
         """Purpose: Import and construct tools without network requests or subprocesses."""
-        script = "from unittest.mock import patch; import sys; sys.path.insert(0, sys.argv[1]);\nwith patch('subprocess.Popen', side_effect=AssertionError('process')), patch('httpx.Client.send', side_effect=AssertionError('network')):\n import onboard_tools\n onboard_tools.ToolSet()\n"
+        script = "from unittest.mock import patch; import sys; sys.path.insert(0, sys.argv[1]);\nwith patch('subprocess.Popen', side_effect=AssertionError('process')), patch('httpx.Client.send', side_effect=AssertionError('network')):\n import tools\n tools.ToolSet()\n"
         result = subprocess.run( [ sys.executable, '-B', '-c', script, str( PACKAGE ) ], capture_output=True, text=True, timeout=30 )
         self.assertEqual( result.returncode, 0, result.stderr )
 
@@ -117,7 +117,7 @@ class OnBoardTests( unittest.TestCase ):
         tools.hosted.client.responses.create.side_effect = RuntimeError( 'secret-key' )
         adapter = ProviderAdapter( tools, 'openai' )
         adapter.declarations( [ 'search_web' ] )
-        with self.assertLogs( 'onboard_tools', level='ERROR' ) as logs:
+        with self.assertLogs( 'tools', level='ERROR' ) as logs:
             result = adapter.execute( { 'type': 'function_call', 'call_id': 'c', 'name': 'search_web', 'arguments': '{"query":"topic","model":"model"}' } )
         self.assertNotIn( 'secret-key', str( result ) + str( logs.output ) )
         self.assertIn( 'RuntimeError', str( result ) )

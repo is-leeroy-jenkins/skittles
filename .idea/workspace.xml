@@ -2,10 +2,23 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="396c8bc0-6b48-486d-8688-efbd3ff23893" name="Changes" comment="updates">
-      <change beforePath="$PROJECT_DIR$/.idea/skittles.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/skittles.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LICENSE.txt" beforeDir="false" afterPath="$PROJECT_DIR$/LICENSE" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/SKILL.md" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/SKILL.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/agents/openai.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/agents/openai.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/references/REFERENCE.md" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/references/REFERENCE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/onboard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/adapters.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/providers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/browser.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/browser.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/contracts.json" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/contracts.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/errors.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/errors.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/hosted.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/hosted.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/local.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/local.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/registry.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/registry.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/on-board/scripts/onboard_tools/workflow.py" beforeDir="false" afterPath="$PROJECT_DIR$/on-board/scripts/tools/workflow.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_onboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_onboard.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,20 +55,20 @@
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0000000324304352" />
-      <entry key="S60" value="1.0005274127735202" />
-      <entry key="M2" value="1.0865470333029914" />
-      <entry key="M5" value="3.0338612904674296" />
-      <entry key="M10" value="6.983227135850917" />
-      <entry key="M15" value="9.612384501351775" />
-      <entry key="M30" value="13.431329803363901" />
-      <entry key="H1" value="15.955638635879112" />
-      <entry key="H2" value="17.839651189998786" />
-      <entry key="H4" value="23.36900297489682" />
-      <entry key="D1" value="59.848610983435584" />
-      <entry key="W1" value="77.42016243813872" />
+      <entry key="S5" value="1.0000000431784173" />
+      <entry key="S10" value="1.0002219234500755" />
+      <entry key="S30" value="1.1096760540134731" />
+      <entry key="S60" value="1.6324705174281184" />
+      <entry key="M2" value="2.6046868408975143" />
+      <entry key="M5" value="5.097208475451715" />
+      <entry key="M10" value="9.187770883612266" />
+      <entry key="M15" value="12.039994189017511" />
+      <entry key="M30" value="16.36643715366317" />
+      <entry key="H1" value="19.329399924851312" />
+      <entry key="H2" value="21.491964836506664" />
+      <entry key="H4" value="27.14737843997729" />
+      <entry key="D1" value="63.75962722005169" />
+      <entry key="W1" value="81.40386814442442" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -77,23 +90,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.40895102927889054" />
-      <entry key="MS500" value="0.8362463999140628" />
-      <entry key="S2" value="0.956276680412056" />
-      <entry key="S5" value="0.9822757581595407" />
-      <entry key="S10" value="0.9910982585796126" />
-      <entry key="S30" value="0.9970239366679471" />
-      <entry key="S60" value="0.9990361890893005" />
-      <entry key="M2" value="1.0856352281923312" />
-      <entry key="M5" value="3.0319133983629953" />
-      <entry key="M10" value="6.980525092091444" />
-      <entry key="M15" value="9.60977779301465" />
-      <entry key="M30" value="13.429421359770759" />
-      <entry key="H1" value="15.954479093494518" />
-      <entry key="H2" value="17.83900384880304" />
-      <entry key="H4" value="23.368621602145154" />
-      <entry key="D1" value="59.84849346472366" />
-      <entry key="W1" value="77.42014201438428" />
+      <entry key="MS100" value="0.8766057213160351" />
+      <entry key="MS500" value="0.974004268543241" />
+      <entry key="S2" value="0.9934367347173356" />
+      <entry key="S5" value="0.9973695263168452" />
+      <entry key="S10" value="0.9988384477238502" />
+      <entry key="S30" value="1.1018502153258782" />
+      <entry key="S60" value="1.6163235088686294" />
+      <entry key="M2" value="2.5879069105773826" />
+      <entry key="M5" value="5.085722295077698" />
+      <entry key="M10" value="9.179669962572039" />
+      <entry key="M15" value="12.033590537260677" />
+      <entry key="M30" value="16.362486421559606" />
+      <entry key="H1" value="19.327168336215966" />
+      <entry key="H2" value="21.490766130778002" />
+      <entry key="H4" value="27.146717422323682" />
+      <entry key="D1" value="63.759462479609" />
+      <entry key="W1" value="81.40384094905916" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -145,7 +158,7 @@
       <updated>1797377397023</updated>
       <workItem from="1797377398372" duration="679000" />
       <workItem from="1797378091225" duration="7865000" />
-      <workItem from="1797471283326" duration="2853000" />
+      <workItem from="1797471283326" duration="4378000" />
     </task>
     <task id="LOCAL-00001" summary="initial">
       <option name="closed" value="true" />
@@ -435,7 +448,23 @@
       <option name="project" value="LOCAL" />
       <updated>1797434182118</updated>
     </task>
-    <option name="localTasksCounter" value="37" />
+    <task id="LOCAL-00037" summary="updates">
+      <option name="closed" value="true" />
+      <created>1797493975165</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1797493975165</updated>
+    </task>
+    <task id="LOCAL-00038" summary="updates">
+      <option name="closed" value="true" />
+      <created>1797494010876</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1797494010876</updated>
+    </task>
+    <option name="localTasksCounter" value="39" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

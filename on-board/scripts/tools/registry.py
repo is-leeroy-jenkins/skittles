@@ -90,7 +90,7 @@ class ToolSet( ):
 			return self.operations[ self.name ]( **self.arguments )
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.registry'
+			exception.module = 'tools.registry'
 			exception.cause = 'ToolSet'
 			exception.method = 'execute( self, name: str, arguments: Dict[ str, Any ] ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
@@ -117,7 +117,7 @@ class ToolSet( ):
 					self.hosted.client = None
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.registry'
+			exception.module = 'tools.registry'
 			exception.cause = 'ToolSet'
 			exception.method = 'close( self ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )

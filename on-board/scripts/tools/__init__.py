@@ -6,7 +6,7 @@ Purpose:
 Copyright:
     Copyright © 2026 Terry Eppler. Distributed under the MIT License.
 """
-from .adapters import ProviderAdapter
+from .providers import Provider
 from .browser import BrowserTools
 from .errors import Error
 from .hosted import HostedTools
@@ -14,4 +14,4 @@ from .local import ShellTools
 from .registry import ToolSet
 from .workflow import OpenAIWorkflow
 
-__all__ = [ 'OpenAIWorkflow', 'ToolSet', 'ProviderAdapter', 'HostedTools', 'ShellTools', 'BrowserTools', 'Error' ]
+__all__ = [ 'OpenAIWorkflow', 'ToolSet', 'Provider', 'HostedTools', 'ShellTools', 'BrowserTools', 'Error' ]

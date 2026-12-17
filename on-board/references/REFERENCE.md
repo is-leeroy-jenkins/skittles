@@ -162,7 +162,7 @@ image_base64 for applications that manage vision inputs themselves.
 
 ## Tool contracts
 
-Read [contracts.json](../scripts/onboard_tools/contracts.json) for all twelve callable
+Read [contracts.json](../scripts/tools/contracts.json) for all twelve callable
 operations, required fields, and defaults. Optional fields are omitted to use Python
 defaults; do not send null where a schema expects a string, number, or boolean.
 OpenAI/Grok strict mode is explicitly disabled to preserve optional fields.

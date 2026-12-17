@@ -125,7 +125,7 @@ class BrowserTools( ):
 			return { 'url': self.page.url, 'title': self.page.title( ), 'viewport': self.page.viewport_size }
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.browser'
+			exception.module = 'tools.browser'
 			exception.cause = 'BrowserTools'
 			exception.method = 'open( self, url: str, headless: bool = True, timeout: int = 30 ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
@@ -224,7 +224,7 @@ class BrowserTools( ):
 			return { 'action': self.action, 'url': self.page.url }
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.browser'
+			exception.module = 'tools.browser'
 			exception.cause = 'BrowserTools'
 			exception.method = "act( self, action: str, x: int = 0, y: int = 0, text: str = '', button: str = 'left', scroll_x: int = 0, scroll_y: int = 0, keys: Optional[ List[ str ] ] = None, path: Optional[ List[ List[ int ] ] ] = None, seconds: float = 1.0 ) -> Dict[ str, Any ]"
 			Logger( ).write( exception )
@@ -257,7 +257,7 @@ class BrowserTools( ):
 			return { 'closed': True }
 		except Exception as e:
 			exception = Error( e )
-			exception.module = 'onboard_tools.browser'
+			exception.module = 'tools.browser'
 			exception.cause = 'BrowserTools'
 			exception.method = 'close( self ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
