@@ -52,6 +52,6 @@ from .errors import Error
 from .hosted import HostedTools
 from .local import ShellTools
 from .registry import ToolSet
-from .workflow import OpenAIWorkflow
+from .workflow import GptWorkflow
 
-__all__ = [ 'OpenAIWorkflow', 'ToolSet', 'Provider', 'HostedTools', 'ShellTools', 'BrowserTools', 'Error' ]
+__all__ = [ 'GptWorkflow', 'ToolSet', 'Provider', 'HostedTools', 'ShellTools', 'BrowserTools', 'Error' ]

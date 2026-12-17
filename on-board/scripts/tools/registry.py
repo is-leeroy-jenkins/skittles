@@ -12,19 +12,7 @@
 
          On-board provides reusable tools for application and agent workflows.
          Copyright ©  2026  Terry Eppler
-
-     Permission is hereby granted, free of charge, to any person obtaining a copy
-     of this software and associated documentation files (the “Software”),
-     to deal in the Software without restriction,
-     including without limitation the rights to use,
-     copy, modify, merge, publish, distribute, sublicense,
-     and/or sell copies of the Software,
-     and to permit persons to whom the Software is furnished to do so,
-     subject to the following conditions:
-
-     The above copyright notice and this permission notice shall be included in all
-     copies or substantial portions of the Software.
-
+         
      THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
      INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
      FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
@@ -132,9 +120,9 @@ class ToolSet( ):
 			exception = Error( e )
 			exception.module = 'tools.registry'
 			exception.cause = 'ToolSet'
-			exception.method = 'execute( self, name: str, arguments: Dict[ str, Any ] ) -> Dict[ str, Any ]'
+			exception.method = 'execute( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
-			raise exception from None
+			raise exception
 
 	def close( self ) -> Dict[ str, Any ]:
 		"""Close tool resources.
@@ -161,4 +149,4 @@ class ToolSet( ):
 			exception.cause = 'ToolSet'
 			exception.method = 'close( self ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
-			raise exception from None
+			raise exception

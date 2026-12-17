@@ -81,9 +81,9 @@ on Windows; programs that deliberately detach require OS/container enforcement.
 ### Complete OpenAI workflow
 
 ```python
-from onboard_tools import OpenAIWorkflow
+from onboard_tools import GptWorkflow
 
-workflow = OpenAIWorkflow( workspace='.' )
+workflow = GptWorkflow( workspace='.' )
 result = workflow.run(
     task='Compute the sum of the first 100 integers using local Python.',
     model='YOUR_SUPPORTED_OPENAI_MODEL',
@@ -131,7 +131,7 @@ provider input-file support in your application.
 from onboard_tools import ToolSet, ProviderAdapter
 
 tools = ToolSet( workspace='.' )
-adapter = ProviderAdapter( tools, provider='claude' )
+adapter = AiAdapter( tools, provider='claude' )
 declarations = adapter.declarations( [ 'execute_python' ] )
 ```
 

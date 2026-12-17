@@ -12,19 +12,7 @@
 
          On-board provides reusable tools for application and agent workflows.
          Copyright ©  2026  Terry Eppler
-
-     Permission is hereby granted, free of charge, to any person obtaining a copy
-     of this software and associated documentation files (the “Software”),
-     to deal in the Software without restriction,
-     including without limitation the rights to use,
-     copy, modify, merge, publish, distribute, sublicense,
-     and/or sell copies of the Software,
-     and to permit persons to whom the Software is furnished to do so,
-     subject to the following conditions:
-
-     The above copyright notice and this permission notice shall be included in all
-     copies or substantial portions of the Software.
-
+         
      THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
      INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
      FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
@@ -53,7 +41,7 @@ from .registry import ToolSet
 from .errors import Error, Logger, throw_if
 
 
-class OpenAIWorkflow( ):
+class GptWorkflow( ):
 	"""Bounded OpenAI Responses tool loop.
 
 	Purpose:
@@ -102,7 +90,7 @@ class OpenAIWorkflow( ):
 		self.request = { }
 		self.response = None
 
-	def run( self, task: str, model: str, names: List[ str ], max_turns: int = 8 ) -> Dict[ str, Any ]:
+	def run( self, task: str, model: str, names: List[ str ], max_turns: int=8 ) -> Dict[ str, Any ]:
 		"""Run the tool workflow.
 
 		Purpose:
@@ -136,22 +124,29 @@ class OpenAIWorkflow( ):
 			declarations = self.adapter.declarations( self.names )
 			try:
 				for turn in range( self.max_turns ):
-					self.request = { 'model': self.model, 'input': self.history, 'tools': declarations, 'store': False, 'include': [ 'reasoning.encrypted_content' ], 'parallel_tool_calls': False }
-					self.response = self.tools.hosted.create_client( ).responses.create( **self.request )
+					self.request = { 'model': self.model, 'input': self.history,
+						'tools': declarations, 'store': False,
+						'include': [ 'reasoning.encrypted_content' ], 'parallel_tool_calls':
+							False }
+					self.response = self.tools.hosted.create_client( ).responses.create(
+						**self.request )
 					payload = self.response.model_dump( mode='json' )
 					self.history.extend( payload[ 'output' ] )
-					calls = [ item for item in payload[ 'output' ] if item[ 'type' ] == 'function_call' ]
+					calls = [ item for item in payload[ 'output' ] if
+						item[ 'type' ] == 'function_call' ]
 					if not calls:
-						return { 'text': self.response.output_text, 'status': self.response.status, 'response': payload, 'turns': turn + 1 }
+						return { 'text': self.response.output_text, 'status': self.response.status,
+							'response': payload, 'turns': turn + 1 }
 					for call in calls:
 						self.history.extend( self.adapter.execute( call ) )
-				return { 'text': '', 'status': 'turn_limit', 'response': self.response.model_dump( mode='json' ), 'turns': self.max_turns }
+				return { 'text': '', 'status': 'turn_limit',
+					'response': self.response.model_dump( mode='json' ), 'turns': self.max_turns }
 			finally:
 				self.tools.close( )
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'tools.workflow'
 			exception.cause = 'OpenAIWorkflow'
-			exception.method = 'run( self, task: str, model: str, names: List[ str ], max_turns: int = 8 ) -> Dict[ str, Any ]'
+			exception.method = 'run( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
-			raise exception from None
+			raise exception

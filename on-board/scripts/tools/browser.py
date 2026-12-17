@@ -13,18 +13,6 @@
          On-board provides reusable tools for application and agent workflows.
          Copyright ©  2026  Terry Eppler
 
-     Permission is hereby granted, free of charge, to any person obtaining a copy
-     of this software and associated documentation files (the “Software”),
-     to deal in the Software without restriction,
-     including without limitation the rights to use,
-     copy, modify, merge, publish, distribute, sublicense,
-     and/or sell copies of the Software,
-     and to permit persons to whom the Software is furnished to do so,
-     subject to the following conditions:
-
-     The above copyright notice and this permission notice shall be included in all
-     copies or substantial portions of the Software.
-
      THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
      INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
      FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
@@ -79,22 +67,22 @@ class BrowserTools( ):
 	    path (List[List[int]]): Drag coordinates.
 	    seconds (float): Bounded wait duration.
 	"""
-	playwright: Any
-	browser: Any
-	page: Any
-	url: str
-	headless: bool
-	timeout: int
-	action: str
-	x: int
-	y: int
-	scroll_x: int
-	scroll_y: int
-	text: str
-	button: str
-	keys: List[ str ]
-	path: List[ List[ int ] ]
-	seconds: float
+	playwright: Optional[ Any ]
+	browser:  Optional[ Any ]
+	page:  Optional[ Any ]
+	url:  Optional[ str ]
+	headless:  Optional[ bool ]
+	timeout:  Optional[ int ]
+	action:  Optional[ str ]
+	x:  Optional[ int ]
+	y:  Optional[ int ]
+	scroll_x:  Optional[ int ]
+	scroll_y:  Optional[ int ]
+	text:  Optional[ str ]
+	button:  Optional[ str ]
+	keys:  Optional[ List[ str ] ]
+	path:  Optional[ List[ List[ int ] ] ]
+	seconds:  Optional[ float ]
 
 	def __init__( self ) -> None:
 		"""Initialize browser state.
@@ -122,7 +110,7 @@ class BrowserTools( ):
 		self.path = [ ]
 		self.seconds = 1.0
 
-	def open( self, url: str, headless: bool = True, timeout: int = 30 ) -> Dict[ str, Any ]:
+	def open( self, url: str, headless: bool=True, timeout: int=30 ) -> Dict[ str, Any ]:
 		"""Open or navigate the browser.
 
 		Purpose:
@@ -166,11 +154,13 @@ class BrowserTools( ):
 			exception = Error( e )
 			exception.module = 'tools.browser'
 			exception.cause = 'BrowserTools'
-			exception.method = 'open( self, url: str, headless: bool = True, timeout: int = 30 ) -> Dict[ str, Any ]'
+			exception.method = 'open( self, **args ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
 			raise exception from None
 
-	def act( self, action: str, x: int = 0, y: int = 0, text: str = '', button: str = 'left', scroll_x: int = 0, scroll_y: int = 0, keys: Optional[ List[ str ] ] = None, path: Optional[ List[ List[ int ] ] ] = None, seconds: float = 1.0 ) -> Dict[ str, Any ]:
+	def act( self, action: str, x: int=0, y: int=0, text: str='', button: str='left',
+		scroll_x: int=0, scroll_y: int=0, keys: Optional[ List[ str ] ]=None,
+		path: Optional[ List[ List[ int ] ] ]=None, seconds: float=1.0 ) -> Dict[ str, Any ]:
 		"""Perform a browser action.
 
 		Purpose:
@@ -196,7 +186,9 @@ class BrowserTools( ):
 		"""
 		try:
 			throw_if( 'action', action )
-			if action not in ('click', 'double_click', 'move', 'scroll', 'type', 'keypress', 'drag', 'wait', 'screenshot'):
+			if action not in ('click', 'double_click', 'move', 'scroll', 'type', 'keypress',
+				'drag',
+				'wait', 'screenshot'):
 				raise ValueError( 'Unsupported browser action.' )
 			if self.page is None:
 				raise ValueError( 'Open the browser before performing an action.' )
@@ -211,9 +203,12 @@ class BrowserTools( ):
 			self.path = path if path is not None else [ ]
 			self.seconds = seconds
 			if self.action in ('click', 'double_click', 'move', 'scroll'):
-				if type( self.x ) is not int or type( self.y ) is not int or not 0 <= self.x < 1024 or not 0 <= self.y < 768:
-					raise ValueError( 'Pointer coordinates must be integers inside the 1024 by 768 viewport.' )
-			if self.action in ('click', 'double_click') and self.button not in ('left', 'middle', 'right'):
+				if type( self.x ) is not int or type(
+						self.y ) is not int or not 0 <= self.x < 1024 or not 0 <= self.y < 768:
+					raise ValueError(
+						'Pointer coordinates must be integers inside the 1024 by 768 viewport.' )
+			if self.action in ('click', 'double_click') and self.button not in ('left', 'middle',
+				'right'):
 				raise ValueError( 'Unsupported mouse button.' )
 			if self.action == 'click':
 				self.page.mouse.click( self.x, self.y, button=self.button )
@@ -231,7 +226,8 @@ class BrowserTools( ):
 				self.page.keyboard.type( self.text )
 			elif self.action == 'keypress':
 				throw_if( 'keys', self.keys )
-				if not isinstance( self.keys, list ) or any( not isinstance( key, str ) or not key.strip( ) for key in self.keys ):
+				if not isinstance( self.keys, list ) or any(
+						not isinstance( key, str ) or not key.strip( ) for key in self.keys ):
 					raise ValueError( 'keys must contain nonblank Playwright key names.' )
 				pressed = [ ]
 				try:
@@ -243,8 +239,13 @@ class BrowserTools( ):
 						self.page.keyboard.up( key )
 			elif self.action == 'drag':
 				throw_if( 'path', self.path )
-				if not isinstance( self.path, list ) or len( self.path ) < 2 or any( not isinstance( point, list ) or len( point ) != 2 or type( point[ 0 ] ) is not int or type( point[ 1 ] ) is not int or not 0 <= point[ 0 ] < 1024 or not 0 <= point[ 1 ] < 768 for point in self.path ):
-					raise ValueError( 'path must contain at least two viewport [x,y] integer points.' )
+				if not isinstance( self.path, list ) or len( self.path ) < 2 or any(
+						not isinstance( point, list ) or len( point ) != 2 or type(
+								point[ 0 ] ) is not int or type( point[ 1 ] ) is not int \
+						or not 0 <= point[  0 ] < 1024 or not 0 <=  point[  1 ] < 768
+						for point in self.path ):
+					raise ValueError(
+						'path must contain at least two viewport [x,y] integer points.' )
 				self.page.mouse.move( self.path[ 0 ][ 0 ], self.path[ 0 ][ 1 ] )
 				self.page.mouse.down( )
 				try:
@@ -253,19 +254,22 @@ class BrowserTools( ):
 				finally:
 					self.page.mouse.up( )
 			elif self.action == 'wait':
-				if type( self.seconds ) not in (int, float) or not math.isfinite( self.seconds ) or not 0 <= self.seconds <= 10:
+				if type( self.seconds ) not in (int, float) or not math.isfinite(
+						self.seconds ) or not 0 <= self.seconds <= 10:
 					raise ValueError( 'seconds must be finite and between 0 and 10.' )
 				time.sleep( self.seconds )
 			elif self.action == 'screenshot':
-				return { 'action': self.action, 'url': self.page.url, 'mime_type': 'image/png', 'image_base64': base64.b64encode( self.page.screenshot( full_page=False ) ).decode( 'ascii' ) }
+				return { 'action': self.action, 'url': self.page.url, 'mime_type': 'image/png',
+					'image_base64': base64.b64encode(
+						self.page.screenshot( full_page=False ) ).decode( 'ascii' ) }
 			return { 'action': self.action, 'url': self.page.url }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'tools.browser'
 			exception.cause = 'BrowserTools'
-			exception.method = "act( self, action: str, x: int = 0, y: int = 0, text: str = '', button: str = 'left', scroll_x: int = 0, scroll_y: int = 0, keys: Optional[ List[ str ] ] = None, path: Optional[ List[ List[ int ] ] ] = None, seconds: float = 1.0 ) -> Dict[ str, Any ]"
+			exception.method = "act( self, **args ) -> Dict[ str, Any ]"
 			Logger( ).write( exception )
-			raise exception from None
+			raise exception
 
 	def close( self ) -> Dict[ str, Any ]:
 		"""Close the browser.
@@ -298,4 +302,4 @@ class BrowserTools( ):
 			exception.cause = 'BrowserTools'
 			exception.method = 'close( self ) -> Dict[ str, Any ]'
 			Logger( ).write( exception )
-			raise exception from None
+			raise exception

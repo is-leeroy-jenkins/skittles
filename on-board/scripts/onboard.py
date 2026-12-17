@@ -47,11 +47,11 @@
 
 """
 from typing import Any, Dict, List
-from .tools import BrowserTools, Error, HostedTools, OpenAIWorkflow, Provider, ShellTools, ToolSet
+from .tools import BrowserTools, Error, HostedTools, GptWorkflow, Provider, ShellTools, ToolSet
 from .tools.errors import Logger, throw_if
 
 
-def execute_shell( workspace: str, command: List[ str ], timeout: int = 30 ) -> Dict[ str, Any ]:
+def execute_shell( workspace: str, command: List[ str ], timeout: int=30 ) -> Dict[ str, Any ]:
 	"""Execute an authorized local command.
 
 	Purpose:
@@ -70,11 +70,12 @@ def execute_shell( workspace: str, command: List[ str ], timeout: int = 30 ) -> 
 	"""
 	try:
 		throw_if( 'workspace', workspace )
+		throw_if( 'command', command )
 		return ShellTools( workspace ).execute( command, timeout=timeout )
 	except Exception as e:
 		exception = Error( e )
 		exception.module = 'onboard'
 		exception.cause = 'execute_shell'
-		exception.method = 'execute_shell( workspace: str, command: List[ str ], timeout: int ) -> Dict[ str, Any ]'
+		exception.method = 'execute_shell( **args ) -> Dict[ str, Any ]'
 		Logger( ).write( exception )
-		raise exception from None
+		raise exception

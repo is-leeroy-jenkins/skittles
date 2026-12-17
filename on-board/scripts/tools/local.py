@@ -12,19 +12,7 @@
 
          On-board provides reusable tools for application and agent workflows.
          Copyright ©  2026  Terry Eppler
-
-     Permission is hereby granted, free of charge, to any person obtaining a copy
-     of this software and associated documentation files (the “Software”),
-     to deal in the Software without restriction,
-     including without limitation the rights to use,
-     copy, modify, merge, publish, distribute, sublicense,
-     and/or sell copies of the Software,
-     and to permit persons to whom the Software is furnished to do so,
-     subject to the following conditions:
-
-     The above copyright notice and this permission notice shall be included in all
-     copies or substantial portions of the Software.
-
+         
      THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
      INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
      FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
@@ -52,7 +40,7 @@ import signal
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 from .errors import Error, Logger, throw_if
 
 
@@ -72,16 +60,16 @@ class ShellTools( ):
 	    stdout (str): Captured standard output.
 	    stderr (str): Captured standard error.
 	"""
-	workspace: Path
-	command: List[ str ]
-	directory: Path
-	timeout: int
-	code: str
-	process: Any
-	stdout: str
-	stderr: str
+	workspace: Optional[ Path ]
+	command: Optional[ List[ str ] ]
+	directory: Optional[ Path ]
+	timeout: Optional[ int ]
+	code: Optional[ str ]
+	process: Optional[ Any ]
+	stdout: Optional[ str ]
+	stderr: Optional[ str ]
 
-	def __init__( self, workspace: str = '.' ) -> None:
+	def __init__( self, workspace: str='.' ) -> None:
 		"""Initialize local execution state.
 
 		Purpose:
@@ -102,7 +90,7 @@ class ShellTools( ):
 		self.stdout = ''
 		self.stderr = ''
 
-	def execute( self, command: List[ str ], directory: str = '.', timeout: int = 30 ) -> Dict[ str, Any ]:
+	def execute( self, command: List[ str ], directory: str='.', timeout: int=30 ) -> Dict[ str, Any ]:
 		"""Execute a local command.
 
 		Purpose:
@@ -122,7 +110,8 @@ class ShellTools( ):
 		try:
 			throw_if( 'command', command )
 			throw_if( 'directory', directory )
-			if not isinstance( command, list ) or any( not isinstance( item, str ) for item in command ) or not command[ 0 ].strip( ):
+			if not isinstance( command, list ) or any(
+					not isinstance( item, str ) for item in command ) or not command[ 0 ].strip( ):
 				raise TypeError( 'command must contain an executable and string arguments.' )
 			if type( timeout ) is not int or not 1 <= timeout <= 300:
 				raise ValueError( 'timeout must be an integer from 1 through 300.' )
@@ -131,13 +120,19 @@ class ShellTools( ):
 			self.timeout = timeout
 			if not self.directory.is_relative_to( self.workspace ) or not self.directory.is_dir( ):
 				raise ValueError( 'directory must exist inside the workspace.' )
-			self.process = subprocess.Popen( self.command, cwd=self.directory, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf-8', errors='replace', shell=False, start_new_session=os.name != 'nt', creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == 'nt' else 0 )
+			self.process = subprocess.Popen( self.command, cwd=self.directory,
+				stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf-8',
+				errors='replace', shell=False, start_new_session=os.name != 'nt',
+				creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == 'nt' else 0 )
 			try:
 				self.stdout, self.stderr = self.process.communicate( timeout=self.timeout )
-				return { 'exit_code': self.process.returncode, 'stdout': self.stdout, 'stderr': self.stderr, 'timed_out': False, 'working_directory': str( self.directory ) }
+				return { 'exit_code': self.process.returncode, 'stdout': self.stdout,
+					'stderr': self.stderr, 'timed_out': False,
+					'working_directory': str( self.directory ) }
 			except subprocess.TimeoutExpired:
 				if os.name == 'nt':
-					subprocess.run( [ 'taskkill', '/PID', str( self.process.pid ), '/T', '/F' ], capture_output=True, timeout=10, check=False )
+					subprocess.run( [ 'taskkill', '/PID', str( self.process.pid ), '/T', '/F' ],
+						capture_output=True, timeout=10, check=False )
 				else:
 					try:
 						os.killpg( self.process.pid, signal.SIGKILL )
@@ -145,16 +140,18 @@ class ShellTools( ):
 						pass
 				self.process.kill( )
 				self.stdout, self.stderr = self.process.communicate( timeout=10 )
-				return { 'exit_code': self.process.returncode, 'stdout': self.stdout, 'stderr': self.stderr, 'timed_out': True, 'working_directory': str( self.directory ) }
+				return { 'exit_code': self.process.returncode, 'stdout': self.stdout,
+					'stderr': self.stderr, 'timed_out': True,
+					'working_directory': str( self.directory ) }
 		except Exception as e:
 			exception = Error( e )
 			exception.module = 'tools.local'
 			exception.cause = 'ShellTools'
-			exception.method = "execute( self, command: List[ str ], directory: str = '.', timeout: int = 30 ) -> Dict[ str, Any ]"
+			exception.method = "execute( self, **args ) -> Dict[ str, Any ]"
 			Logger( ).write( exception )
-			raise exception from None
+			raise exception
 
-	def execute_python( self, code: str, directory: str = '.', timeout: int = 30 ) -> Dict[ str, Any ]:
+	def execute_python( self, code: str, directory: str='.', timeout: int=30 ) -> Dict[ str, Any ]:
 		"""Execute Python locally.
 
 		Purpose:
@@ -180,6 +177,6 @@ class ShellTools( ):
 			exception = Error( e )
 			exception.module = 'tools.local'
 			exception.cause = 'ShellTools'
-			exception.method = "execute_python( self, code: str, directory: str = '.', timeout: int = 30 ) -> Dict[ str, Any ]"
+			exception.method = "execute_python( self, **args ) -> Dict[ str, Any ]"
 			Logger( ).write( exception )
-			raise exception from None
+			raise exception
