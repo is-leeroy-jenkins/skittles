@@ -60,7 +60,7 @@ The root requirements file installs documentation tooling. Each bundle's require
 
 Over 200+ tools functions retrieve data from over 40 public, open-source APIs like Google, arXiv, USGS, NASA, NOAA, EPA, CDC, OpenSky, and many more.
 
-  - [API keys](resources/API-Setup.md) - sign up
+  - [API keys](resources/API-Setup.md) - sign up for the data services
   - [Environment](resources/environments.md) - setting environment variables
 
 
@@ -69,7 +69,7 @@ Over 200+ tools functions retrieve data from over 40 public, open-source APIs li
 Set secrets in the agent process environment or the deployment secret manager. Never paste keys into prompts or commit them to the skill directory. Restart an existing agent process after changing its environment. Read the selected guide for operation-specific requirements.
 
 | Bundle | Configuration |
-| ---: | ---: |
+| --- | --- |
 | air-now, open-aq, purple-air | `AIRNOW_API_KEY`, `OPENAQ_API_KEY`, `PURPLEAIR_API_KEY` respectively |
 | us-census | `CENSUS_API_KEY` for data queries. Variable metadata is public. |
 | us-congress, gov-data | `CONGRESS_API_KEY` and `GOVINFO_API_KEY` respectively |
