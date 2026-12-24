@@ -170,7 +170,7 @@ py -3.11 -m venv .venv
 <details>
 <summary><strong>air-now</strong></summary><br>
 
-___
+
 
 - Compare current AirNow observations with air quality forecasts for a ZIP code or coordinates. Convert results to rows and summarize them.
 
@@ -194,7 +194,7 @@ ___
 <details>
 <summary><strong>arxiv</strong></summary><br>
 
-___
+
 
 - Search arXiv for scholarly papers. Choose how many documents to return, whether to retrieve full text, and how much metadata to include.
 
@@ -213,7 +213,7 @@ ___
 <details>
 <summary><strong>astro-catalog</strong></summary><br>
 
-___
+
 
  - Look up an object by name or search a circular region around sky coordinates. Convert catalog tables into records for analysis.
 
@@ -236,7 +236,7 @@ ___
 <details>
 <summary><strong>astro-query</strong></summary><br>
 
-___
+
 
 - Query SIMBAD for an astronomical object, list its alternate identifiers, or find objects in a region of the sky.
 
@@ -258,7 +258,7 @@ ___
 <details>
 <summary><strong>climate-data</strong></summary><br>
 
-___
+
 
 - Find NCEI climate datasets and retrieve observations for a date range. Combine result pages and summarize the records.
 
@@ -283,7 +283,7 @@ ___
 <details>
 <summary><strong>earth-observatory</strong></summary><br>
 
-___
+
 
 - Explore natural events alongside their categories, reporting sources, and available imagery layers.
 
@@ -305,7 +305,7 @@ ___
 <details>
 <summary><strong>eo-net</strong></summary><br>
 
-___
+
 
 - Filter NASA EONET v3 events by date or geographic extent. Convert events and categories into rows for summary reports.
 
@@ -329,7 +329,7 @@ ___
 <details>
 <summary><strong>epa-envirofacts</strong></summary><br>
 
-___
+
 
 - Query EPA Envirofacts tables and turn the returned environmental records into rows and summaries.
 
@@ -352,7 +352,7 @@ ___
 <details>
 <summary><strong>global-health</strong></summary><br>
 
-___
+
 
 - Look up WHO indicator definitions and query the Athena service for global health data.
 
@@ -373,7 +373,7 @@ ___
 <details>
 <summary><strong>global-imagery</strong></summary><br>
 
-___
+
 
 - Discover map services and request imagery through WMS. Build map URLs or retrieve a map in Mercator projection.
 
@@ -396,7 +396,7 @@ ___
 <details>
 <summary><strong>google-drive</strong></summary><br>
 
-___
+
 
 - Retrieve documents from Google Drive with LangChain. Inspect the supported file types, templates, and retrieval modes.
 
@@ -418,7 +418,7 @@ ___
 <details>
 <summary><strong>google-geocoding</strong></summary><br>
 
-___
+
 
 - Find coordinates for an address, reverse geocode a point, or look up a location by Google place ID.
 
@@ -439,7 +439,7 @@ ___
 <details>
 <summary><strong>google-maps</strong></summary><br>
 
-___
+
 
 - Validate postal addresses, convert between addresses and coordinates, and request directions between locations.
 
@@ -461,7 +461,7 @@ ___
 <details>
 <summary><strong>google-search</strong></summary><br>
 
-___
+
 
 - Search the web or find images through a configured Google Programmable Search engine.
 
@@ -503,7 +503,7 @@ ___
 <details>
 <summary><strong>gov-data</strong></summary><br>
 
-___
+
 
 - Search GovInfo publications, inspect a publication package, or browse records in a collection.
 
@@ -526,7 +526,7 @@ ___
 <details>
 <summary><strong>grokipedia</strong></summary><br>
 
-___
+
 
 - Search Grokipedia for matching entries and retrieve a selected page for closer reading.
 
@@ -545,7 +545,7 @@ ___
 <details>
 <summary><strong>health-data</strong></summary><br>
 
-___
+
 
 - Inspect a health dataset’s metadata and retrieve rows from a Socrata-compatible public health portal.
 
@@ -566,7 +566,7 @@ ___
 <details>
 <summary><strong>historical-weather</strong></summary><br>
 
-___
+
 
 - Resolve a place name and retrieve historical weather at daily or hourly intervals.
 
@@ -586,7 +586,7 @@ ___
 <details>
 <summary><strong>internet-archive</strong></summary><br>
 
-___
+
 
 - Search Internet Archive holdings and narrow the results by collection or media type.
 
@@ -606,7 +606,7 @@ ___
 <details>
 <summary><strong>nasa-firms</strong></summary><br>
 
-___
+
 
 - Check sensor data availability and retrieve fire detections for an area. Convert FIRMS CSV results into rows and summaries.
 
@@ -630,7 +630,7 @@ ___
 <details>
 <summary><strong>national-map</strong></summary><br>
 
-___
+
 
 - Browse USGS National Map datasets and find downloadable products that cover a geographic bounding box.
 
@@ -654,7 +654,7 @@ ___
 <details>
 <summary><strong>naval-observatory</strong></summary><br>
 
-___
+
 
 - Retrieve U.S. Naval Observatory celestial navigation data for a specified observation date, time, and location.
 
@@ -675,7 +675,7 @@ ___
 <details>
 <summary><strong>nearby-objects</strong></summary><br>
 
-___
+
 
 - Explore close approaches, small-body records, and fireball reports. Look up potential human exploration targets in NHATS.
 
@@ -698,7 +698,7 @@ ___
 <details>
 <summary><strong>on-board</strong></summary><br>
 
-___
+
 
 - Equip applications with customized web search, file search, image generation, code execution, browser control, and shell tools. Import the shared implementations or expose selected tools through OpenAI, Grok, Claude, and Gemini adapters. Hosted backends use OpenAI; browser and subprocess operations run locally.
 
@@ -734,7 +734,7 @@ All ten Python modules have **100% statement coverage** in the offline regressio
 <details>
 <summary><strong>open-aq</strong></summary><br>
 
-___
+
 
 - Find OpenAQ monitoring locations by country, provider, or measured pollutant. Retrieve the latest readings by location or parameter.
 
@@ -764,7 +764,7 @@ ___
 <details>
 <summary><strong>open-science</strong></summary><br>
 
-___
+
 
 - Look up a research dataset by accession and retrieve its metadata, assay details, or associated data.
 
@@ -787,7 +787,7 @@ ___
 <details>
 <summary><strong>open-sky</strong></summary><br>
 
-___
+
 
 - Retrieve aircraft positions, flight histories, airport arrivals and departures, or a flight track from OpenSky.
 
@@ -817,7 +817,7 @@ ___
 <details>
 <summary><strong>open-weather</strong></summary><br>
 
-___
+
 
 - Find a location with Open-Meteo and retrieve current conditions or hourly and daily forecasts.
 
@@ -839,7 +839,7 @@ ___
 <details>
 <summary><strong>purple-air</strong></summary><br>
 
-___
+
 
 - Find PurpleAir sensors within a bounding box, select measurement fields, and summarize readings for a sensor or an area.
 
@@ -864,7 +864,7 @@ ___
 <details>
 <summary><strong>satellite-center</strong></summary><br>
 
-___
+
 
 - List observatories and ground stations and retrieve location data for selected objects.
 
@@ -884,7 +884,7 @@ ___
 <details>
 <summary><strong>socrata-data</strong></summary><br>
 
-___
+
 
 - Inspect a dataset’s metadata and query rows by portal domain and dataset identifier across Socrata-compatible sites.
 
@@ -905,7 +905,7 @@ ___
 <details>
 <summary><strong>space-weather</strong></summary><br>
 
-___
+
 
 - Retrieve NASA DONKI space weather records for a selected event type and date range.
 
@@ -925,7 +925,7 @@ ___
 <details>
 <summary><strong>star-chart</strong></summary><br>
 
-___
+
 
 - Search for an astronomical object and retrieve a static sky chart by object name or coordinates.
 
@@ -946,7 +946,7 @@ ___
 <details>
 <summary><strong>star-map</strong></summary><br>
 
-___
+
 
 - Generate interactive sky map links for an object or sky position and retrieve a snapshot.
 
@@ -967,7 +967,7 @@ ___
 <details>
 <summary><strong>the-news</strong></summary><br>
 
-___
+
 
 - Search for news articles using the filters available for the selected news endpoint.
 
@@ -986,7 +986,7 @@ ___
 <details>
 <summary><strong>tides-and-currents</strong></summary><br>
 
-___
+
 
 - Look up a NOAA station and compare observed water levels with predicted tides for a chosen date range and datum.
 
@@ -1013,7 +1013,7 @@ ___
 <details>
 <summary><strong>united-nations</strong></summary><br>
 
-___
+
 
 - Download UNdata datasets or submit an SDMX query for statistical data.
 
@@ -1033,7 +1033,7 @@ ___
 <details>
 <summary><strong>us-census</strong></summary><br>
 
-___
+
 
 - Inspect Census variable definitions and request tables for selected fields, filters, and geographic areas.
 
@@ -1055,7 +1055,7 @@ ___
 <details>
 <summary><strong>us-congress</strong></summary><br>
 
-___
+
 
 - Browse Congresses and search bills, laws, and committee reports. Retrieve individual records by their legislative identifiers.
 
@@ -1082,7 +1082,7 @@ ___
 <details>
 <summary><strong>usgs-earthquakes</strong></summary><br>
 
-___
+
 
 - Read USGS earthquake feeds or run a filtered event search. Convert timestamps and summarize earthquake features.
 
@@ -1106,7 +1106,7 @@ ___
 <details>
 <summary><strong>usgs-science-base</strong></summary><br>
 
-___
+
 
 - Search the USGS ScienceBase catalog or retrieve a single item by ID. Combine pages and summarize item records.
 
@@ -1129,7 +1129,7 @@ ___
 <details>
 <summary><strong>usgs-water-data</strong></summary><br>
 
-___
+
 
 - Find monitoring sites, inspect time series metadata, and retrieve the latest continuous or daily water measurements.
 
@@ -1157,7 +1157,7 @@ ___
 <details>
 <summary><strong>uv-index</strong></summary><br>
 
-___
+
 
 - Retrieve hourly or daily EPA UV Index forecasts by ZIP code or by city and state.
 
@@ -1180,7 +1180,7 @@ ___
 <details>
 <summary><strong>web-crawler</strong></summary><br>
 
-___
+
 
 - Follow links across multiple pages and collect page content. Use optional Playwright rendering for JavaScript-driven sites.
 
@@ -1202,7 +1202,7 @@ ___
 <details>
 <summary><strong>web-fetcher</strong></summary><br>
 
-___
+
 
 - Fetch a single page and extract text, headings, tables, links, images, or structured data from its HTML.
 
@@ -1238,7 +1238,7 @@ ___
 <details>
 <summary><strong>wikipedia</strong></summary><br>
 
-___
+
 
 - Retrieve Wikipedia articles as LangChain documents for a search query.
 
@@ -1256,7 +1256,7 @@ ___
 <details>
 <summary><strong>wonder</strong></summary><br>
 
-___
+
 
 - Build an XML request for a CDC WONDER dataset, retrieve a template, or submit a completed query.
 
@@ -1277,7 +1277,7 @@ ___
 <details>
 <summary><strong>world-population</strong></summary><br>
 
-___
+
 
 - Browse or search the WorldPop catalog and inspect raster metadata before selecting a population dataset.
 
@@ -1293,7 +1293,7 @@ ___
 
 </details>
 
-___
+
 
 ### ⚖️ License
 
