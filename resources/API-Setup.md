@@ -106,7 +106,7 @@ ___
 ### HHS Health Data
 
 - HealthData.gov is a catalog and access point for health-related datasets published by U.S. Department of Health and Human Services agencies and partners. It can help researchers, analysts, and application developers discover datasets, review their descriptions and update information, and download or query data where an API is provided. The available fields, formats, and access methods differ across datasets. The supplied link is a portal login page, not documentation for one unified API.
-- [HealthData.gov](https://healthdata.gov/login)
+- [HealthData.gov](https://resources.data.gov/catalog-api/)
 
 ### Hugging Face
 
