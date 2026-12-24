@@ -56,6 +56,20 @@ The root requirements file installs documentation tooling. Each bundle's require
 3. Reload the agent, confirm the skill appears once and run the offline example below. Then try a prompt from the [activation cases](tests/activation.tsv) without naming the skill. Check the selected directory and function before enabling live requests.
 4. To update, run `git -C $Source fetch origin` and review `git -C $Source diff HEAD..origin/main -- air-now`. After review, use `git -C $Source pull --ff-only`. Stage the new bundle and its environment outside discovery. Test the pair, then move the previous pair to a backup outside discovery before installing the replacement. Restore both together if verification fails.
 
+## API-Key Setup
+
+<details>
+    <summary><strong>Data Sources</strong></summary><br>
+
+Over 200+ tools functions retrieve data from over 40 public, open-source APIs like Google, arXiv, USGS, NASA, NOAA, EPA, CDC, OpenSky, and many more.
+
+  - [API keys](resources/API-Setup.md) - sign up
+  - [Environment](resources/environments.md) - setting environment variables
+
+</details>
+
+
+
 ## ⚙️ Configuration
 
 Set secrets in the agent process environment or the deployment secret manager. Never paste keys into prompts or commit them to the skill directory. Restart an existing agent process after changing its environment. Read the selected guide for operation-specific requirements.
