@@ -58,15 +58,14 @@ The root requirements file installs documentation tooling. Each bundle's require
 
 ## 🔑 API Setup
 
-<details>
-    <summary><strong>Data Sources</strong></summary><br>
+
 
 Over 200+ tools functions retrieve data from over 40 public, open-source APIs like Google, arXiv, USGS, NASA, NOAA, EPA, CDC, OpenSky, and many more.
 
   - [API keys](resources/API-Setup.md) - sign up
   - [Environment](resources/environments.md) - setting environment variables
 
-</details>
+
 
 
 ## ⚙️ Configuration
