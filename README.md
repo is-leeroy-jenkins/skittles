@@ -4,7 +4,7 @@
 
 Skittles provides 49 independent agent skills for finding, retrieving and interpreting public data and authorized documents, and equipping applications with customized agent tools. Install only the directories you need. Each bundle includes its own instructions, callable scripts, reference and dependencies.
 
-[Install](#installation) · [Configure](#configuration) · [Run examples](#examples) · [Verify](#verification) · [Troubleshoot](#troubleshooting) · [Browse skills](#skill-index)
+[Install](#installation) · [Configure](#%EF%B8%8F-configuration) · [Run examples](#-examples) · [Verify](#-verification) · [Troubleshoot](#-troubleshooting) · [Skill Index](#-skill-index)
 
 ## 🛠️ Installation
 
