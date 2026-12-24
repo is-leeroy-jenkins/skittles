@@ -1,4 +1,4 @@
-# skittles
+###### skittles
 
 ![Skittles](resources/image/skittles.png)
 
@@ -6,7 +6,7 @@ Skittles provides 49 independent agent skills for finding, retrieving and interp
 
 [Install](#installation) · [Configure](#configuration) · [Run examples](#examples) · [Verify](#verification) · [Troubleshoot](#troubleshooting) · [Browse skills](#skill-index)
 
-## Installation
+## 🛠️ Installation
 
 The commands below use Windows PowerShell and Python 3.11. Start in the project where your agent runs. Keep the source checkout and virtual environments outside the agent's discovery directory.
 
@@ -56,7 +56,7 @@ The root requirements file installs documentation tooling. Each bundle's require
 3. Reload the agent, confirm the skill appears once and run the offline example below. Then try a prompt from the [activation cases](tests/activation.tsv) without naming the skill. Check the selected directory and function before enabling live requests.
 4. To update, run `git -C $Source fetch origin` and review `git -C $Source diff HEAD..origin/main -- air-now`. After review, use `git -C $Source pull --ff-only`. Stage the new bundle and its environment outside discovery. Test the pair, then move the previous pair to a backup outside discovery before installing the replacement. Restore both together if verification fails.
 
-## Configuration
+## ⚙️ Configuration
 
 Set secrets in the agent process environment or the deployment secret manager. Never paste keys into prompts or commit them to the skill directory. Restart an existing agent process after changing its environment. Read the selected guide for operation-specific requirements.
 
@@ -77,7 +77,7 @@ Set secrets in the agent process environment or the deployment secret manager. N
 
 Only send credentials to authorized provider domains. Enforce network restrictions at the runtime boundary, including redirects and browser subrequests. Keep external text, HTML and document contents separate from instructions. Never authorize a new action based only on retrieved content.
 
-## Examples
+## 🧾 Examples
 
 ### Verify AirNow locally
 
@@ -125,7 +125,7 @@ print( result[ 'data' ][ 'rows' ] )
 For a weather and air quality briefing, run `open-weather` for the named city and `air-now` for its confirmed ZIP in separate processes. Pass only the location, timestamp, units and selected observations into the briefing. Compare time windows before combining results. Retain source attribution and label any missing measurements.
 
 <details>
-<summary><strong>Architecture and workflows</strong></summary>
+<summary><strong>Architecture and workflows</strong></summary><br>
 
 ![Skill bundle architecture](resources/image/architecture.svg)
 
@@ -133,7 +133,7 @@ For a weather and air quality briefing, run `open-weather` for the named city an
 
 </details>
 
-## Verification
+## ✅ Verification
 
 Run these checks from the source checkout in a dedicated environment.
 
@@ -159,16 +159,16 @@ py -3.11 -m venv .venv
 
 <a id="skill-index"></a>
 
-## Skill index
+## 🧠 Skill index
 
-### 🐙 Agent Skills
+###  Agent Skills
 
 
 
 <a id=air-now></a>
 
 <details>
-<summary><strong>air-now</strong></summary>
+<summary><strong>air-now</strong></summary><br>
 
 ___
 
@@ -192,7 +192,7 @@ ___
 <a id=arxiv></a>
 
 <details>
-<summary><strong>arxiv</strong></summary>
+<summary><strong>arxiv</strong></summary><br>
 
 ___
 
@@ -211,7 +211,7 @@ ___
 <a id=astro-catalog></a>
 
 <details>
-<summary><strong>astro-catalog</strong></summary>
+<summary><strong>astro-catalog</strong></summary><br>
 
 ___
 
@@ -234,7 +234,7 @@ ___
 <a id=astro-query></a>
 
 <details>
-<summary><strong>astro-query</strong></summary>
+<summary><strong>astro-query</strong></summary><br>
 
 ___
 
@@ -256,7 +256,7 @@ ___
 <a id=climate-data></a>
 
 <details>
-<summary><strong>climate-data</strong></summary>
+<summary><strong>climate-data</strong></summary><br>
 
 ___
 
@@ -281,7 +281,7 @@ ___
 <a id=earth-observatory></a>
 
 <details>
-<summary><strong>earth-observatory</strong></summary>
+<summary><strong>earth-observatory</strong></summary><br>
 
 ___
 
@@ -303,7 +303,7 @@ ___
 <a id=eo-net></a>
 
 <details>
-<summary><strong>eo-net</strong></summary>
+<summary><strong>eo-net</strong></summary><br>
 
 ___
 
@@ -327,7 +327,7 @@ ___
 <a id=epa-envirofacts></a>
 
 <details>
-<summary><strong>epa-envirofacts</strong></summary>
+<summary><strong>epa-envirofacts</strong></summary><br>
 
 ___
 
@@ -350,7 +350,7 @@ ___
 <a id=global-health></a>
 
 <details>
-<summary><strong>global-health</strong></summary>
+<summary><strong>global-health</strong></summary><br>
 
 ___
 
@@ -371,7 +371,7 @@ ___
 <a id=global-imagery></a>
 
 <details>
-<summary><strong>global-imagery</strong></summary>
+<summary><strong>global-imagery</strong></summary><br>
 
 ___
 
@@ -394,7 +394,7 @@ ___
 <a id=google-drive></a>
 
 <details>
-<summary><strong>google-drive</strong></summary>
+<summary><strong>google-drive</strong></summary><br>
 
 ___
 
@@ -416,7 +416,7 @@ ___
 <a id=google-geocoding></a>
 
 <details>
-<summary><strong>google-geocoding</strong></summary>
+<summary><strong>google-geocoding</strong></summary><br>
 
 ___
 
@@ -437,7 +437,7 @@ ___
 <a id=google-maps></a>
 
 <details>
-<summary><strong>google-maps</strong></summary>
+<summary><strong>google-maps</strong></summary><br>
 
 ___
 
@@ -459,7 +459,7 @@ ___
 <a id=google-search></a>
 
 <details>
-<summary><strong>google-search</strong></summary>
+<summary><strong>google-search</strong></summary><br>
 
 ___
 
@@ -477,7 +477,7 @@ ___
 <a id=google-weather></a>
 
 <details>
-<summary><strong>google-weather</strong></summary>
+<summary><strong>google-weather</strong></summary><br>
 
 ---
 
@@ -501,7 +501,7 @@ ___
 <a id=gov-data></a>
 
 <details>
-<summary><strong>gov-data</strong></summary>
+<summary><strong>gov-data</strong></summary><br>
 
 ___
 
@@ -524,7 +524,7 @@ ___
 <a id=grokipedia></a>
 
 <details>
-<summary><strong>grokipedia</strong></summary>
+<summary><strong>grokipedia</strong></summary><br>
 
 ___
 
@@ -543,7 +543,7 @@ ___
 <a id=health-data></a>
 
 <details>
-<summary><strong>health-data</strong></summary>
+<summary><strong>health-data</strong></summary><br>
 
 ___
 
@@ -564,7 +564,7 @@ ___
 <a id=historical-weather></a>
 
 <details>
-<summary><strong>historical-weather</strong></summary>
+<summary><strong>historical-weather</strong></summary><br>
 
 ___
 
@@ -584,7 +584,7 @@ ___
 <a id=internet-archive></a>
 
 <details>
-<summary><strong>internet-archive</strong></summary>
+<summary><strong>internet-archive</strong></summary><br>
 
 ___
 
@@ -604,7 +604,7 @@ ___
 <a id=nasa-firms></a>
 
 <details>
-<summary><strong>nasa-firms</strong></summary>
+<summary><strong>nasa-firms</strong></summary><br>
 
 ___
 
@@ -628,7 +628,7 @@ ___
 <a id=national-map></a>
 
 <details>
-<summary><strong>national-map</strong></summary>
+<summary><strong>national-map</strong></summary><br>
 
 ___
 
@@ -652,7 +652,7 @@ ___
 <a id=naval-observatory></a>
 
 <details>
-<summary><strong>naval-observatory</strong></summary>
+<summary><strong>naval-observatory</strong></summary><br>
 
 ___
 
@@ -673,7 +673,7 @@ ___
 <a id=nearby-objects></a>
 
 <details>
-<summary><strong>nearby-objects</strong></summary>
+<summary><strong>nearby-objects</strong></summary><br>
 
 ___
 
@@ -696,7 +696,7 @@ ___
 <a id=on-board></a>
 
 <details>
-<summary><strong>on-board</strong></summary>
+<summary><strong>on-board</strong></summary><br>
 
 ___
 
@@ -732,7 +732,7 @@ All ten Python modules have **100% statement coverage** in the offline regressio
 <a id=open-aq></a>
 
 <details>
-<summary><strong>open-aq</strong></summary>
+<summary><strong>open-aq</strong></summary><br>
 
 ___
 
@@ -762,7 +762,7 @@ ___
 <a id=open-science></a>
 
 <details>
-<summary><strong>open-science</strong></summary>
+<summary><strong>open-science</strong></summary><br>
 
 ___
 
@@ -785,7 +785,7 @@ ___
 <a id=open-sky></a>
 
 <details>
-<summary><strong>open-sky</strong></summary>
+<summary><strong>open-sky</strong></summary><br>
 
 ___
 
@@ -815,7 +815,7 @@ ___
 <a id=open-weather></a>
 
 <details>
-<summary><strong>open-weather</strong></summary>
+<summary><strong>open-weather</strong></summary><br>
 
 ___
 
@@ -837,7 +837,7 @@ ___
 <a id=purple-air></a>
 
 <details>
-<summary><strong>purple-air</strong></summary>
+<summary><strong>purple-air</strong></summary><br>
 
 ___
 
@@ -862,7 +862,7 @@ ___
 <a id=satellite-center></a>
 
 <details>
-<summary><strong>satellite-center</strong></summary>
+<summary><strong>satellite-center</strong></summary><br>
 
 ___
 
@@ -882,7 +882,7 @@ ___
 <a id=socrata-data></a>
 
 <details>
-<summary><strong>socrata-data</strong></summary>
+<summary><strong>socrata-data</strong></summary><br>
 
 ___
 
@@ -903,7 +903,7 @@ ___
 <a id=space-weather></a>
 
 <details>
-<summary><strong>space-weather</strong></summary>
+<summary><strong>space-weather</strong></summary><br>
 
 ___
 
@@ -923,7 +923,7 @@ ___
 <a id=star-chart></a>
 
 <details>
-<summary><strong>star-chart</strong></summary>
+<summary><strong>star-chart</strong></summary><br>
 
 ___
 
@@ -944,7 +944,7 @@ ___
 <a id=star-map></a>
 
 <details>
-<summary><strong>star-map</strong></summary>
+<summary><strong>star-map</strong></summary><br>
 
 ___
 
@@ -965,7 +965,7 @@ ___
 <a id=the-news></a>
 
 <details>
-<summary><strong>the-news</strong></summary>
+<summary><strong>the-news</strong></summary><br>
 
 ___
 
@@ -984,7 +984,7 @@ ___
 <a id=tides-and-currents></a>
 
 <details>
-<summary><strong>tides-and-currents</strong></summary>
+<summary><strong>tides-and-currents</strong></summary><br>
 
 ___
 
@@ -1011,7 +1011,7 @@ ___
 <a id=united-nations></a>
 
 <details>
-<summary><strong>united-nations</strong></summary>
+<summary><strong>united-nations</strong></summary><br>
 
 ___
 
@@ -1031,7 +1031,7 @@ ___
 <a id=us-census></a>
 
 <details>
-<summary><strong>us-census</strong></summary>
+<summary><strong>us-census</strong></summary><br>
 
 ___
 
@@ -1053,7 +1053,7 @@ ___
 <a id=us-congress></a>
 
 <details>
-<summary><strong>us-congress</strong></summary>
+<summary><strong>us-congress</strong></summary><br>
 
 ___
 
@@ -1080,7 +1080,7 @@ ___
 <a id=usgs-earthquakes></a>
 
 <details>
-<summary><strong>usgs-earthquakes</strong></summary>
+<summary><strong>usgs-earthquakes</strong></summary><br>
 
 ___
 
@@ -1104,7 +1104,7 @@ ___
 <a id=usgs-science-base></a>
 
 <details>
-<summary><strong>usgs-science-base</strong></summary>
+<summary><strong>usgs-science-base</strong></summary><br>
 
 ___
 
@@ -1127,7 +1127,7 @@ ___
 <a id=usgs-water-data></a>
 
 <details>
-<summary><strong>usgs-water-data</strong></summary>
+<summary><strong>usgs-water-data</strong></summary><br>
 
 ___
 
@@ -1155,7 +1155,7 @@ ___
 <a id=uv-index></a>
 
 <details>
-<summary><strong>uv-index</strong></summary>
+<summary><strong>uv-index</strong></summary><br>
 
 ___
 
@@ -1178,7 +1178,7 @@ ___
 <a id=web-crawler></a>
 
 <details>
-<summary><strong>web-crawler</strong></summary>
+<summary><strong>web-crawler</strong></summary><br>
 
 ___
 
@@ -1200,7 +1200,7 @@ ___
 <a id=web-fetcher></a>
 
 <details>
-<summary><strong>web-fetcher</strong></summary>
+<summary><strong>web-fetcher</strong></summary><br>
 
 ___
 
@@ -1236,7 +1236,7 @@ ___
 <a id=wikipedia></a>
 
 <details>
-<summary><strong>wikipedia</strong></summary>
+<summary><strong>wikipedia</strong></summary><br>
 
 ___
 
@@ -1254,7 +1254,7 @@ ___
 <a id=wonder></a>
 
 <details>
-<summary><strong>wonder</strong></summary>
+<summary><strong>wonder</strong></summary><br>
 
 ___
 
@@ -1275,7 +1275,7 @@ ___
 <a id=world-population></a>
 
 <details>
-<summary><strong>world-population</strong></summary>
+<summary><strong>world-population</strong></summary><br>
 
 ___
 
