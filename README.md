@@ -125,6 +125,7 @@ print( metadata[ 'data' ][ 'variables' ][ 'B01003_001E' ][ 'label' ] )
 result = fetch_data( year='2023', dataset='acs/acs5', fields='NAME,B01003_001E', geography_for='state:51' )
 print( result[ 'data' ][ 'rows' ] )
 ```
+___
 
 ![Census variable selection and retrieval](resources/image/census-data-flow.svg)
 
