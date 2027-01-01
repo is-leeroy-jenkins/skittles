@@ -1,1 +1,1 @@
-{% include-markdown "../star-chart/references/REFERENCE.md" %}
+{% include-markdown "../../../star-chart/references/REFERENCE.md" %}

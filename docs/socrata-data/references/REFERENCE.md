@@ -1,1 +1,1 @@
-{% include-markdown "../socrata-data/references/REFERENCE.md" %}
+{% include-markdown "../../../socrata-data/references/REFERENCE.md" %}

@@ -34,7 +34,10 @@ theme:
 plugins:
   - search
   - include-markdown:
-      rewrite_relative_urls: true
+      rewrite_relative_urls: false
+
+hooks:
+  - docs/hooks.py
 
 markdown_extensions:
   - admonition

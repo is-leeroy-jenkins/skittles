@@ -1,1 +1,1 @@
-{% include-markdown "../climate-data/references/REFERENCE.md" %}
+{% include-markdown "../../../climate-data/references/REFERENCE.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../the-news/references/REFERENCE.md" %}
+{% include-markdown "../../../the-news/references/REFERENCE.md" %}

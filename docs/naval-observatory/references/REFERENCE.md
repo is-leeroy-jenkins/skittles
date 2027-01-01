@@ -1,1 +1,1 @@
-{% include-markdown "../naval-observatory/references/REFERENCE.md" %}
+{% include-markdown "../../../naval-observatory/references/REFERENCE.md" %}

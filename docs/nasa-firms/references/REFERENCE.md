@@ -1,1 +1,1 @@
-{% include-markdown "../nasa-firms/references/REFERENCE.md" %}
+{% include-markdown "../../../nasa-firms/references/REFERENCE.md" %}

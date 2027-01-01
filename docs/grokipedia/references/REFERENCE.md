@@ -1,1 +1,1 @@
-{% include-markdown "../grokipedia/references/REFERENCE.md" %}
+{% include-markdown "../../../grokipedia/references/REFERENCE.md" %}
