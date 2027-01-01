@@ -170,7 +170,7 @@ For a weather and air quality briefing, run `open-weather` for the named city an
 
 ## 📚 Documentation site
 
-The MkDocs site uses the Material theme and the landing page in `docs/index.md`. Install the root documentation dependencies from the repository root, then preview or build the site:
+The MkDocs site uses the Material theme and documents all 54 skill bundles and the 12 on-board operations in `docs/skills.md` and `docs/tools.md`. Install the root documentation dependencies from the repository root, then preview or build the site:
 
 ```powershell
 python -m pip install -r requirements.txt
