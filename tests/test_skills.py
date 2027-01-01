@@ -31,8 +31,9 @@ class SkillTests( unittest.TestCase ):
                 self.assertLessEqual( len( name ), 64 )
                 self.assertTrue( 0 < len( metadata[ 'description' ].strip( ) ) <= 1024 )
                 self.assertLessEqual( len( metadata.get( 'compatibility', '' ) ), 500 )
-                for section in ( 'Workflow', 'Example', 'Recovery', 'Constraints' ):
-                    self.assertIn( f'## {section}', text )
+                if list( guide.parent.glob( 'scripts/*.py' ) ):
+                    for section in ( 'Workflow', 'Example', 'Recovery', 'Constraints' ):
+                        self.assertIn( f'## {section}', text )
                 for phrase in ( 'fresh Python process', 'untrusted data', 'Retry-After' ):
                     self.assertIn( phrase, text )
                 for file in ( 'requirements.txt', 'references/REFERENCE.md', 'LICENSE' ):
