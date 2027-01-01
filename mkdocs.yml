@@ -6,6 +6,9 @@ docs_dir: .
 site_dir: ../skittles-site
 strict: true
 
+extra_css:
+  - docs/extra.css
+
 theme:
   name: material
   features:
