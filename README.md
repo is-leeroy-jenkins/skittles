@@ -170,7 +170,7 @@ For a weather and air quality briefing, run `open-weather` for the named city an
 
 ## 📚 Documentation site
 
-The MkDocs site uses the Material theme and documents all 54 skill bundles and the 12 on-board operations in `docs/skills.md` and `docs/tools.md`. Install the root documentation dependencies from the repository root, then preview or build the site:
+The MkDocs renders the repository's existing Markdown guides directly, including all 54 skill bundles and the on-board references. Run it from the repository root. The generated site is written beside the checkout at `../skittles-site/`:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -183,7 +183,7 @@ Build the static site with strict link validation:
 python -m mkdocs build --strict
 ```
 
-MkDocs writes the generated site to `site/`; that build output is ignored by Git.
+MkDocs writes the generated site beside the checkout at `../skittles-site/`.
 
 ## ✅ Verification
 
