@@ -36,7 +36,7 @@
 
 """
 from typing import Any, Dict, List
-from .providers import Provider
+from .providers import AiAdapter as Provider
 from .registry import ToolSet
 from .errors import Error, Logger, throw_if
 
