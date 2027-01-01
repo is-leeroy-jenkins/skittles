@@ -4,7 +4,7 @@
 
 Skittles provides 54 independent agent skills for finding, retrieving and interpreting public data and authorized documents, and equipping applications with customized agent tools. Install only the directories you need. Each bundle includes its instructions and any scripts, references, and dependencies that are actually shipped. Follow the individual guide for runtime setup.
 
-[Install](#installation) · [Configure](#%EF%B8%8F-configuration) · [Run examples](#-examples) · [Verify](#-verification) · [Troubleshoot](#-troubleshooting) · [Skill Index](#-skill-index)
+[Install](#installation) · [Configure](#%EF%B8%8F-configuration) · [Run examples](#-examples) · [Verify](#-verification) · [Troubleshoot](#-troubleshooting) · [Skill Index](#-skill-index) · [Documentation](docs/index.md)
 
 ## 🛠️ Installation
 
@@ -75,6 +75,7 @@ Set secrets in the agent process environment or the deployment secret manager. N
 
 | Bundle | Configuration |
 | --- | --- |
+| on-board | `OPENAI_API_KEY` for hosted search, file search, code interpretation, and image generation. Local shell and browser tools do not require it. |
 | air-now, open-aq, purple-air | `AIRNOW_API_KEY`, `OPENAQ_API_KEY`, `PURPLEAIR_API_KEY` respectively |
 | us-census | `CENSUS_API_KEY` for data queries. Variable metadata is public. |
 | us-congress, gov-data | `CONGRESS_API_KEY` and `GOVINFO_API_KEY` respectively |
@@ -134,6 +135,26 @@ ___
 
 ![Census variable selection and retrieval](resources/image/census-data-flow.svg)
 
+### Import the on-board tools
+
+Install `on-board/requirements.txt` into the application's environment. From the `on-board` bundle directory, this checks the documented unique package import and lists its registered operations without making network requests:
+
+```python
+from pathlib import Path
+import sys
+
+sys.path.insert( 0, str( Path( 'scripts' ).resolve( ) ) )
+from onboard_tools import ToolSet
+
+tools = ToolSet( )
+try:
+    print( sorted( tools.operations ) )
+finally:
+    tools.close( )
+```
+
+Hosted operations require `OPENAI_API_KEY`; the key is checked before the OpenAI client is created. Keep local commands and browser actions within the permissions of the host process.
+
 ### Combine skills without sharing imports
 
 For a weather and air quality briefing, run `open-weather` for the named city and `air-now` for its confirmed ZIP in separate processes. Pass only the location, timestamp, units and selected observations into the briefing. Compare time windows before combining results. Retain source attribution and label any missing measurements.
@@ -147,15 +168,52 @@ For a weather and air quality briefing, run `open-weather` for the named city an
 
 </details>
 
+## 📚 Documentation site
+
+The MkDocs site uses the Material theme and the landing page in `docs/index.md`. Install the root documentation dependencies from the repository root, then preview or build the site:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m mkdocs serve
+```
+
+Build the static site with strict link validation:
+
+```powershell
+python -m mkdocs build --strict
+```
+
+MkDocs writes the generated site to `site/`; that build output is ignored by Git.
+
 ## ✅ Verification
 
-Run these checks from the source checkout in a dedicated environment.
+Run the offline suite from the source checkout in a dedicated Python 3.11 environment. CI also runs the same suite on Windows and Ubuntu with Python 3.11 and 3.13; each job enforces 100% statement coverage for `on-board/scripts`.
 
 ```powershell
 Set-Location $Source
 py -3.11 -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install -r tests\requirements.txt
-& .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+$Python = Join-Path $PWD '.venv\Scripts\python.exe'
+& $Python -m pip install -r tests\requirements.txt
+if ($LASTEXITCODE -ne 0) { throw 'Test dependency installation failed' }
+& $Python -B -m coverage run --source=on-board/scripts -m unittest discover -s tests -v
+if ($LASTEXITCODE -ne 0) { throw 'Offline test suite failed' }
+& $Python -m coverage report --fail-under=100
+if ($LASTEXITCODE -ne 0) { throw 'Coverage is below 100 percent' }
+```
+
+To run the optional Chromium integration test, install the on-board dependencies and Chromium, then enable the test flag:
+
+```powershell
+& $Python -m pip install -r on-board\requirements.txt
+& $Python -m playwright install chromium
+if ($LASTEXITCODE -ne 0) { throw 'Chromium installation failed' }
+$env:ONBOARD_BROWSER_TESTS = '1'
+try {
+    & $Python -B -m unittest discover -s tests -p test_onboard_browser.py -v
+    if ($LASTEXITCODE -ne 0) { throw 'Browser integration test failed' }
+} finally {
+    Remove-Item Env:ONBOARD_BROWSER_TESTS -ErrorAction SilentlyContinue
+}
 ```
 
 
