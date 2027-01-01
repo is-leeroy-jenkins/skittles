@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="396c8bc0-6b48-486d-8688-efbd3ff23893" name="Changes" comment="updates" />
+    <list default="true" id="396c8bc0-6b48-486d-8688-efbd3ff23893" name="Changes" comment="updates">
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -142,6 +144,7 @@
       <workItem from="1797378091225" duration="7865000" />
       <workItem from="1797471283326" duration="7409000" />
       <workItem from="1798147680746" duration="4797000" />
+      <workItem from="1798821995954" duration="296000" />
     </task>
     <task id="LOCAL-00007" summary="initial">
       <option name="closed" value="true" />

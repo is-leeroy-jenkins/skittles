@@ -172,8 +172,6 @@ py -3.11 -m venv .venv
 
 ###  Agent Skills
 
-
-
 <a id=air-now></a>
 
 <details>
