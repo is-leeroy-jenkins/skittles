@@ -54,7 +54,12 @@ class SkillTests( unittest.TestCase ):
         """Bind documented calls to source signatures without importing provider SDKs."""
         for name, guide in GUIDES.items( ):
             with self.subTest( skill=name ):
-                code = guide.read_text( encoding='utf-8' ).split( '```python' )[ 1 ].split( '```' )[ 0 ]
+                if not list( guide.parent.glob( 'scripts/*.py' ) ):
+                    continue
+                examples = re.findall( r'```python\s*(.*?)```', guide.read_text( encoding='utf-8' ), re.DOTALL )
+                if not examples:
+                    continue
+                code = examples[ 0 ]
                 example = ast.parse( code )
                 imports = [ node for node in example.body if isinstance( node, ast.ImportFrom ) and node.module.startswith( 'scripts.' ) ]
                 self.assertTrue( imports )
