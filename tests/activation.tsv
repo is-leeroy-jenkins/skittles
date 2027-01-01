@@ -47,3 +47,8 @@ wikipedia	Find a Wikipedia article in German.
 wonder	Prepare a CDC WONDER XML request template.
 world-population	Find WorldPop population rasters for Kenya.
 on-board	Equip my agent application with customized shell execution and provider tool adapters.
+citation-verify	Check whether the cited references support the claims in my report.
+docx	Create a Word report with headings and tracked changes.
+pptx	Build a PowerPoint deck and review rendered slides.
+statistical-analysis	Choose a statistical test and report effect sizes and assumptions.
+xlsx	Inspect spreadsheet formulas and recalculate the workbook.
