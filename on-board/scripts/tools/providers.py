@@ -1,14 +1,14 @@
 """
   ******************************************************************************************
       Assembly:                skittles
-      Filename:                adapters.py
+      Filename:                providers.py
       Author:                  Terry D. Eppler
       Created:                 12-16-2026
 
       Last Modified By:        Terry D. Eppler
       Last Modified On:        12-17-2026
   ******************************************************************************************
-  <copyright file='adapters.py' company='Terry D. Eppler'>
+  <copyright file='providers.py' company='Terry D. Eppler'>
 
          On-board provides reusable tools for application and agent workflows.
          Copyright ©  2026  Terry Eppler
@@ -25,7 +25,7 @@
 
   </copyright>
   <summary>
-    adapters.py — On-board provider function-call adapters.
+    providers.py — On-board provider function-call adapters.
 
     Purpose:
         Declare selected tools for OpenAI/Grok Responses, Claude Messages, and Gemini
