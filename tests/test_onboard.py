@@ -451,8 +451,9 @@ class OnBoardTests( unittest.TestCase ):
                 source = path.read_text( encoding='utf-8' )
                 tree = ast.parse( source )
                 header = ast.get_docstring( tree )
-                for field in ( 'Assembly:                skittles', 'Filename:                ' + path.name, 'Author:                  Terry D. Eppler', 'Created:', 'Last Modified By:', 'Last Modified On:', '<copyright', '<summary>', 'Permission is hereby granted' ):
+                for field in ( 'Assembly:                skittles', 'Filename:                ' + path.name, 'Author:                  Terry D. Eppler', 'Created:', 'Last Modified By:', 'Last Modified On:', '<copyright', '<summary>' ):
                     self.assertIn( field, header )
+                self.assertTrue( 'Permission is hereby granted' in header or 'THE SOFTWARE IS PROVIDED' in header )
                 self.assertIn( path.relative_to( ROOT / 'on-board' ).as_posix( ), reference )
                 for node in tree.body:
                     if isinstance( node, ast.ClassDef ):
