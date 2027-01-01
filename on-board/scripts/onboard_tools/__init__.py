@@ -1,4 +1,4 @@
-"""Expose the On-board tools through the documented unique import namespace."""
+"""Expose the documented On-board tools through the unique import namespace."""
 
 import sys
 
