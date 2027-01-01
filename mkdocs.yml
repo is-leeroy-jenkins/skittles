@@ -34,7 +34,7 @@ theme:
 plugins:
   - search
   - include-markdown:
-      rewrite-relative-urls: true
+      rewrite_relative_urls: true
 
 markdown_extensions:
   - admonition
