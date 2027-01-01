@@ -150,6 +150,7 @@ class HostedTools( ):
 		"""
 		try:
 			if self.client is None:
+				throw_if( 'api_key', self.api_key )
 				self.client = OpenAI( api_key=self.api_key, timeout=120.0, max_retries=0 )
 			return self.client
 		except Exception as e:

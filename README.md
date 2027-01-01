@@ -2,7 +2,7 @@
 
 ![Skittles](resources/image/skittles.png)
 
-Skittles provides 49 independent agent skills for finding, retrieving and interpreting public data and authorized documents, and equipping applications with customized agent tools. Install only the directories you need. Each bundle includes its own instructions, callable scripts, reference and dependencies.
+Skittles provides 54 independent agent skills for finding, retrieving and interpreting public data and authorized documents, and equipping applications with customized agent tools. Install only the directories you need. Each bundle includes its instructions and any scripts, references, and dependencies that are actually shipped. Follow the individual guide for runtime setup.
 
 [Install](#installation) · [Configure](#%EF%B8%8F-configuration) · [Run examples](#-examples) · [Verify](#-verification) · [Troubleshoot](#-troubleshooting) · [Skill Index](#-skill-index)
 
@@ -41,13 +41,18 @@ foreach ($Name in $Names) {
     if (Test-Path $Target) { throw "Review existing installation at $Target" }
     py -3.11 -m venv $Environment
     if ($LASTEXITCODE -ne 0) { throw "Cannot create environment for $Name" }
-    & "$Environment\Scripts\python.exe" -m pip install -r "$Bundle\requirements.txt"
-    if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed for $Name" }
+    $Requirements = Join-Path $Bundle "requirements.txt"
+    if (Test-Path -LiteralPath $Requirements) {
+        & "$Environment\Scripts\python.exe" -m pip install -r $Requirements
+        if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed for $Name" }
+    } else {
+        Write-Host "No Python requirements.txt for $Name; follow its SKILL.md runtime setup."
+    }
     Copy-Item -LiteralPath $Bundle -Destination $Target -Recurse -ErrorAction Stop
 }
 ```
 
-The root requirements file installs documentation tooling. Each bundle's requirements file supplies its runtime. For browser rendering in `web-crawler`, also run `& "$Environments\web-crawler\Scripts\python.exe" -m playwright install chromium` after installing that bundle.
+The root requirements file installs documentation tooling. A bundle's `requirements.txt` supplies its Python runtime dependencies when present; follow its `SKILL.md` for any additional runtime requirements. For browser rendering in `web-crawler`, also run `& "$Environments\web-crawler\Scripts\python.exe" -m playwright install chromium` after installing that bundle.
 
 ### Deploy and update
 
@@ -714,16 +719,16 @@ py -3.11 -m venv .venv
 | Component | What it does | Functionality |
 | --- | --- | --- |
 | [scripts/onboard.py](on-board/scripts/onboard.py) | Bundle-directory entry point and public exports. | execute_shell validates the required workspace with throw_if and delegates command execution; exports all application-facing classes. |
-| [scripts/tools/__init__.py](on-board/scripts/onboard_tools/__init__.py) | Unique application import namespace. | Exports OpenAIWorkflow, ToolSet, ProviderAdapter, HostedTools, ShellTools, BrowserTools, and Error without executing tools. |
-| [scripts/tools/config.py](on-board/scripts/onboard_tools/config.py) | Environment configuration. | Exposes OPENAI_API_KEY from the OS environment; HostedTools assigns it in its constructor. No credential arguments are added. |
-| [scripts/tools/errors.py](on-board/scripts/onboard_tools/errors.py) | Required-argument guards and contextual logging. | throw_if rejects missing/blank/empty required values; Error retains the original category across wrapping; Logger records module/class/method context without raw provider messages. |
-| [scripts/tools/hosted.py](on-board/scripts/onboard_tools/hosted.py) | Hosted search, indexing, interpretation, and artifacts. | Provides lazy client creation, web search with domain/location/context options, store creation, file upload/indexing, chunk search, hosted code interpretation, container-file downloads, and PNG generation. |
-| [scripts/tools/local.py](on-board/scripts/onboard_tools/local.py) | Local command and Python execution. | Runs executable argument lists without implicit shell expansion, selects workspace working directories, returns stdout/stderr/exit status, and handles Windows/POSIX timeout termination. |
-| [scripts/tools/browser.py](on-board/scripts/onboard_tools/browser.py) | Persistent browser control. | Opens/reuses Chromium; supports click, double-click, move, scroll, type, keypress, drag, wait, and viewport screenshots; releases resources after normal use or partial startup. |
-| [scripts/tools/registry.py](on-board/scripts/onboard_tools/registry.py) | Shared dispatch and cleanup. | Loads packaged contracts, binds all twelve tool operations, dispatches argument dictionaries, and closes browser/SDK resources even when browser cleanup fails. |
-| [scripts/tools/adapters.py](on-board/scripts/onboard_tools/adapters.py) | Four provider declaration/result adapters. | Formats OpenAI/Grok Responses, Claude Messages, and Gemini Interactions declarations; handles call IDs, JSON arguments, declared-tool restrictions, cached replay, native screenshot payloads, and correlated errors. |
-| [scripts/tools/workflow.py](on-board/scripts/onboard_tools/workflow.py) | Complete bounded OpenAI workflow. | Retains complete response history, dispatches requested calls, reports provider status or turn_limit, and closes owned resources in finally. |
-| [scripts/tools/contracts.json](on-board/scripts/onboard_tools/contracts.json) | Tool declaration contracts. | Defines the twelve tool names, descriptions, required fields, optional defaults, supported values, and parameter shapes used by adapters. |
+| [onboard_tools/__init__.py](on-board/scripts/onboard_tools/__init__.py) | Unique application import namespace. | Exports OpenAIWorkflow, ToolSet, ProviderAdapter, HostedTools, ShellTools, BrowserTools, and Error without executing tools. |
+| [scripts/tools/config.py](on-board/scripts/tools/config.py) | Environment configuration. | Exposes OPENAI_API_KEY from the OS environment; HostedTools assigns it in its constructor. No credential arguments are added. |
+| [scripts/tools/errors.py](on-board/scripts/tools/errors.py) | Required-argument guards and contextual logging. | throw_if rejects missing/blank/empty required values; Error retains the original category across wrapping; Logger records module/class/method context without raw provider messages. |
+| [scripts/tools/hosted.py](on-board/scripts/tools/hosted.py) | Hosted search, indexing, interpretation, and artifacts. | Provides lazy client creation, web search with domain/location/context options, store creation, file upload/indexing, chunk search, hosted code interpretation, container-file downloads, and PNG generation. |
+| [scripts/tools/local.py](on-board/scripts/tools/local.py) | Local command and Python execution. | Runs executable argument lists without implicit shell expansion, selects workspace working directories, returns stdout/stderr/exit status, and handles Windows/POSIX timeout termination. |
+| [scripts/tools/browser.py](on-board/scripts/tools/browser.py) | Persistent browser control. | Opens/reuses Chromium; supports click, double-click, move, scroll, type, keypress, drag, wait, and viewport screenshots; releases resources after normal use or partial startup. |
+| [scripts/tools/registry.py](on-board/scripts/tools/registry.py) | Shared dispatch and cleanup. | Loads packaged contracts, binds all twelve tool operations, dispatches argument dictionaries, and closes browser/SDK resources even when browser cleanup fails. |
+| [scripts/tools/providers.py](on-board/scripts/tools/providers.py) | Four provider declaration/result adapters. | Formats OpenAI/Grok Responses, Claude Messages, and Gemini Interactions declarations; handles call IDs, JSON arguments, declared-tool restrictions, cached replay, native screenshot payloads, and correlated errors. |
+| [scripts/tools/workflow.py](on-board/scripts/tools/workflow.py) | Complete bounded OpenAI workflow. | Retains complete response history, dispatches requested calls, reports provider status or turn_limit, and closes owned resources in finally. |
+| [scripts/tools/contracts.json](on-board/scripts/tools/contracts.json) | Tool declaration contracts. | Defines the twelve tool names, descriptions, required fields, optional defaults, supported values, and parameter shapes used by adapters. |
 | [agents/openai.yaml](on-board/agents/openai.yaml) | Discovery metadata. | Provides the skill display name, short description, and example activation prompt. |
 | [requirements.txt](on-board/requirements.txt) | Runtime dependencies. | Installs the OpenAI SDK and Playwright; Chromium installation is separate. |
 | [SKILL.md](on-board/SKILL.md) | Agent workflow instructions. | Documents discovery, tool selection, execution, recovery, and application/runtime constraints. |
@@ -1300,6 +1305,63 @@ All ten Python modules have **100% statement coverage** in the offline regressio
 
 </details>
 
+
+
+
+<a id=citation-verify></a>
+
+<details>
+<summary><strong>citation-verify</strong></summary><br>
+
+- Verify bibliographic metadata and assess whether cited sources support specific claims. The guide uses a manual-first evidence protocol; no CLI package is bundled.
+
+[Skill guide](citation-verify/SKILL.md) · [License](citation-verify/LICENSE) · [Back to index](#-skill-index)
+
+</details>
+
+<a id=docx></a>
+
+<details>
+<summary><strong>docx</strong></summary><br>
+
+- Create, read, and edit Word documents with docx-js, Pandoc, OOXML guidance, and native Word workflows for comments and tracked changes.
+
+[Skill guide](docx/SKILL.md) · [License](docx/LICENSE) · [Back to index](#-skill-index)
+
+</details>
+
+<a id=pptx></a>
+
+<details>
+<summary><strong>pptx</strong></summary><br>
+
+- Create and inspect PowerPoint decks with pptxgenjs, markitdown, native PowerPoint or Impress editing, and rendered visual review.
+
+[Skill guide](pptx/SKILL.md) · [License](pptx/LICENSE) · [Back to index](#-skill-index)
+
+</details>
+
+<a id=statistical-analysis></a>
+
+<details>
+<summary><strong>statistical-analysis</strong></summary><br>
+
+- Choose and report statistical analyses with assumption checks, effect sizes, power analysis, and Bayesian alternatives. Dependencies are listed in the bundle.
+
+[Skill guide](statistical-analysis/SKILL.md) · [License](statistical-analysis/LICENSE) · [Back to index](#-skill-index)
+
+</details>
+
+<a id=xlsx></a>
+
+<details>
+<summary><strong>xlsx</strong></summary><br>
+
+- Create, inspect, and edit spreadsheets with openpyxl and pandas; recalculate in Excel or LibreOffice and review cached formula results.
+
+[Skill guide](xlsx/SKILL.md) · [License](xlsx/LICENSE) · [Back to index](#-skill-index)
+
+</details>
 
 
 ### ⚖️ License

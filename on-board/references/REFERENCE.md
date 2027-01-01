@@ -174,16 +174,16 @@ OpenAI/Grok strict mode is explicitly disabled to preserve optional fields.
 | File | Purpose | Complete functionality |
 | --- | --- | --- |
 | [scripts/onboard.py](../scripts/onboard.py) | Bundle-directory entry point and public exports. | execute_shell validates the required workspace with throw_if and delegates command execution; exports all application-facing classes. |
-| [scripts/onboard_tools/__init__.py](../scripts/onboard_tools/__init__.py) | Unique application import namespace. | Exports OpenAIWorkflow, ToolSet, ProviderAdapter, HostedTools, ShellTools, BrowserTools, and Error without executing tools. |
-| [scripts/onboard_tools/config.py](../scripts/onboard_tools/config.py) | Environment configuration. | Exposes OPENAI_API_KEY from the OS environment; HostedTools assigns it in its constructor. No credential arguments are added. |
-| [scripts/onboard_tools/errors.py](../scripts/onboard_tools/errors.py) | Required-argument guards and contextual logging. | throw_if rejects missing/blank/empty required values; Error retains the original category across wrapping; Logger records module/class/method context without raw provider messages. |
-| [scripts/onboard_tools/hosted.py](../scripts/onboard_tools/hosted.py) | Hosted search, indexing, interpretation, and artifacts. | Provides lazy client creation, web search with domain/location/context options, store creation, file upload/indexing, chunk search, hosted code interpretation, container-file downloads, and PNG generation. |
-| [scripts/onboard_tools/local.py](../scripts/onboard_tools/local.py) | Local command and Python execution. | Runs executable argument lists without implicit shell expansion, selects workspace working directories, returns stdout/stderr/exit status, and handles Windows/POSIX timeout termination. |
-| [scripts/onboard_tools/browser.py](../scripts/onboard_tools/browser.py) | Persistent browser control. | Opens/reuses Chromium; supports click, double-click, move, scroll, type, keypress, drag, wait, and viewport screenshots; releases resources after normal use or partial startup. |
-| [scripts/onboard_tools/registry.py](../scripts/onboard_tools/registry.py) | Shared dispatch and cleanup. | Loads packaged contracts, binds all twelve tool operations, dispatches argument dictionaries, and closes browser/SDK resources even when browser cleanup fails. |
-| [scripts/onboard_tools/adapters.py](../scripts/onboard_tools/adapters.py) | Four provider declaration/result adapters. | Formats OpenAI/Grok Responses, Claude Messages, and Gemini Interactions declarations; handles call IDs, JSON arguments, declared-tool restrictions, cached replay, native screenshot payloads, and correlated errors. |
-| [scripts/onboard_tools/workflow.py](../scripts/onboard_tools/workflow.py) | Complete bounded OpenAI workflow. | Retains complete response history, dispatches requested calls, reports provider status or turn_limit, and closes owned resources in finally. |
-| [scripts/onboard_tools/contracts.json](../scripts/onboard_tools/contracts.json) | Tool declaration contracts. | Defines the twelve tool names, descriptions, required fields, optional defaults, supported values, and parameter shapes used by adapters. |
+| [scripts/onboard_tools/__init__.py](../scripts/tools/__init__.py) | Unique application import namespace. | Exports OpenAIWorkflow, ToolSet, ProviderAdapter, HostedTools, ShellTools, BrowserTools, and Error without executing tools. |
+| [scripts/onboard_tools/config.py](../scripts/tools/config.py) | Environment configuration. | Exposes OPENAI_API_KEY from the OS environment; HostedTools assigns it in its constructor. No credential arguments are added. |
+| [scripts/onboard_tools/errors.py](../scripts/tools/errors.py) | Required-argument guards and contextual logging. | throw_if rejects missing/blank/empty required values; Error retains the original category across wrapping; Logger records module/class/method context without raw provider messages. |
+| [scripts/onboard_tools/hosted.py](../scripts/tools/hosted.py) | Hosted search, indexing, interpretation, and artifacts. | Provides lazy client creation, web search with domain/location/context options, store creation, file upload/indexing, chunk search, hosted code interpretation, container-file downloads, and PNG generation. |
+| [scripts/onboard_tools/local.py](../scripts/tools/local.py) | Local command and Python execution. | Runs executable argument lists without implicit shell expansion, selects workspace working directories, returns stdout/stderr/exit status, and handles Windows/POSIX timeout termination. |
+| [scripts/onboard_tools/browser.py](../scripts/tools/browser.py) | Persistent browser control. | Opens/reuses Chromium; supports click, double-click, move, scroll, type, keypress, drag, wait, and viewport screenshots; releases resources after normal use or partial startup. |
+| [scripts/onboard_tools/registry.py](../scripts/tools/registry.py) | Shared dispatch and cleanup. | Loads packaged contracts, binds all twelve tool operations, dispatches argument dictionaries, and closes browser/SDK resources even when browser cleanup fails. |
+| [scripts/onboard_tools/adapters.py](../scripts/tools/providers.py) | Four provider declaration/result adapters. | Formats OpenAI/Grok Responses, Claude Messages, and Gemini Interactions declarations; handles call IDs, JSON arguments, declared-tool restrictions, cached replay, native screenshot payloads, and correlated errors. |
+| [scripts/onboard_tools/workflow.py](../scripts/tools/workflow.py) | Complete bounded OpenAI workflow. | Retains complete response history, dispatches requested calls, reports provider status or turn_limit, and closes owned resources in finally. |
+| [scripts/onboard_tools/contracts.json](../scripts/tools/contracts.json) | Tool declaration contracts. | Defines the twelve tool names, descriptions, required fields, optional defaults, supported values, and parameter shapes used by adapters. |
 | [agents/openai.yaml](../agents/openai.yaml) | Discovery metadata. | Provides the skill display name, short description, and example activation prompt. |
 | [requirements.txt](../requirements.txt) | Runtime dependencies. | Installs the OpenAI SDK and Playwright; Chromium installation is separate. |
 | [SKILL.md](../SKILL.md) | Agent workflow instructions. | Documents discovery, tool selection, execution, recovery, and application/runtime constraints. |
@@ -970,3 +970,18 @@ Implementation checked against provider documentation and OpenAI Python SDK 2.54
 - [Claude tool definitions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
 - [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling)
 - [Playwright Python](https://playwright.dev/python/docs/intro)
+
+
+## Source files
+
+- `scripts/onboard.py`
+- `scripts/onboard_tools/__init__.py`
+- `scripts/tools/__init__.py`
+- `scripts/tools/browser.py`
+- `scripts/tools/config.py`
+- `scripts/tools/errors.py`
+- `scripts/tools/hosted.py`
+- `scripts/tools/local.py`
+- `scripts/tools/providers.py`
+- `scripts/tools/registry.py`
+- `scripts/tools/workflow.py`
