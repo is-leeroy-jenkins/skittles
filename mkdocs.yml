@@ -2,12 +2,12 @@ site_name: Skittles
 site_description: Independent agent skills for public data and authorized documents
 repo_url: https://github.com/is-leeroy-jenkins/skittles
 
-docs_dir: .
+docs_dir: docs
 site_dir: ../skittles-site
 strict: true
 
 extra_css:
-  - docs/extra.css
+  - extra.css
 
 theme:
   name: material
@@ -33,6 +33,8 @@ theme:
 
 plugins:
   - search
+  - include-markdown:
+      rewrite-relative-urls: true
 
 markdown_extensions:
   - admonition
