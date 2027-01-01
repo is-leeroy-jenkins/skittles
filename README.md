@@ -4,7 +4,7 @@
 
 Skittles provides 54 independent agent skills for finding, retrieving and interpreting public data and authorized documents, and equipping applications with customized agent tools. Install only the directories you need. Each bundle includes its instructions and any scripts, references, and dependencies that are actually shipped. Follow the individual guide for runtime setup.
 
-[Install](#installation) · [Configure](#%EF%B8%8F-configuration) · [Run examples](#-examples) · [Verify](#-verification) · [Troubleshoot](#-troubleshooting) · [Skill Index](#-skill-index)
+[Install](#installation) · [Configure](#%EF%B8%8F-configuration) · [Run examples](#-examples) · [Verify](#-verification) · [Troubleshoot](#-troubleshooting) · [Skill Index](#-skill-index) · [Documentation](docs/index.md)
 
 ## 🛠️ Installation
 
@@ -167,6 +167,23 @@ For a weather and air quality briefing, run `open-weather` for the named city an
 ![Retrieval and processing workflows](resources/image/workflows.svg)
 
 </details>
+
+## 📚 Documentation site
+
+The MkDocs site uses the Material theme and the landing page in `docs/index.md`. Install the root documentation dependencies from the repository root, then preview or build the site:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m mkdocs serve
+```
+
+Build the static site with strict link validation:
+
+```powershell
+python -m mkdocs build --strict
+```
+
+MkDocs writes the generated site to `site/`; that build output is ignored by Git.
 
 ## ✅ Verification
 
