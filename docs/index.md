@@ -6,6 +6,9 @@ Each bundle has its own `SKILL.md`. Some bundles also include Python scripts, re
 
 ## Browse and install
 
+- [Available skills](skills.md)
+- [Available on-board tools](tools.md)
+
 - [Full skill catalog and installation guide](https://github.com/is-leeroy-jenkins/skittles/blob/main/README.md#-skill-index)
 - [README](https://github.com/is-leeroy-jenkins/skittles/blob/main/README.md)
 - [Source repository](https://github.com/is-leeroy-jenkins/skittles)
