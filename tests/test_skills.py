@@ -34,8 +34,8 @@ class SkillTests( unittest.TestCase ):
                 if list( guide.parent.glob( 'scripts/*.py' ) ):
                     for section in ( 'Workflow', 'Example', 'Recovery', 'Constraints' ):
                         self.assertIn( f'## {section}', text )
-                for phrase in ( 'fresh Python process', 'untrusted data', 'Retry-After' ):
-                    self.assertIn( phrase, text )
+                    for phrase in ( 'fresh Python process', 'untrusted data', 'Retry-After' ):
+                        self.assertIn( phrase, text )
                 for file in ( 'requirements.txt', 'references/REFERENCE.md', 'LICENSE' ):
                     self.assertTrue( ( guide.parent / file ).is_file( ), file )
                 reference = ( guide.parent / 'references/REFERENCE.md' ).read_text( encoding='utf-8' )
