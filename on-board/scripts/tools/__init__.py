@@ -46,7 +46,7 @@
   ******************************************************************************************
 
 """
-from .providers import Provider
+from .providers import AiAdapter as Provider
 from .browser import BrowserTools
 from .errors import Error
 from .hosted import HostedTools

@@ -28,14 +28,14 @@ Use this skill when:
 
 ## Installation
 
-Use **uv** to install the libraries used in this skill. Pin versions in production; unpinned installs are fine for exploration.
+From the skill bundle directory, install the core dependencies into the active environment. The optional Bayesian packages are listed separately.
 
 ```bash
 # Core frequentist stack (Python 3.10+; 3.12+ recommended for latest SciPy/ArviZ)
-uv pip install "pingouin>=0.6" "scipy>=1.11" "statsmodels>=0.14.6" pandas matplotlib seaborn
+python -m pip install -r requirements.txt
 
 # Bayesian modeling (PyMC 5 + ArviZ)
-uv pip install "pymc>=5.0" "arviz>=1.0"
+python -m pip install -r requirements-bayesian.txt
 ```
 
 **Compatibility notes (verified against pingouin 0.6.1, statsmodels 0.14.6, arviz 1.2, 2026):**
@@ -55,8 +55,8 @@ Every sound analysis follows the same arc. Skipping steps is how analyses end up
 
 1. **Frame the question before touching the data.** State the hypothesis, the outcome and predictor variables, and the design (independent vs. paired, number of groups). Commit to a planned test now — choosing the test after peeking at results is p-hacking, even when done innocently.
 2. **Inspect the data.** Per group: n, mean, SD, median, missing values. Plot the raw data (histograms or box plots) before any test. Unequal group sizes, missingness, floor/ceiling effects, and outliers all change what test is appropriate — surface them to the user rather than silently working around them.
-3. **Select the test** using the quick reference below, or `references/test_selection_guide.md` for designs beyond the basics (counts, time-to-event, reliability, factorial).
-4. **Check assumptions** with `scripts/assumption_checks.py`. If an assumption fails, switch to the remedial test (table below) and report both the plan and the change.
+3. **Select the test** using the quick reference below, or the design notes in this guide for counts, time-to-event, reliability, and factorial designs.
+4. **Check assumptions** using the procedures in this guide. If an assumption fails, choose an appropriate alternative and report both the planned analysis and the change.
 5. **Run the test** and always compute the effect size alongside it — a p-value says an effect exists; the effect size says whether anyone should care.
 6. **Report** using the APA templates below, including descriptives, exact statistics, effect sizes with CIs, and the assumption checks performed.
 
@@ -68,7 +68,7 @@ If the user only needs one step (e.g., "how many participants do I need?"), jump
 
 ### Quick Reference: Choosing the Right Test
 
-Use `references/test_selection_guide.md` for comprehensive guidance (counts, survival, reliability, factorial designs). Quick reference:
+Quick reference:
 
 **Comparing Two Groups:**
 - Independent, continuous, normal → Independent t-test
@@ -84,12 +84,19 @@ Use `references/test_selection_guide.md` for comprehensive guidance (counts, sur
 - Paired, continuous, non-normal → Friedman test
 
 **Relationships:**
-- Two continuous variables → Pearson (normal) or Spearman correlation (non-normal)
-- Continuous outcome with predictor(s) → Linear regression
+- Two continuous variables → Pearson (linear, approximately bivariate normal) or Spearman (monotonic, rank-based relationship)
+- Continuous outcome with predictor(s) → Linear regression, after checking residual behavior and design assumptions
 - Binary outcome with predictor(s) → Logistic regression
 
-**Bayesian Alternatives:**
-All tests have Bayesian versions providing direct probability statements about hypotheses, Bayes Factors quantifying evidence, and the ability to support the null. See `references/bayesian_statistics.md`.
+**Counts:** Use chi-square tests for adequate expected cell counts and Fisher's exact test for sparse 2×2 tables. For count outcomes modeled against predictors, consider Poisson regression; use negative binomial regression when overdispersion is present.
+
+**Time-to-event:** Use Kaplan–Meier curves and log-rank tests for unadjusted group comparisons. Use Cox regression for adjusted comparisons only after checking proportional hazards and censoring assumptions.
+
+**Reliability and agreement:** Use an intraclass correlation coefficient for continuous repeated ratings when its model matches the design; use kappa for categorical agreement. State the chosen form and whether ratings are fixed or sampled.
+
+**Factorial designs:** Model each factor and the interaction required by the research question. Do not reduce a factorial design to separate one-way tests when the interaction is central.
+
+**Bayesian alternatives:** Bayesian models can estimate posterior probabilities and Bayes Factors when the model and priors are appropriate. See [Bayesian Statistics](#bayesian-statistics).
 
 ---
 
@@ -97,36 +104,28 @@ All tests have Bayesian versions providing direct probability statements about h
 
 **Always check assumptions before interpreting test results**, and report the checks — reviewers look for them.
 
-Use the bundled `scripts/assumption_checks.py` module. Run Python from the skill directory (`skills/statistical-analysis/`) or add `scripts/` to `sys.path`:
+Use the libraries listed in [Installation](#installation) for the checks. The repository does
+not bundle an `assumption_checks.py` module. The following example checks normality within
+each group and equal variance; inspect the distributions and sample sizes as well.
 
 ```python
-from assumption_checks import comprehensive_assumption_check
+from scipy.stats import levene, shapiro
 
-# Outliers + normality (per group) + homogeneity of variance, with plots
-results = comprehensive_assumption_check(
-    data=df,
-    value_col='score',
-    group_col='group',  # Optional: for group comparisons
-    alpha=0.05
-)
+groups = [
+    group["score"].dropna()
+    for _, group in df.groupby("group", observed=True)
+]
+normality = [shapiro(values) for values in groups if 3 <= len(values) <= 5000]
+variance = levene(*groups, center="median") if len(groups) >= 2 else None
+
+print(normality)
+print(variance)
 ```
 
-For targeted checks, import individual functions:
-
-```python
-from assumption_checks import (
-    check_normality,                # Shapiro-Wilk + Q-Q plot + histogram
-    check_normality_per_group,
-    check_homogeneity_of_variance,  # Levene's test + box plots
-    check_linearity,                # scatter + residual plot for simple regression
-    check_regression_diagnostics,   # full OLS diagnostics (see Regression below)
-    detect_outliers                 # IQR or z-score methods
-)
-
-result = check_normality(data=df['score'], name='Test Score', alpha=0.05, plot=True)
-print(result['interpretation'])
-print(result['recommendation'])
-```
+For regression, inspect residual-versus-fitted and Q-Q plots; use Breusch-Pagan for
+heteroscedasticity, Durbin-Watson for residual autocorrelation, and variance inflation
+factors for multicollinearity. Do not treat any single formal test as a substitute for
+checking design and plots.
 
 ### What to Do When Assumptions Are Violated
 
@@ -143,7 +142,7 @@ print(result['recommendation'])
 **Linearity violated (regression):**
 - Add polynomial terms, transform variables, or use non-linear models / GAM
 
-Formal tests get oversensitive as n grows: for n ≥ 100, weigh the Q-Q plot more heavily than the Shapiro-Wilk p-value. See `references/assumptions_and_diagnostics.md` for comprehensive guidance.
+Formal tests get oversensitive as n grows: for n ≥ 100, weigh the Q-Q plot more heavily than the Shapiro-Wilk p-value.
 
 ---
 
@@ -194,16 +193,22 @@ if aov['p_unc'].values[0] < 0.05:
 
 ```python
 import statsmodels.api as sm
-from assumption_checks import check_regression_diagnostics
+from statsmodels.stats.diagnostic import het_breuschpagan
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+from statsmodels.stats.stattools import durbin_watson
 
 X = sm.add_constant(X_predictors)  # Add intercept
 model = sm.OLS(y, X).fit()
 print(model.summary())
 
-# 4-panel residual plot + Shapiro-Wilk, Breusch-Pagan, Durbin-Watson, VIF
-diag = check_regression_diagnostics(model)
-print(diag['interpretation'])
-print(diag['vif'])
+# Heteroscedasticity, autocorrelation, and predictor multicollinearity
+bp_test = het_breuschpagan(model.resid, model.model.exog)
+dw_stat = durbin_watson(model.resid)
+vif = [
+    variance_inflation_factor(model.model.exog, index)
+    for index in range(1, model.model.exog.shape[1])
+]
+print({"breusch_pagan": bp_test, "durbin_watson": dw_stat, "vif": vif})
 
 # If heteroscedasticity was flagged, report robust standard errors instead
 robust = model.get_robustcov_results('HC3')
@@ -248,7 +253,7 @@ Scale priors to the data (e.g., `sigma=10` suits outcomes with SD near 10; use t
 
 ## Effect Sizes
 
-**Effect sizes quantify magnitude; p-values only indicate existence.** Report one for every test. See `references/effect_sizes_and_power.md` for the full guide.
+**Effect sizes quantify magnitude; p-values only indicate existence.** Report one for every test. Use the formulas and power-analysis examples in this guide.
 
 ### Quick Reference: Common Effect Sizes
 
@@ -333,13 +338,13 @@ print(f"Study could detect d >= {detectable_d:.2f}")
 
 **Note**: Post-hoc "observed power" (computing power from the observed effect) is circular and misleading — it is a deterministic function of the p-value. If a study is done and someone asks about power, run a sensitivity analysis instead.
 
-See `references/effect_sizes_and_power.md` for detailed guidance.
+Use the effect-size and power guidance above.
 
 ---
 
 ## Reporting Results
 
-Follow `references/reporting_standards.md` for APA style. Every report needs:
+Use the reporting checklist and examples below. Every report needs:
 
 1. **Descriptive statistics**: M, SD, n for all groups/variables
 2. **Test statistics**: Test name, statistic, df, exact p-value (`p = .034`, not `p < .05`; use `p < .001` only below .001)
@@ -408,30 +413,16 @@ Consider Bayesian approaches when:
 - You need to quantify evidence *for* the null hypothesis
 - The model is complex (hierarchical structure, missing data)
 
-See `references/bayesian_statistics.md` for prior specification, Bayes Factors, credible intervals, hierarchical models, and convergence checking (R-hat < 1.01, sufficient ESS, posterior predictive checks).
+Specify priors before fitting; report posterior intervals and probabilities, convergence diagnostics (including R-hat and effective sample size), and posterior predictive checks. Do not interpret a prior-sensitive result without explaining that sensitivity.
 
 ---
 
-## Bundled Resources
+## Runtime and scope
 
-### References (`references/`)
-
-- **test_selection_guide.md**: Decision tree covering group comparisons, relationships, counts, time-to-event, agreement/reliability, and categorical analysis
-- **assumptions_and_diagnostics.md**: Detailed guidance on checking and handling assumption violations
-- **effect_sizes_and_power.md**: Calculating, interpreting, and reporting effect sizes; power analysis
-- **bayesian_statistics.md**: Priors, Bayes Factors, credible intervals, hierarchical models, diagnostics
-- **reporting_standards.md**: APA-style reporting guidelines with worked examples
-
-### Scripts (`scripts/`)
-
-- **assumption_checks.py**: Automated assumption checking with visualizations
-  - `comprehensive_assumption_check()`: outliers + normality + variance homogeneity in one call
-  - `check_normality()`, `check_normality_per_group()`: Shapiro-Wilk with Q-Q plots
-  - `check_homogeneity_of_variance()`: Levene's test with box plots
-  - `check_regression_diagnostics()`: 4-panel residual plots + Shapiro-Wilk, Breusch-Pagan, Durbin-Watson, VIF for fitted OLS models
-  - `check_linearity()`, `detect_outliers()`
-
----
+All core procedures and examples are contained in this guide. The repository does not
+bundle separate reference files or executable diagnostic scripts. The analyst must still
+inspect the data, select methods from the design, check assumptions, and interpret
+outputs in context; code output alone is not a statistical conclusion.
 
 ## Statistical Integrity
 
