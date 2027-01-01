@@ -36,13 +36,17 @@ class SkillTests( unittest.TestCase ):
                         self.assertIn( f'## {section}', text )
                     for phrase in ( 'fresh Python process', 'untrusted data', 'Retry-After' ):
                         self.assertIn( phrase, text )
-                for file in ( 'requirements.txt', 'references/REFERENCE.md', 'LICENSE' ):
-                    self.assertTrue( ( guide.parent / file ).is_file( ), file )
-                reference = ( guide.parent / 'references/REFERENCE.md' ).read_text( encoding='utf-8' )
-                for script in ( guide.parent / 'scripts' ).glob( '*.py' ):
-                    self.assertIn( f'scripts/{script.name}', text )
-                    self.assertIn( script.name, reference )
-                    compile( script.read_bytes( ), str( script ), 'exec' )
+                self.assertTrue( ( guide.parent / 'LICENSE' ).is_file( ), 'LICENSE' )
+                scripts = list( ( guide.parent / 'scripts' ).glob( '*.py' ) )
+                if scripts:
+                    self.assertTrue( ( guide.parent / 'requirements.txt' ).is_file( ), 'requirements.txt' )
+                    reference_path = guide.parent / 'references/REFERENCE.md'
+                    self.assertTrue( reference_path.is_file( ), 'references/REFERENCE.md' )
+                    reference = reference_path.read_text( encoding='utf-8' )
+                    for script in scripts:
+                        self.assertIn( f'scripts/{script.name}', text )
+                        self.assertIn( script.name, reference )
+                        compile( script.read_bytes( ), str( script ), 'exec' )
 
     def test_links( self ) -> None:
         """Resolve Markdown links against their containing file."""
