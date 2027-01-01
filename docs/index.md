@@ -1,5 +1,5 @@
 
-![](docs/img/skittles_portfolio.png)
+![](https://github.com/is-leeroy-jenkins/skittles/blob/main/docs/img/skittles_portfolio.png)
 
 # Skittles
 
