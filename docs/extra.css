@@ -1,0 +1,10 @@
+/* Dark-mode surface colors. The light scheme keeps Material's defaults. */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0b0f14;
+  --md-default-bg-color--light: #111820;
+  --md-default-bg-color--lighter: #17212b;
+  --md-default-bg-color--lightest: #1d2935;
+  --md-code-bg-color: #111820;
+  --md-footer-bg-color: #080b10;
+  --md-footer-bg-color--dark: #05070a;
+}
