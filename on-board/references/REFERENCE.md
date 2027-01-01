@@ -970,3 +970,18 @@ Implementation checked against provider documentation and OpenAI Python SDK 2.54
 - [Claude tool definitions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
 - [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling)
 - [Playwright Python](https://playwright.dev/python/docs/intro)
+
+
+## Source files
+
+- `scripts/onboard.py`
+- `scripts/onboard_tools/__init__.py`
+- `scripts/tools/__init__.py`
+- `scripts/tools/browser.py`
+- `scripts/tools/config.py`
+- `scripts/tools/errors.py`
+- `scripts/tools/hosted.py`
+- `scripts/tools/local.py`
+- `scripts/tools/providers.py`
+- `scripts/tools/registry.py`
+- `scripts/tools/workflow.py`
