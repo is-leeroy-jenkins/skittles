@@ -2,8 +2,8 @@ site_name: Skittles
 site_description: Independent agent skills for public data and authorized documents
 repo_url: https://github.com/is-leeroy-jenkins/skittles
 
-docs_dir: docs
-site_dir: site
+docs_dir: .
+site_dir: ../skittles-site
 strict: true
 
 theme:
@@ -44,9 +44,3 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
-
-nav:
-  - Home: index.md
-  - Catalog:
-      - Skills: skills.md
-      - On-board tools: tools.md
