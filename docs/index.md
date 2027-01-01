@@ -1,3 +1,6 @@
+
+![](docs/img/skittles_portfolio.png)
+
 # Skittles
 
 Skittles contains 54 independent agent skill bundles for finding, retrieving, and interpreting public data and authorized documents, plus customized tools for application workflows.
