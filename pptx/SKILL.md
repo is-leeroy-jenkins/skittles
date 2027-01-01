@@ -185,16 +185,9 @@ unzip -t output.pptx
 # Then open in PowerPoint and render every slide for visual inspection.
 ```
 
-**If the deck came from a template, always pass `--original`.** A template may itself
-contain parts the XSD rejects, so a bare run can report failures you never caused — and
-a genuine regression can hide among them. `--original` baselines
-the schema and slide checks against the template, suppressing errors it already had.
-The structural checks — relationships, content types, charts — ignore `--original` and
-report template-inherited problems either way, so read those on their own merits.
-
-pptxgenjs emits chart XML PowerPoint refuses to open, and every other tool
-accepts: python-pptx opens those decks, LibreOffice renders them, the XSD
-passes them. Every failure names its fix. Fix it in the generator and rebuild.
+The ZIP check confirms archive integrity only. It does not validate OOXML schemas,
+relationships, charts, or compatibility. Open the deck in PowerPoint and inspect the
+rendered slides; preserve the original file when editing from a template.
 
 ### Visual QA
 
@@ -221,7 +214,7 @@ Convert presentations to individual slide images for visual inspection:
 mkdir -p rendered
 soffice --headless --convert-to pdf --outdir rendered output.pptx
 rm -f slide-*.jpg
-pdftoppm -jpeg -r 150 output.pdf slide
+pdftoppm -jpeg -r 150 rendered/output.pdf slide
 ls -1 "$PWD"/slide-*.jpg
 ```
 
