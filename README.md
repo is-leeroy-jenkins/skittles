@@ -2,7 +2,7 @@
 
 ![Skittles](resources/image/skittles.png)
 
-Skittles provides 49 independent agent skills for finding, retrieving and interpreting public data and authorized documents, and equipping applications with customized agent tools. Install only the directories you need. Each bundle includes its own instructions, callable scripts, reference and dependencies.
+Skittles provides 54 independent agent skills for finding, retrieving and interpreting public data and authorized documents, and equipping applications with customized agent tools. Install only the directories you need. Each bundle includes its instructions and any scripts, references, and dependencies that are actually shipped. Follow the individual guide for runtime setup.
 
 [Install](#installation) · [Configure](#%EF%B8%8F-configuration) · [Run examples](#-examples) · [Verify](#-verification) · [Troubleshoot](#-troubleshooting) · [Skill Index](#-skill-index)
 
@@ -41,13 +41,18 @@ foreach ($Name in $Names) {
     if (Test-Path $Target) { throw "Review existing installation at $Target" }
     py -3.11 -m venv $Environment
     if ($LASTEXITCODE -ne 0) { throw "Cannot create environment for $Name" }
-    & "$Environment\Scripts\python.exe" -m pip install -r "$Bundle\requirements.txt"
-    if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed for $Name" }
+    $Requirements = Join-Path $Bundle "requirements.txt"
+    if (Test-Path -LiteralPath $Requirements) {
+        & "$Environment\Scripts\python.exe" -m pip install -r $Requirements
+        if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed for $Name" }
+    } else {
+        Write-Host "No Python requirements.txt for $Name; follow its SKILL.md runtime setup."
+    }
     Copy-Item -LiteralPath $Bundle -Destination $Target -Recurse -ErrorAction Stop
 }
 ```
 
-The root requirements file installs documentation tooling. Each bundle's requirements file supplies its runtime. For browser rendering in `web-crawler`, also run `& "$Environments\web-crawler\Scripts\python.exe" -m playwright install chromium` after installing that bundle.
+The root requirements file installs documentation tooling. A bundle's `requirements.txt` supplies its Python runtime dependencies when present; follow its `SKILL.md` for any additional runtime requirements. For browser rendering in `web-crawler`, also run `& "$Environments\web-crawler\Scripts\python.exe" -m playwright install chromium` after installing that bundle.
 
 ### Deploy and update
 
@@ -1302,6 +1307,63 @@ All ten Python modules have **100% statement coverage** in the offline regressio
 
 </details>
 
+
+
+
+<a id=citation-verify></a>
+
+<details>
+<summary><strong>citation-verify</strong></summary><br>
+
+- Verify bibliographic metadata and assess whether cited sources support specific claims. The guide uses a manual-first evidence protocol; no CLI package is bundled.
+
+[Skill guide](citation-verify/SKILL.md) · [License](citation-verify/LICENSE) · [Back to index](#-skill-index)
+
+</details>
+
+<a id=docx></a>
+
+<details>
+<summary><strong>docx</strong></summary><br>
+
+- Create, read, and edit Word documents with docx-js, Pandoc, OOXML guidance, and native Word workflows for comments and tracked changes.
+
+[Skill guide](docx/SKILL.md) · [License](docx/LICENSE) · [Back to index](#-skill-index)
+
+</details>
+
+<a id=pptx></a>
+
+<details>
+<summary><strong>pptx</strong></summary><br>
+
+- Create and inspect PowerPoint decks with pptxgenjs, markitdown, native PowerPoint or Impress editing, and rendered visual review.
+
+[Skill guide](pptx/SKILL.md) · [License](pptx/LICENSE) · [Back to index](#-skill-index)
+
+</details>
+
+<a id=statistical-analysis></a>
+
+<details>
+<summary><strong>statistical-analysis</strong></summary><br>
+
+- Choose and report statistical analyses with assumption checks, effect sizes, power analysis, and Bayesian alternatives. Dependencies are listed in the bundle.
+
+[Skill guide](statistical-analysis/SKILL.md) · [License](statistical-analysis/LICENSE) · [Back to index](#-skill-index)
+
+</details>
+
+<a id=xlsx></a>
+
+<details>
+<summary><strong>xlsx</strong></summary><br>
+
+- Create, inspect, and edit spreadsheets with openpyxl and pandas; recalculate in Excel or LibreOffice and review cached formula results.
+
+[Skill guide](xlsx/SKILL.md) · [License](xlsx/LICENSE) · [Back to index](#-skill-index)
+
+</details>
 
 
 ### ⚖️ License
