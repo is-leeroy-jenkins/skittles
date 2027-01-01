@@ -1,1 +1,1 @@
-{% include-markdown "../on-board/SKILL.md" %}
+{% include-markdown "../../on-board/SKILL.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../national-map/SKILL.md" %}
+{% include-markdown "../../national-map/SKILL.md" %}

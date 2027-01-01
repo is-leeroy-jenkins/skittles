@@ -1,1 +1,1 @@
-{% include-markdown "../open-sky/SKILL.md" %}
+{% include-markdown "../../open-sky/SKILL.md" %}

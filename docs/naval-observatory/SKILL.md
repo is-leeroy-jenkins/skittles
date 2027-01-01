@@ -1,1 +1,1 @@
-{% include-markdown "../naval-observatory/SKILL.md" %}
+{% include-markdown "../../naval-observatory/SKILL.md" %}

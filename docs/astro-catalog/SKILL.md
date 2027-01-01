@@ -1,1 +1,1 @@
-{% include-markdown "../astro-catalog/SKILL.md" %}
+{% include-markdown "../../astro-catalog/SKILL.md" %}

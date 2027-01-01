@@ -1,1 +1,1 @@
-{% include-markdown "../gov-data/SKILL.md" %}
+{% include-markdown "../../gov-data/SKILL.md" %}

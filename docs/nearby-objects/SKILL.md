@@ -1,1 +1,1 @@
-{% include-markdown "../nearby-objects/SKILL.md" %}
+{% include-markdown "../../nearby-objects/SKILL.md" %}

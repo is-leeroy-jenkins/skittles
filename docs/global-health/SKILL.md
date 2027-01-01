@@ -1,1 +1,1 @@
-{% include-markdown "../global-health/SKILL.md" %}
+{% include-markdown "../../global-health/SKILL.md" %}

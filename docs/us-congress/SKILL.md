@@ -1,1 +1,1 @@
-{% include-markdown "../us-congress/SKILL.md" %}
+{% include-markdown "../../us-congress/SKILL.md" %}

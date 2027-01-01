@@ -1,1 +1,1 @@
-{% include-markdown "../world-population/SKILL.md" %}
+{% include-markdown "../../world-population/SKILL.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../usgs-earthquakes/SKILL.md" %}
+{% include-markdown "../../usgs-earthquakes/SKILL.md" %}

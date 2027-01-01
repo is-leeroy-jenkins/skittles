@@ -1,1 +1,1 @@
-{% include-markdown "../united-nations/SKILL.md" %}
+{% include-markdown "../../united-nations/SKILL.md" %}

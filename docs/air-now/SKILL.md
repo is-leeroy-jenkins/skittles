@@ -1,1 +1,1 @@
-{% include-markdown "../air-now/SKILL.md" %}
+{% include-markdown "../../air-now/SKILL.md" %}

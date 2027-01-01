@@ -1,1 +1,1 @@
-{% include-markdown "../uv-index/SKILL.md" %}
+{% include-markdown "../../uv-index/SKILL.md" %}

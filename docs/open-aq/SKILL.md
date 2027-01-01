@@ -1,1 +1,1 @@
-{% include-markdown "../open-aq/SKILL.md" %}
+{% include-markdown "../../open-aq/SKILL.md" %}

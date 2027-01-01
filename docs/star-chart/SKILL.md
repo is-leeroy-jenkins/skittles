@@ -1,1 +1,1 @@
-{% include-markdown "../star-chart/SKILL.md" %}
+{% include-markdown "../../star-chart/SKILL.md" %}

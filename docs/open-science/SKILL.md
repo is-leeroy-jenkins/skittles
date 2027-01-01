@@ -1,1 +1,1 @@
-{% include-markdown "../open-science/SKILL.md" %}
+{% include-markdown "../../open-science/SKILL.md" %}

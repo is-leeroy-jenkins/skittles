@@ -1,1 +1,1 @@
-{% include-markdown "../google-geocoding/SKILL.md" %}
+{% include-markdown "../../google-geocoding/SKILL.md" %}

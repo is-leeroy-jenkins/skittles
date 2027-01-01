@@ -1,1 +1,1 @@
-{% include-markdown "../pptx/SKILL.md" %}
+{% include-markdown "../../pptx/SKILL.md" %}

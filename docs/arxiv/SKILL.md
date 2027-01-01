@@ -1,1 +1,1 @@
-{% include-markdown "../arxiv/SKILL.md" %}
+{% include-markdown "../../arxiv/SKILL.md" %}

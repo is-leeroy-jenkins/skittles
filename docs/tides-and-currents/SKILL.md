@@ -1,1 +1,1 @@
-{% include-markdown "../tides-and-currents/SKILL.md" %}
+{% include-markdown "../../tides-and-currents/SKILL.md" %}

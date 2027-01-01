@@ -1,1 +1,1 @@
-{% include-markdown "../google-weather/SKILL.md" %}
+{% include-markdown "../../google-weather/SKILL.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../grokipedia/SKILL.md" %}
+{% include-markdown "../../grokipedia/SKILL.md" %}

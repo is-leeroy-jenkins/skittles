@@ -1,1 +1,1 @@
-{% include-markdown "../google-drive/SKILL.md" %}
+{% include-markdown "../../google-drive/SKILL.md" %}

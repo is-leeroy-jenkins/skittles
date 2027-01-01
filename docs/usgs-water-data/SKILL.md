@@ -1,1 +1,1 @@
-{% include-markdown "../usgs-water-data/SKILL.md" %}
+{% include-markdown "../../usgs-water-data/SKILL.md" %}

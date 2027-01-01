@@ -1,1 +1,1 @@
-{% include-markdown "../purple-air/SKILL.md" %}
+{% include-markdown "../../purple-air/SKILL.md" %}

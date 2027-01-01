@@ -1,1 +1,1 @@
-{% include-markdown "../wikipedia/SKILL.md" %}
+{% include-markdown "../../wikipedia/SKILL.md" %}

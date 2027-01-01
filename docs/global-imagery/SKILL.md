@@ -1,1 +1,1 @@
-{% include-markdown "../global-imagery/SKILL.md" %}
+{% include-markdown "../../global-imagery/SKILL.md" %}

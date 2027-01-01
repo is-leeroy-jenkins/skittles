@@ -1,1 +1,1 @@
-{% include-markdown "../the-news/SKILL.md" %}
+{% include-markdown "../../the-news/SKILL.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../statistical-analysis/SKILL.md" %}
+{% include-markdown "../../statistical-analysis/SKILL.md" %}

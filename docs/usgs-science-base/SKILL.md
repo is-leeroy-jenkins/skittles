@@ -1,1 +1,1 @@
-{% include-markdown "../usgs-science-base/SKILL.md" %}
+{% include-markdown "../../usgs-science-base/SKILL.md" %}

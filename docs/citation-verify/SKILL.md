@@ -1,1 +1,1 @@
-{% include-markdown "../citation-verify/SKILL.md" %}
+{% include-markdown "../../citation-verify/SKILL.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../nasa-firms/SKILL.md" %}
+{% include-markdown "../../nasa-firms/SKILL.md" %}

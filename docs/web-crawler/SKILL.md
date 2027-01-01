@@ -1,1 +1,1 @@
-{% include-markdown "../web-crawler/SKILL.md" %}
+{% include-markdown "../../web-crawler/SKILL.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../us-census/SKILL.md" %}
+{% include-markdown "../../us-census/SKILL.md" %}
