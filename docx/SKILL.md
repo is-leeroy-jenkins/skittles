@@ -42,7 +42,7 @@ After writing a `.docx`, render it and look at it:
 ```bash
 mkdir -p rendered
 soffice --headless --convert-to pdf --outdir rendered output.docx
-pdftoppm -jpeg -r 100 output.pdf page
+pdftoppm -jpeg -r 100 rendered/output.pdf page
 ls page-*.jpg   # then Read the images
 ```
 
