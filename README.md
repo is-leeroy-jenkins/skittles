@@ -1373,7 +1373,7 @@ All ten Python modules have **100% statement coverage** in the offline regressio
 
 - Verify bibliographic metadata and assess whether cited sources support specific claims. The guide uses a manual-first evidence protocol; no CLI package is bundled.
 
-[Skill guide](skills/citation-verify/SKILL.md) · [License](skills/citation-verify/LICENSE) · [Back to index](#-skill-index)
+[Skill guide](skills/citation-verify/SKILL.md) · [Python helper reference](skills/citation-verify/references/REFERENCE.md) · [Dependencies](skills/citation-verify/requirements.txt) · [License](skills/citation-verify/LICENSE) · [Back to index](#-skill-index)
 
 </details>
 
@@ -1384,7 +1384,7 @@ All ten Python modules have **100% statement coverage** in the offline regressio
 
 - Create, read, and edit Word documents with docx-js, Pandoc, OOXML guidance, and native Word workflows for comments and tracked changes.
 
-[Skill guide](skills/docx/SKILL.md) · [License](skills/docx/LICENSE) · [Back to index](#-skill-index)
+[Skill guide](skills/docx/SKILL.md) · [Python helper reference](skills/docx/references/REFERENCE.md) · [Dependencies](skills/docx/requirements.txt) · [License](skills/docx/LICENSE) · [Back to index](#-skill-index)
 
 </details>
 
@@ -1395,7 +1395,7 @@ All ten Python modules have **100% statement coverage** in the offline regressio
 
 - Create and inspect PowerPoint decks with pptxgenjs, markitdown, native PowerPoint or Impress editing, and rendered visual review.
 
-[Skill guide](skills/pptx/SKILL.md) · [License](skills/pptx/LICENSE) · [Back to index](#-skill-index)
+[Skill guide](skills/pptx/SKILL.md) · [Python helper reference](skills/pptx/references/REFERENCE.md) · [Dependencies](skills/pptx/requirements.txt) · [License](skills/pptx/LICENSE) · [Back to index](#-skill-index)
 
 </details>
 
@@ -1406,7 +1406,7 @@ All ten Python modules have **100% statement coverage** in the offline regressio
 
 - Choose and report statistical analyses with assumption checks, effect sizes, power analysis, and Bayesian alternatives. Dependencies are listed in the bundle.
 
-[Skill guide](skills/statistical-analysis/SKILL.md) · [License](skills/statistical-analysis/LICENSE) · [Back to index](#-skill-index)
+[Skill guide](skills/statistical-analysis/SKILL.md) · [Python helper reference](skills/statistical-analysis/references/REFERENCE.md) · [Dependencies](skills/statistical-analysis/requirements.txt) · [License](skills/statistical-analysis/LICENSE) · [Back to index](#-skill-index)
 
 </details>
 
@@ -1417,7 +1417,7 @@ All ten Python modules have **100% statement coverage** in the offline regressio
 
 - Create, inspect, and edit spreadsheets with openpyxl and pandas; recalculate in Excel or LibreOffice and review cached formula results.
 
-[Skill guide](skills/xlsx/SKILL.md) · [License](skills/xlsx/LICENSE) · [Back to index](#-skill-index)
+[Skill guide](skills/xlsx/SKILL.md) · [Python helper reference](skills/xlsx/references/REFERENCE.md) · [Dependencies](skills/xlsx/requirements.txt) · [License](skills/xlsx/LICENSE) · [Back to index](#-skill-index)
 
 </details>
 
