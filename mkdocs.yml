@@ -12,6 +12,7 @@ extra_css:
 theme:
   name: material
   features:
+    - navigation.tabs
     - navigation.sections
     - navigation.top
     - search.highlight
@@ -52,3 +53,126 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
+
+nav:
+  - Start:
+      - Overview: index.md
+      - Available skills: skills.md
+      - On-board tools: tools.md
+  - Skills:
+      - Data and environment:
+          - Air Now: air-now/SKILL.md
+          - Climate Data: climate-data/SKILL.md
+          - Epa Envirofacts: epa-envirofacts/SKILL.md
+          - Global Health: global-health/SKILL.md
+          - Health Data: health-data/SKILL.md
+          - Historical Weather: historical-weather/SKILL.md
+          - Open Aq: open-aq/SKILL.md
+          - Open Weather: open-weather/SKILL.md
+          - Purple Air: purple-air/SKILL.md
+          - Socrata Data: socrata-data/SKILL.md
+          - Tides And Currents: tides-and-currents/SKILL.md
+          - Uv Index: uv-index/SKILL.md
+      - Earth and space:
+          - Astro Catalog: astro-catalog/SKILL.md
+          - Astro Query: astro-query/SKILL.md
+          - Earth Observatory: earth-observatory/SKILL.md
+          - Eo Net: eo-net/SKILL.md
+          - Global Imagery: global-imagery/SKILL.md
+          - Nasa Firms: nasa-firms/SKILL.md
+          - National Map: national-map/SKILL.md
+          - Naval Observatory: naval-observatory/SKILL.md
+          - Nearby Objects: nearby-objects/SKILL.md
+          - Open Sky: open-sky/SKILL.md
+          - Satellite Center: satellite-center/SKILL.md
+          - Space Weather: space-weather/SKILL.md
+          - Star Chart: star-chart/SKILL.md
+          - Star Map: star-map/SKILL.md
+          - Usgs Earthquakes: usgs-earthquakes/SKILL.md
+          - Usgs Science Base: usgs-science-base/SKILL.md
+          - Usgs Water Data: usgs-water-data/SKILL.md
+          - World Population: world-population/SKILL.md
+      - Government and society:
+          - Gov Data: gov-data/SKILL.md
+          - United Nations: united-nations/SKILL.md
+          - Us Census: us-census/SKILL.md
+          - Us Congress: us-congress/SKILL.md
+          - Wonder: wonder/SKILL.md
+      - Research and knowledge:
+          - Arxiv: arxiv/SKILL.md
+          - Citation Verify: citation-verify/SKILL.md
+          - Grokipedia: grokipedia/SKILL.md
+          - Internet Archive: internet-archive/SKILL.md
+          - Open Science: open-science/SKILL.md
+          - The News: the-news/SKILL.md
+          - Wikipedia: wikipedia/SKILL.md
+      - Location and web:
+          - Google Drive: google-drive/SKILL.md
+          - Google Geocoding: google-geocoding/SKILL.md
+          - Google Maps: google-maps/SKILL.md
+          - Google Search: google-search/SKILL.md
+          - Google Weather: google-weather/SKILL.md
+          - Web Crawler: web-crawler/SKILL.md
+          - Web Fetcher: web-fetcher/SKILL.md
+      - Files and analysis:
+          - Docx: docx/SKILL.md
+          - Pptx: pptx/SKILL.md
+          - Statistical Analysis: statistical-analysis/SKILL.md
+          - Xlsx: xlsx/SKILL.md
+      - Agent tools:
+          - On Board: on-board/SKILL.md
+  - References:
+      - Air Now: air-now/references/REFERENCE.md
+      - Arxiv: arxiv/references/REFERENCE.md
+      - Astro Catalog: astro-catalog/references/REFERENCE.md
+      - Astro Query: astro-query/references/REFERENCE.md
+      - Citation Verify: citation-verify/references/REFERENCE.md
+      - Climate Data: climate-data/references/REFERENCE.md
+      - Docx: docx/references/REFERENCE.md
+      - Earth Observatory: earth-observatory/references/REFERENCE.md
+      - Eo Net: eo-net/references/REFERENCE.md
+      - Epa Envirofacts: epa-envirofacts/references/REFERENCE.md
+      - Global Health: global-health/references/REFERENCE.md
+      - Global Imagery: global-imagery/references/REFERENCE.md
+      - Google Drive: google-drive/references/REFERENCE.md
+      - Google Geocoding: google-geocoding/references/REFERENCE.md
+      - Google Maps: google-maps/references/REFERENCE.md
+      - Google Search: google-search/references/REFERENCE.md
+      - Google Weather: google-weather/references/REFERENCE.md
+      - Gov Data: gov-data/references/REFERENCE.md
+      - Grokipedia: grokipedia/references/REFERENCE.md
+      - Health Data: health-data/references/REFERENCE.md
+      - Historical Weather: historical-weather/references/REFERENCE.md
+      - Internet Archive: internet-archive/references/REFERENCE.md
+      - Nasa Firms: nasa-firms/references/REFERENCE.md
+      - National Map: national-map/references/REFERENCE.md
+      - Naval Observatory: naval-observatory/references/REFERENCE.md
+      - Nearby Objects: nearby-objects/references/REFERENCE.md
+      - On Board: on-board/references/REFERENCE.md
+      - Open Aq: open-aq/references/REFERENCE.md
+      - Open Science: open-science/references/REFERENCE.md
+      - Open Sky: open-sky/references/REFERENCE.md
+      - Open Weather: open-weather/references/REFERENCE.md
+      - Pptx: pptx/references/REFERENCE.md
+      - Purple Air: purple-air/references/REFERENCE.md
+      - Satellite Center: satellite-center/references/REFERENCE.md
+      - Socrata Data: socrata-data/references/REFERENCE.md
+      - Space Weather: space-weather/references/REFERENCE.md
+      - Star Chart: star-chart/references/REFERENCE.md
+      - Star Map: star-map/references/REFERENCE.md
+      - Statistical Analysis: statistical-analysis/references/REFERENCE.md
+      - The News: the-news/references/REFERENCE.md
+      - Tides And Currents: tides-and-currents/references/REFERENCE.md
+      - United Nations: united-nations/references/REFERENCE.md
+      - Us Census: us-census/references/REFERENCE.md
+      - Us Congress: us-congress/references/REFERENCE.md
+      - Usgs Earthquakes: usgs-earthquakes/references/REFERENCE.md
+      - Usgs Science Base: usgs-science-base/references/REFERENCE.md
+      - Usgs Water Data: usgs-water-data/references/REFERENCE.md
+      - Uv Index: uv-index/references/REFERENCE.md
+      - Web Crawler: web-crawler/references/REFERENCE.md
+      - Web Fetcher: web-fetcher/references/REFERENCE.md
+      - Wikipedia: wikipedia/references/REFERENCE.md
+      - Wonder: wonder/references/REFERENCE.md
+      - World Population: world-population/references/REFERENCE.md
+      - Xlsx: xlsx/references/REFERENCE.md
