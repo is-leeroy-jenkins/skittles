@@ -17,7 +17,6 @@ A `.docx` is a ZIP archive of XML files. Choose your approach by task:
 | **Edit** an existing document | `unzip` → edit `word/document.xml` → `zip` (docx-js cannot open existing files) |
 | **Read** content | `pandoc -t markdown file.docx` |
 
-> Script paths below are relative to this skill's directory.
 
 ## Creating with docx-js — gotchas
 

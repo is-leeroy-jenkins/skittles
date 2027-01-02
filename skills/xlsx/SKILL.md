@@ -18,7 +18,6 @@ metadata:
 
 Install `openpyxl`, `pandas`, and `markitdown` in the active Python environment with the bundle's `requirements.txt`.
 
-> Script paths below are relative to this skill's directory.
 
 ## Requirements for every output
 
