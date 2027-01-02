@@ -106,5 +106,5 @@ class WorkflowTests( unittest.TestCase ):
         """Resolve identical import names in fresh processes under different skill roots."""
         for name in ( 'google-search', 'historical-weather' ):
             script = 'from scripts import fetch; print(fetch.__file__)'
-            path = subprocess.check_output( [ sys.executable, '-B', '-c', script ], cwd=ROOT / name, text=True, timeout=20 )
+            path = subprocess.check_output( [ sys.executable, '-B', '-c', script ], cwd=ROOT / 'skills' / name, text=True, timeout=20 )
             self.assertEqual( Path( path.strip( ) ).resolve( ), ROOT / name / 'scripts/fetch.py' )
