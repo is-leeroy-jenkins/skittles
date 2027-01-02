@@ -107,4 +107,4 @@ class WorkflowTests( unittest.TestCase ):
         for name in ( 'google-search', 'historical-weather' ):
             script = 'from scripts import fetch; print(fetch.__file__)'
             path = subprocess.check_output( [ sys.executable, '-B', '-c', script ], cwd=ROOT / 'skills' / name, text=True, timeout=20 )
-            self.assertEqual( Path( path.strip( ) ).resolve( ), ROOT / name / 'scripts/fetch.py' )
+            self.assertEqual( Path( path.strip( ) ).resolve( ), ROOT / 'skills' / name / 'scripts/fetch.py' )
