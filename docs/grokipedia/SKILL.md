@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../grokipedia/SKILL.md" %}
+{% include-markdown "../../skills/grokipedia/SKILL.md" %}

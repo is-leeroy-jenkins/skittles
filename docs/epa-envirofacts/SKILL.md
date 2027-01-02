@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../epa-envirofacts/SKILL.md" %}
+{% include-markdown "../../skills/epa-envirofacts/SKILL.md" %}

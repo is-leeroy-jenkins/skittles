@@ -1,1 +1,1 @@
-{% include-markdown "../../../earth-observatory/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/earth-observatory/references/REFERENCE.md" %}

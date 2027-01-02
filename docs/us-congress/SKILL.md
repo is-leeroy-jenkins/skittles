@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../us-congress/SKILL.md" %}
+{% include-markdown "../../skills/us-congress/SKILL.md" %}

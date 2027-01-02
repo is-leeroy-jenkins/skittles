@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../historical-weather/SKILL.md" %}
+{% include-markdown "../../skills/historical-weather/SKILL.md" %}

@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../astro-query/SKILL.md" %}
+{% include-markdown "../../skills/astro-query/SKILL.md" %}

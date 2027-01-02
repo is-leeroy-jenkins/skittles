@@ -1,1 +1,1 @@
-{% include-markdown "../../../global-health/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/global-health/references/REFERENCE.md" %}

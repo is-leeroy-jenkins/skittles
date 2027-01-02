@@ -29,7 +29,7 @@ def on_files(files: Files, config: MkDocsConfig) -> Files:
     repository_root = Path(config.docs_dir).parent
     markdown_extensions = {".md", ".markdown", ".mdown", ".mkdn", ".mkd"}
 
-    for skill_file in repository_root.glob("*/SKILL.md"):
+    for skill_file in (repository_root / "skills").glob("*/SKILL.md"):
         skill_directory = skill_file.parent
 
         for source_file in skill_directory.rglob("*"):
@@ -39,7 +39,7 @@ def on_files(files: Files, config: MkDocsConfig) -> Files:
             if source_file.suffix.lower() in markdown_extensions:
                 continue
 
-            source_uri = source_file.relative_to(repository_root).as_posix()
+            source_uri = source_file.relative_to(repository_root / "skills").as_posix()
             if files.get_file_from_path(source_uri) is not None:
                 continue
 

@@ -1,1 +1,1 @@
-{% include-markdown "../../../us-congress/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/us-congress/references/REFERENCE.md" %}

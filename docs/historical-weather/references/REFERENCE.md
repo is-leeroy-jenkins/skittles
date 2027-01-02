@@ -1,1 +1,1 @@
-{% include-markdown "../../../historical-weather/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/historical-weather/references/REFERENCE.md" %}

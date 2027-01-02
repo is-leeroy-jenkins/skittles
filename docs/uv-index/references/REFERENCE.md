@@ -1,1 +1,1 @@
-{% include-markdown "../../../uv-index/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/uv-index/references/REFERENCE.md" %}

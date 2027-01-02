@@ -1,1 +1,1 @@
-{% include-markdown "../../../global-imagery/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/global-imagery/references/REFERENCE.md" %}

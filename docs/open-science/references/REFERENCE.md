@@ -1,1 +1,1 @@
-{% include-markdown "../../../open-science/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/open-science/references/REFERENCE.md" %}

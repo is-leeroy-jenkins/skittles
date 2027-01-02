@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../united-nations/SKILL.md" %}
+{% include-markdown "../../skills/united-nations/SKILL.md" %}

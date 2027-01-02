@@ -1,1 +1,1 @@
-{% include-markdown "../../../wonder/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/wonder/references/REFERENCE.md" %}

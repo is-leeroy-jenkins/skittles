@@ -18,7 +18,7 @@ class WorkflowTests( unittest.TestCase ):
 
     def test_air_quality( self ) -> None:
         """Check credential preflight, AQI processing, empty observations and safe errors."""
-        fetch = runpy.run_path( str( ROOT / 'air-now/scripts/fetch_current_zip.py' ) )[ 'fetch_current_zip' ]
+        fetch = runpy.run_path( str( ROOT / 'skills/air-now/scripts/fetch_current_zip.py' ) )[ 'fetch_current_zip' ]
         with patch.dict( os.environ, { }, clear=True ), patch( 'requests.get' ) as get:
             with self.assertRaisesRegex( ValueError, 'AIRNOW_API_KEY' ):
                 fetch( '20001' )
@@ -50,7 +50,7 @@ class WorkflowTests( unittest.TestCase ):
         """Check that both UV operations use the caller’s state abbreviation."""
         for period in ( 'daily', 'hourly' ):
             name = f'fetch_{period}_city_state'
-            fetch = runpy.run_path( str( ROOT / f'uv-index/scripts/{name}.py' ) )[ name ]
+            fetch = runpy.run_path( str( ROOT / f'skills/uv-index/scripts/{name}.py' ) )[ name ]
             with patch( 'requests.get' ) as get:
                 get.return_value.json.return_value = [ ]
                 self.assertEqual( fetch( 'Arlington', 'va' )[ 'rows' ], [ ] )
@@ -60,7 +60,7 @@ class WorkflowTests( unittest.TestCase ):
         """Verify folder precedence with a substitute Google Drive retriever."""
         modules = { name: Mock( ) for name in ( 'langchain_core.documents', 'langchain_googledrive.retrievers' ) }
         with patch.dict( sys.modules, modules ), patch.dict( os.environ, { }, clear=True ):
-            drive = runpy.run_path( str( ROOT / 'google-drive/scripts/fetch.py' ) )
+            drive = runpy.run_path( str( ROOT / 'skills/google-drive/scripts/fetch.py' ) )
             retriever = drive[ 'GoogleDriveRetriever' ]
             drive[ 'fetch' ]( 'budget' )
             self.assertEqual( retriever.call_args.kwargs[ 'folder_id' ], 'root' )
@@ -74,7 +74,7 @@ class WorkflowTests( unittest.TestCase ):
         """Follow one permitted link, skip another host and delay between fetches."""
         modules = { name: Mock( ) for name in ( 'bs4', 'playwright.sync_api' ) }
         with patch.dict( sys.modules, modules ), patch( 'requests.get' ) as get, patch( 'time.sleep' ) as delay:
-            crawler = runpy.run_path( str( ROOT / 'web-crawler/scripts/crawl.py' ) )
+            crawler = runpy.run_path( str( ROOT / 'skills/web-crawler/scripts/crawl.py' ) )
             get.return_value.text = '<a href="/next">Next</a>'
             get.return_value.url = 'https://example.com'
             get.return_value.status_code = 200
@@ -87,7 +87,7 @@ class WorkflowTests( unittest.TestCase ):
 
     def test_catalog( self ) -> None:
         """Confirm the National Map catalog accepts an empty query dictionary."""
-        fetch = runpy.run_path( str( ROOT / 'national-map/scripts/fetch_datasets.py' ) )[ 'fetch_datasets' ]
+        fetch = runpy.run_path( str( ROOT / 'skills/national-map/scripts/fetch_datasets.py' ) )[ 'fetch_datasets' ]
         with patch( 'requests.get' ) as get:
             get.return_value.json.return_value = [ ]
             self.assertEqual( fetch( )[ 'rows' ], [ ] )
@@ -95,7 +95,7 @@ class WorkflowTests( unittest.TestCase ):
 
     def test_census( self ) -> None:
         """Keep geographic codes and column labels when shaping Census responses."""
-        fetch = runpy.run_path( str( ROOT / 'us-census/scripts/fetch_data.py' ) )[ 'fetch_data' ]
+        fetch = runpy.run_path( str( ROOT / 'skills/us-census/scripts/fetch_data.py' ) )[ 'fetch_data' ]
         with patch.dict( os.environ, { 'CENSUS_API_KEY': 'fixture-secret' } ), patch( 'requests.get' ) as get:
             get.return_value.json.return_value = [ [ 'NAME', 'state' ], [ 'Alabama', '01' ] ]
             result = fetch( '2023', 'acs/acs5', 'NAME', geography_for='state:*' )

@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../satellite-center/SKILL.md" %}
+{% include-markdown "../../skills/satellite-center/SKILL.md" %}

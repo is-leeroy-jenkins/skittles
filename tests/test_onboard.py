@@ -60,7 +60,7 @@ import httpx
 from openai import OpenAI
 
 ROOT = Path( __file__ ).resolve( ).parents[ 1 ]
-PACKAGE = ROOT / 'on-board/scripts'
+PACKAGE = ROOT / 'skills/on-board/scripts'
 sys.path.insert( 0, str( PACKAGE ) )
 from onboard_tools import BrowserTools, Error, HostedTools, OpenAIWorkflow, ProviderAdapter, ShellTools, ToolSet
 from onboard_tools import config as cfg
@@ -265,7 +265,7 @@ class OnBoardTests( unittest.TestCase ):
 
     def test_bundle_entry_point_and_required_guard( self ) -> None:
         """Purpose: Exercise the standalone import interface and required-workspace guard."""
-        sys.path.insert( 0, str( ROOT / 'on-board' ) )
+        sys.path.insert( 0, str( ROOT / 'skills/on-board' ) )
         from scripts.onboard import Error as BundleError, execute_shell
         result = execute_shell( '.', [ sys.executable, '-c', 'print(42)' ] )
         self.assertEqual( result[ 'stdout' ].strip( ), '42' )
@@ -445,8 +445,8 @@ class OnBoardTests( unittest.TestCase ):
     def test_headers_guards_and_documentation( self ) -> None:
         """Purpose: Keep repository headers and full public API documentation aligned with source."""
         import ast
-        reference = ( ROOT / 'on-board/references/REFERENCE.md' ).read_text( encoding='utf-8' )
-        for path in sorted( ( ROOT / 'on-board/scripts' ).rglob( '*.py' ) ):
+        reference = ( ROOT / 'skills/on-board/references/REFERENCE.md' ).read_text( encoding='utf-8' )
+        for path in sorted( ( ROOT / 'skills/on-board/scripts' ).rglob( '*.py' ) ):
             with self.subTest( file=path.name ):
                 source = path.read_text( encoding='utf-8' )
                 tree = ast.parse( source )
@@ -454,7 +454,7 @@ class OnBoardTests( unittest.TestCase ):
                 for field in ( 'Assembly:                skittles', 'Filename:                ' + path.name, 'Author:                  Terry D. Eppler', 'Created:', 'Last Modified By:', 'Last Modified On:', '<copyright', '<summary>' ):
                     self.assertIn( field, header )
                 self.assertTrue( 'Permission is hereby granted' in header or 'THE SOFTWARE IS PROVIDED' in header )
-                self.assertIn( path.relative_to( ROOT / 'on-board' ).as_posix( ), reference )
+                self.assertIn( path.relative_to( ROOT / 'skills/on-board' ).as_posix( ), reference )
                 for node in tree.body:
                     if isinstance( node, ast.ClassDef ):
                         self.assertIn( node.name, reference )

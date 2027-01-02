@@ -24,7 +24,7 @@ jobs:
           cache: pip
           cache-dependency-path: tests/requirements.txt
       - run: python -m pip install -r tests/requirements.txt
-      - run: python -B -m coverage run --source=on-board/scripts -m unittest discover -s tests -v
+      - run: python -B -m coverage run --source=skills/on-board/scripts -m unittest discover -s tests -v
       - run: python -m coverage report --fail-under=100
   documentation:
     runs-on: ${{ matrix.os }}
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -r tests/requirements.txt -r on-board/requirements.txt
+      - run: python -m pip install -r tests/requirements.txt -r skills/on-board/requirements.txt
       - run: python -m playwright install --with-deps chromium
       - run: python -B -m unittest discover -s tests -p test_onboard_browser.py -v
         env:

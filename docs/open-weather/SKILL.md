@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../open-weather/SKILL.md" %}
+{% include-markdown "../../skills/open-weather/SKILL.md" %}

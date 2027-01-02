@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../eo-net/SKILL.md" %}
+{% include-markdown "../../skills/eo-net/SKILL.md" %}

@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../socrata-data/SKILL.md" %}
+{% include-markdown "../../skills/socrata-data/SKILL.md" %}

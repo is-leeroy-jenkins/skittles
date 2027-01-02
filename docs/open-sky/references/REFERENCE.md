@@ -1,1 +1,1 @@
-{% include-markdown "../../../open-sky/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/open-sky/references/REFERENCE.md" %}

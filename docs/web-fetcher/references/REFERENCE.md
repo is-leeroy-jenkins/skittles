@@ -1,1 +1,1 @@
-{% include-markdown "../../../web-fetcher/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/web-fetcher/references/REFERENCE.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../../../eo-net/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/eo-net/references/REFERENCE.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../../../satellite-center/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/satellite-center/references/REFERENCE.md" %}

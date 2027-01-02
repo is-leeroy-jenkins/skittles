@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../google-maps/SKILL.md" %}
+{% include-markdown "../../skills/google-maps/SKILL.md" %}

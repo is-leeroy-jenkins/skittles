@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../usgs-earthquakes/SKILL.md" %}
+{% include-markdown "../../skills/usgs-earthquakes/SKILL.md" %}

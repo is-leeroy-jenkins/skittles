@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../earth-observatory/SKILL.md" %}
+{% include-markdown "../../skills/earth-observatory/SKILL.md" %}

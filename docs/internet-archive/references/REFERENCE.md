@@ -1,1 +1,1 @@
-{% include-markdown "../../../internet-archive/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/internet-archive/references/REFERENCE.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../../../google-drive/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/google-drive/references/REFERENCE.md" %}

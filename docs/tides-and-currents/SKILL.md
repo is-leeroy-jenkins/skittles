@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../tides-and-currents/SKILL.md" %}
+{% include-markdown "../../skills/tides-and-currents/SKILL.md" %}

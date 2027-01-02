@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../nasa-firms/SKILL.md" %}
+{% include-markdown "../../skills/nasa-firms/SKILL.md" %}

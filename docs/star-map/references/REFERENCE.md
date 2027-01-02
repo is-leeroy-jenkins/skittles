@@ -1,1 +1,1 @@
-{% include-markdown "../../../star-map/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/star-map/references/REFERENCE.md" %}

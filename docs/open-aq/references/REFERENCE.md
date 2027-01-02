@@ -1,1 +1,1 @@
-{% include-markdown "../../../open-aq/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/open-aq/references/REFERENCE.md" %}

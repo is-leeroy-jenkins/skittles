@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../naval-observatory/SKILL.md" %}
+{% include-markdown "../../skills/naval-observatory/SKILL.md" %}

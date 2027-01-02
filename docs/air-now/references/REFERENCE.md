@@ -1,1 +1,1 @@
-{% include-markdown "../../../air-now/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/air-now/references/REFERENCE.md" %}

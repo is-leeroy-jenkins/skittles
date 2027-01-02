@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path( __file__ ).resolve( ).parents[ 1 ]
-GUIDES = { path.parent.name: path for path in ROOT.glob( '*/SKILL.md' ) }
+GUIDES = { path.parent.name: path for path in ( ROOT / 'skills' ).glob( '*/SKILL.md' ) }
 
 
 class SkillTests( unittest.TestCase ):
@@ -50,7 +50,7 @@ class SkillTests( unittest.TestCase ):
 
     def test_links( self ) -> None:
         """Resolve Markdown links against their containing file."""
-        for path in [ ROOT / 'README.md', *GUIDES.values( ), *ROOT.glob( '*/references/REFERENCE.md' ) ]:
+        for path in [ ROOT / 'README.md', *GUIDES.values( ), *( ROOT / 'skills' ).glob( '*/references/REFERENCE.md' ) ]:
             for link in re.findall( r'\]\(([^)]+)\)', path.read_text( encoding='utf-8' ) ):
                 if not link.startswith( ( '#', 'https:', 'http:', 'mailto:' ) ):
                     self.assertTrue( ( path.parent / link.split( '#' )[ 0 ] ).exists( ), ( path, link ) )

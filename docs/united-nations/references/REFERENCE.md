@@ -1,1 +1,1 @@
-{% include-markdown "../../../united-nations/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/united-nations/references/REFERENCE.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../../../purple-air/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/purple-air/references/REFERENCE.md" %}

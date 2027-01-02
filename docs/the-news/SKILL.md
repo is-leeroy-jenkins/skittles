@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../the-news/SKILL.md" %}
+{% include-markdown "../../skills/the-news/SKILL.md" %}

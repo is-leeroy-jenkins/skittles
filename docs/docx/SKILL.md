@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../docx/SKILL.md" %}
+{% include-markdown "../../skills/docx/SKILL.md" %}

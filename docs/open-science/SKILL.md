@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../open-science/SKILL.md" %}
+{% include-markdown "../../skills/open-science/SKILL.md" %}

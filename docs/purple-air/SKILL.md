@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../purple-air/SKILL.md" %}
+{% include-markdown "../../skills/purple-air/SKILL.md" %}

@@ -1,1 +1,1 @@
-{% include-markdown "../../../astro-query/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/astro-query/references/REFERENCE.md" %}

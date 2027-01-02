@@ -1,1 +1,1 @@
-{% include-markdown "../../../google-weather/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/google-weather/references/REFERENCE.md" %}

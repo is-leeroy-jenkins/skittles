@@ -1,1 +1,1 @@
-{% include-markdown "../../../google-maps/references/REFERENCE.md" %}
+{% include-markdown "../../../skills/google-maps/references/REFERENCE.md" %}

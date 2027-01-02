@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../usgs-water-data/SKILL.md" %}
+{% include-markdown "../../skills/usgs-water-data/SKILL.md" %}

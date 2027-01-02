@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../uv-index/SKILL.md" %}
+{% include-markdown "../../skills/uv-index/SKILL.md" %}

@@ -2,4 +2,4 @@
 title: Skill guide
 ---
 
-{% include-markdown "../../world-population/SKILL.md" %}
+{% include-markdown "../../skills/world-population/SKILL.md" %}
